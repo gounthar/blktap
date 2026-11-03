@@ -9,7 +9,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/include/util.h b/include/util.h
-index e2529a51..06cce42d 100644
+index e2529a51d..06cce42da 100644
 --- a/include/util.h
 +++ b/include/util.h
 @@ -29,7 +29,7 @@

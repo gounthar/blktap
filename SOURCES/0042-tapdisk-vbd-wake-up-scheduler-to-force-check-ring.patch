@@ -19,7 +19,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  5 files changed, 80 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/block-qcow2.c b/drivers/block-qcow2.c
-index 78ece593..b876e41f 100644
+index 78ece5930..b876e41fc 100644
 --- a/drivers/block-qcow2.c
 +++ b/drivers/block-qcow2.c
 @@ -596,7 +596,7 @@ signal_completion(struct qcow2_request *r)
@@ -41,7 +41,7 @@ index 78ece593..b876e41f 100644
  	.td_open            = _qcow2_open,
  	.td_close           = _qcow2_close,
 diff --git a/drivers/tapdisk-server.c b/drivers/tapdisk-server.c
-index bf426735..812ecd90 100644
+index bf4267359..812ecd909 100644
 --- a/drivers/tapdisk-server.c
 +++ b/drivers/tapdisk-server.c
 @@ -283,7 +283,7 @@ tapdisk_server_kick_responses(void)
@@ -54,7 +54,7 @@ index bf426735..812ecd90 100644
  
  static void
 diff --git a/drivers/tapdisk-vbd.c b/drivers/tapdisk-vbd.c
-index 6e1f95d3..a71207a7 100644
+index 6e1f95d3c..a71207a74 100644
 --- a/drivers/tapdisk-vbd.c
 +++ b/drivers/tapdisk-vbd.c
 @@ -39,10 +39,12 @@
@@ -192,7 +192,7 @@ index 6e1f95d3..a71207a7 100644
  }
  
 diff --git a/drivers/tapdisk-vbd.h b/drivers/tapdisk-vbd.h
-index f3fa0398..eb2b1425 100644
+index f3fa0398f..eb2b1425b 100644
 --- a/drivers/tapdisk-vbd.h
 +++ b/drivers/tapdisk-vbd.h
 @@ -167,6 +167,10 @@ struct td_vbd_handle {
@@ -216,7 +216,7 @@ index f3fa0398..eb2b1425 100644
  void tapdisk_vbd_free(td_vbd_t *);
  
 diff --git a/drivers/tapdisk.h b/drivers/tapdisk.h
-index d907d149..7e96b5d2 100644
+index d907d1493..7e96b5d25 100644
 --- a/drivers/tapdisk.h
 +++ b/drivers/tapdisk.h
 @@ -115,6 +115,8 @@ enum TD_OPS{

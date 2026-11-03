@@ -36,7 +36,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 9 insertions(+)
 
 diff --git a/drivers/block-qcow2.c b/drivers/block-qcow2.c
-index 18592247..5ea8ddb2 100644
+index 18592247b..5ea8ddb23 100644
 --- a/drivers/block-qcow2.c
 +++ b/drivers/block-qcow2.c
 @@ -166,6 +166,7 @@ struct qcow2_state {

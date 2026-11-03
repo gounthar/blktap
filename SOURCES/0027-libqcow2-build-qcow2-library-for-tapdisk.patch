@@ -105,7 +105,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  create mode 100644 qcow2/lib/Makefile.am
 
 diff --git a/.gitignore b/.gitignore
-index e2a4cbb1..899aec74 100644
+index e2a4cbb1e..899aec74e 100644
 --- a/.gitignore
 +++ b/.gitignore
 @@ -12,6 +12,7 @@
@@ -134,7 +134,7 @@ index e2a4cbb1..899aec74 100644
  mk/config.log
  
 diff --git a/Makefile.am b/Makefile.am
-index 7133a020..78c56ba3 100644
+index 7133a020a..78c56ba37 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -5,6 +5,7 @@
@@ -146,7 +146,7 @@ index 7133a020..78c56ba3 100644
  SUBDIRS += control
  SUBDIRS += drivers
 diff --git a/configure.ac b/configure.ac
-index a419f8ae..26d3c321 100644
+index a419f8ae9..26d3c3218 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -29,6 +29,11 @@ AC_CHECK_LIB([uuid], [main],
@@ -171,7 +171,7 @@ index a419f8ae..26d3c321 100644
  drivers/Makefile
  drivers/crypto/Makefile
 diff --git a/include/block/aio.h b/include/block/aio.h
-index 4ee81936..d9bdc698 100644
+index 4ee81936e..d9bdc6980 100644
 --- a/include/block/aio.h
 +++ b/include/block/aio.h
 @@ -23,11 +23,15 @@
@@ -201,7 +201,7 @@ index 4ee81936..d9bdc698 100644
  
 diff --git a/include/block/trace.h b/include/block/trace.h
 new file mode 100644
-index 00000000..d55cc5eb
+index 000000000..d55cc5eb1
 --- /dev/null
 +++ b/include/block/trace.h
 @@ -0,0 +1,12 @@
@@ -218,7 +218,7 @@ index 00000000..d55cc5eb
 +#define trace_qmp_block_job_dismiss(...)  do {} while(0)
 +/* qcow2/lib/blockjob.c */
 diff --git a/include/compiler.h b/include/compiler.h
-index 57ab2367..9ab73c76 100644
+index 57ab23672..9ab73c767 100644
 --- a/include/compiler.h
 +++ b/include/compiler.h
 @@ -32,9 +32,11 @@
@@ -234,7 +234,7 @@ index 57ab2367..9ab73c76 100644
  #ifndef likely
  #define likely(_cond)           (_cond)
 diff --git a/include/crypto/hash.h b/include/crypto/hash.h
-index 54d87aa2..1178ad29 100644
+index 54d87aa2a..1178ad294 100644
 --- a/include/crypto/hash.h
 +++ b/include/crypto/hash.h
 @@ -21,9 +21,27 @@
@@ -267,7 +267,7 @@ index 54d87aa2..1178ad29 100644
  /**
   * qcrypto_hash_supports:
 diff --git a/include/hw/block/block.h b/include/hw/block/block.h
-index de3946a5..7d533173 100644
+index de3946a5f..7d5331737 100644
 --- a/include/hw/block/block.h
 +++ b/include/hw/block/block.h
 @@ -13,7 +13,7 @@
@@ -280,7 +280,7 @@ index de3946a5..7d533173 100644
  /* Configuration */
  
 diff --git a/include/hw/qdev-core.h b/include/hw/qdev-core.h
-index 77bfcbdf..524fab7b 100644
+index 77bfcbdf7..524fab7b8 100644
 --- a/include/hw/qdev-core.h
 +++ b/include/hw/qdev-core.h
 @@ -7,8 +7,8 @@
@@ -371,7 +371,7 @@ index 77bfcbdf..524fab7b 100644
  /**
   * qbus_mark_full: Mark this bus as full, so no more devices can be attached
 diff --git a/include/list.h b/include/list.h
-index 01923d91..874e88a3 100644
+index 01923d91f..874e88a3f 100644
 --- a/include/list.h
 +++ b/include/list.h
 @@ -211,11 +211,13 @@ list_del_init(struct list_head *node)
@@ -389,7 +389,7 @@ index 01923d91..874e88a3 100644
  #define list_entry(PTR, TYPE, FIELD)    container_of(PTR, TYPE, FIELD)
  #define list_first_entry(PTR, TYPE, FIELD)              \
 diff --git a/include/qapi/qapi-commands-block-core.h b/include/qapi/qapi-commands-block-core.h
-index e698e23c..84c2dfa9 100644
+index e698e23ce..84c2dfa90 100644
 --- a/include/qapi/qapi-commands-block-core.h
 +++ b/include/qapi/qapi-commands-block-core.h
 @@ -14,9 +14,9 @@
@@ -406,7 +406,7 @@ index e698e23c..84c2dfa9 100644
  
  BlockInfoList *qmp_query_block(Error **errp);
 diff --git a/include/qapi/qapi-commands-block.h b/include/qapi/qapi-commands-block.h
-index 2c1adc60..4f072d47 100644
+index 2c1adc601..4f072d47c 100644
 --- a/include/qapi/qapi-commands-block.h
 +++ b/include/qapi/qapi-commands-block.h
 @@ -13,7 +13,7 @@
@@ -419,7 +419,7 @@ index 2c1adc60..4f072d47 100644
  
  PRManagerInfoList *qmp_query_pr_managers(Error **errp);
 diff --git a/include/qapi/qapi-events-block-core.h b/include/qapi/qapi-events-block-core.h
-index 7f12beff..e9830b25 100644
+index 7f12beff9..e9830b25c 100644
 --- a/include/qapi/qapi-events-block-core.h
 +++ b/include/qapi/qapi-events-block-core.h
 @@ -14,9 +14,9 @@
@@ -435,7 +435,7 @@ index 7f12beff..e9830b25 100644
  #include "qapi-types-block-core.h"
  
 diff --git a/include/qapi/qapi-types-block-core.h b/include/qapi/qapi-types-block-core.h
-index 26585893..4a3960c6 100644
+index 265858931..4a3960c6e 100644
 --- a/include/qapi/qapi-types-block-core.h
 +++ b/include/qapi/qapi-types-block-core.h
 @@ -14,10 +14,10 @@
@@ -739,7 +739,7 @@ index 26585893..4a3960c6 100644
  struct q_obj_QUORUM_FAILURE_arg {
      char *reference;
 diff --git a/include/qapi/qapi-visit-block-core.h b/include/qapi/qapi-visit-block-core.h
-index 9462b281..e689a244 100644
+index 9462b281c..e689a244d 100644
 --- a/include/qapi/qapi-visit-block-core.h
 +++ b/include/qapi/qapi-visit-block-core.h
 @@ -17,9 +17,9 @@
@@ -756,7 +756,7 @@ index 9462b281..e689a244 100644
  bool visit_type_SnapshotInfo_members(Visitor *v, SnapshotInfo *obj, Error **errp);
  
 diff --git a/include/qapi/qmp/dispatch.h b/include/qapi/qmp/dispatch.h
-index f2e95681..0a0c8361 100644
+index f2e956813..0a0c83612 100644
 --- a/include/qapi/qmp/dispatch.h
 +++ b/include/qapi/qmp/dispatch.h
 @@ -14,7 +14,7 @@
@@ -769,7 +769,7 @@ index f2e95681..0a0c8361 100644
  
  typedef void (QmpCommandFunc)(QDict *, QObject **, Error **);
 diff --git a/include/qcow2.h b/include/qcow2.h
-index a9e3481c..12b3315b 100644
+index a9e3481c6..12b3315b7 100644
 --- a/include/qcow2.h
 +++ b/include/qcow2.h
 @@ -25,7 +25,7 @@
@@ -793,7 +793,7 @@ index a9e3481c..12b3315b 100644
                                     for encryption initialization vector tweak */
      uint32_t crypt_method_header;
 diff --git a/include/qemu/atomic.h b/include/qemu/atomic.h
-index 7a3f2e65..9e392dcd 100644
+index 7a3f2e657..9e392dcd2 100644
 --- a/include/qemu/atomic.h
 +++ b/include/qemu/atomic.h
 @@ -15,7 +15,7 @@
@@ -806,7 +806,7 @@ index 7a3f2e65..9e392dcd 100644
  /* Compiler barrier */
  #define barrier()   ({ asm volatile("" ::: "memory"); (void)0; })
 diff --git a/include/qemu/bitops.h b/include/qemu/bitops.h
-index 2c0a2fe7..69c31b5b 100644
+index 2c0a2fe75..69c31b5b1 100644
 --- a/include/qemu/bitops.h
 +++ b/include/qemu/bitops.h
 @@ -12,9 +12,8 @@
@@ -823,7 +823,7 @@ index 2c0a2fe7..69c31b5b 100644
  #define BITS_PER_LONG           (sizeof (unsigned long) * BITS_PER_BYTE)
 diff --git a/include/qemu/config-host.h b/include/qemu/config-host.h
 new file mode 100644
-index 00000000..c0b00bf6
+index 000000000..c0b00bf69
 --- /dev/null
 +++ b/include/qemu/config-host.h
 @@ -0,0 +1,495 @@
@@ -1323,7 +1323,7 @@ index 00000000..c0b00bf6
 +#define QEMU_VERSION_MINOR 1
 +
 diff --git a/include/qemu/hbitmap.h b/include/qemu/hbitmap.h
-index 8136e336..ef8eb355 100644
+index 8136e3367..ef8eb3555 100644
 --- a/include/qemu/hbitmap.h
 +++ b/include/qemu/hbitmap.h
 @@ -12,8 +12,8 @@
@@ -1338,7 +1338,7 @@ index 8136e336..ef8eb355 100644
  typedef struct HBitmap HBitmap;
  typedef struct HBitmapIter HBitmapIter;
 diff --git a/include/qemu/host-utils.h b/include/qemu/host-utils.h
-index ead97d35..12ae37af 100644
+index ead97d354..12ae37af3 100644
 --- a/include/qemu/host-utils.h
 +++ b/include/qemu/host-utils.h
 @@ -31,7 +31,7 @@
@@ -1360,7 +1360,7 @@ index ead97d35..12ae37af 100644
 +//Int128 divs256(Int128 *plow, Int128 *phigh, Int128 divisor);
  #endif
 diff --git a/include/qemu/main-loop.h b/include/qemu/main-loop.h
-index 5764db15..feab3b96 100644
+index 5764db157..feab3b960 100644
 --- a/include/qemu/main-loop.h
 +++ b/include/qemu/main-loop.h
 @@ -26,11 +26,12 @@
@@ -1389,7 +1389,7 @@ index 5764db15..feab3b96 100644
  /**
   * qemu_init_main_loop: Set up the process so that it can run the main loop.
 diff --git a/include/qemu/osdep.h b/include/qemu/osdep.h
-index fe7c3c5f..bdc90246 100644
+index fe7c3c5f6..bdc902469 100644
 --- a/include/qemu/osdep.h
 +++ b/include/qemu/osdep.h
 @@ -35,7 +35,7 @@
@@ -1402,7 +1402,7 @@ index fe7c3c5f..bdc90246 100644
  
  /*
 diff --git a/include/sysemu/block-backend-common.h b/include/sysemu/block-backend-common.h
-index 780cea73..a8af5e5c 100644
+index 780cea730..a8af5e5c3 100644
 --- a/include/sysemu/block-backend-common.h
 +++ b/include/sysemu/block-backend-common.h
 @@ -14,7 +14,7 @@
@@ -1425,7 +1425,7 @@ index 780cea73..a8af5e5c 100644
  
  #endif /* BLOCK_BACKEND_COMMON_H */
 diff --git a/include/sysemu/block-backend-global-state.h b/include/sysemu/block-backend-global-state.h
-index 49c12b0f..c4d5e87b 100644
+index 49c12b0fa..c4d5e87b0 100644
 --- a/include/sysemu/block-backend-global-state.h
 +++ b/include/sysemu/block-backend-global-state.h
 @@ -117,7 +117,9 @@ int blk_load_vmstate(BlockBackend *blk, uint8_t *buf, int64_t pos, int size);
@@ -1440,7 +1440,7 @@ index 49c12b0f..c4d5e87b 100644
  void blk_io_limits_update_group(BlockBackend *blk, const char *group);
 diff --git a/include/trace.h b/include/trace.h
 new file mode 100644
-index 00000000..d1b57619
+index 000000000..d1b576190
 --- /dev/null
 +++ b/include/trace.h
 @@ -0,0 +1,191 @@
@@ -1637,7 +1637,7 @@ index 00000000..d1b57619
 +#define trace_qcow2_pwrite_zeroes(...) do {} while(0)
 diff --git a/include/trace/trace-root.h b/include/trace/trace-root.h
 new file mode 100644
-index 00000000..68037e50
+index 000000000..68037e509
 --- /dev/null
 +++ b/include/trace/trace-root.h
 @@ -0,0 +1,11 @@
@@ -1653,7 +1653,7 @@ index 00000000..68037e50
 +#define trace_job_apply_verb(...)  do {} while(0)
 +#define trace_job_completed(...)  do {} while(0)
 diff --git a/mk/blktap.spec.in b/mk/blktap.spec.in
-index 2da6fe2c..fd1a4714 100644
+index 2da6fe2cb..fd1a4714c 100644
 --- a/mk/blktap.spec.in
 +++ b/mk/blktap.spec.in
 @@ -11,6 +11,7 @@ BuildRoot: %{_tmppath}/%{name}-%{release}-buildroot
@@ -1666,7 +1666,7 @@ index 2da6fe2c..fd1a4714 100644
  Requires(preun): systemd
 diff --git a/qcow2/Makefile.am b/qcow2/Makefile.am
 new file mode 100644
-index 00000000..69460e08
+index 000000000..69460e082
 --- /dev/null
 +++ b/qcow2/Makefile.am
 @@ -0,0 +1,21 @@
@@ -1693,7 +1693,7 @@ index 00000000..69460e08
 +	-rm -rf *.gc??
 diff --git a/qcow2/lib/Makefile.am b/qcow2/lib/Makefile.am
 new file mode 100644
-index 00000000..55a007d9
+index 000000000..55a007d9f
 --- /dev/null
 +++ b/qcow2/lib/Makefile.am
 @@ -0,0 +1,159 @@
@@ -1857,7 +1857,7 @@ index 00000000..55a007d9
 +clean-local:
 +	-rm -rf *.gc??
 diff --git a/qcow2/lib/block.c b/qcow2/lib/block.c
-index c317de9e..de666676 100644
+index c317de9ea..de666676b 100644
 --- a/qcow2/lib/block.c
 +++ b/qcow2/lib/block.c
 @@ -28,8 +28,8 @@
@@ -1993,7 +1993,7 @@ index c317de9e..de666676 100644
  static void bdrv_do_remove_aio_context_notifier(BdrvAioNotifier *ban)
  {
 diff --git a/qcow2/lib/block/accounting.c b/qcow2/lib/block/accounting.c
-index 28297453..dea4f667 100644
+index 282974537..dea4f6679 100644
 --- a/qcow2/lib/block/accounting.c
 +++ b/qcow2/lib/block/accounting.c
 @@ -27,7 +27,8 @@
@@ -2007,7 +2007,7 @@ index 28297453..dea4f667 100644
  static QEMUClockType clock_type = QEMU_CLOCK_REALTIME;
  static const int qtest_latency_ns = NANOSECONDS_PER_SECOND / 1000;
 diff --git a/qcow2/lib/block/block-backend.c b/qcow2/lib/block/block-backend.c
-index db6f9b92..0d08a07b 100644
+index db6f9b92a..0d08a07b0 100644
 --- a/qcow2/lib/block/block-backend.c
 +++ b/qcow2/lib/block/block-backend.c
 @@ -15,18 +15,18 @@
@@ -2499,7 +2499,7 @@ index db6f9b92..0d08a07b 100644
      if (qatomic_fetch_dec(&blk->quiesce_counter) == 1) {
          if (blk->dev_ops && blk->dev_ops->drained_end) {
 diff --git a/qcow2/lib/block/block-gen.c b/qcow2/lib/block/block-gen.c
-index ff2832fa..6265dd52 100644
+index ff2832faf..6265dd523 100644
 --- a/qcow2/lib/block/block-gen.c
 +++ b/qcow2/lib/block/block-gen.c
 @@ -2190,6 +2190,7 @@ int blk_pwrite_zeroes(BlockBackend *blk, int64_t offset, int64_t bytes, BdrvRequ
@@ -2533,7 +2533,7 @@ index ff2832fa..6265dd52 100644
  }
 +#endif
 diff --git a/qcow2/lib/block/dirty-bitmap.c b/qcow2/lib/block/dirty-bitmap.c
-index 13a19797..557059de 100644
+index 13a197975..557059de3 100644
 --- a/qcow2/lib/block/dirty-bitmap.c
 +++ b/qcow2/lib/block/dirty-bitmap.c
 @@ -770,10 +770,12 @@ BdrvDirtyBitmap *bdrv_dirty_bitmap_next(BdrvDirtyBitmap *bitmap)
@@ -2550,7 +2550,7 @@ index 13a19797..557059de 100644
  int64_t bdrv_dirty_bitmap_next_dirty(BdrvDirtyBitmap *bitmap, int64_t offset,
                                       int64_t bytes)
 diff --git a/qcow2/lib/block/file-posix.c b/qcow2/lib/block/file-posix.c
-index ff928b5e..3223c75e 100644
+index ff928b5e8..3223c75ec 100644
 --- a/qcow2/lib/block/file-posix.c
 +++ b/qcow2/lib/block/file-posix.c
 @@ -39,8 +39,8 @@
@@ -2659,7 +2659,7 @@ index ff928b5e..3223c75e 100644
      acb = (RawPosixAIOData) {
          .bs         = bs,
 diff --git a/qcow2/lib/block/io.c b/qcow2/lib/block/io.c
-index 301514c8..f5aaade3 100644
+index 301514c88..f5aaade35 100644
 --- a/qcow2/lib/block/io.c
 +++ b/qcow2/lib/block/io.c
 @@ -27,17 +27,19 @@
@@ -2838,7 +2838,7 @@ index 301514c8..f5aaade3 100644
  }
 +#endif
 diff --git a/qcow2/lib/block/mirror.c b/qcow2/lib/block/mirror.c
-index 61f0a717..1b34bb9e 100644
+index 61f0a717b..1b34bb9ea 100644
 --- a/qcow2/lib/block/mirror.c
 +++ b/qcow2/lib/block/mirror.c
 @@ -1235,6 +1235,7 @@ static bool mirror_drained_poll(BlockJob *job)
@@ -2890,7 +2890,7 @@ index 61f0a717..1b34bb9e 100644
  BlockJob *commit_active_start(const char *job_id, BlockDriverState *bs,
                                BlockDriverState *base, int creation_flags,
 diff --git a/qcow2/lib/block/qapi.c b/qcow2/lib/block/qapi.c
-index 2b5793f1..82e12895 100644
+index 2b5793f1d..82e128957 100644
 --- a/qcow2/lib/block/qapi.c
 +++ b/qcow2/lib/block/qapi.c
 @@ -27,8 +27,8 @@
@@ -2921,7 +2921,7 @@ index 2b5793f1..82e12895 100644
      p_image_info = &info->image;
      info->backing_file_depth = 0;
 diff --git a/qcow2/lib/block/raw-format.c b/qcow2/lib/block/raw-format.c
-index ac7e8495..f3343e98 100644
+index ac7e8495f..f3343e98d 100644
 --- a/qcow2/lib/block/raw-format.c
 +++ b/qcow2/lib/block/raw-format.c
 @@ -319,6 +319,7 @@ raw_co_pdiscard(BlockDriverState *bs, int64_t offset, int64_t bytes)
@@ -2953,7 +2953,7 @@ index ac7e8495..f3343e98 100644
      .bdrv_co_copy_range_from = &raw_co_copy_range_from,
      .bdrv_co_copy_range_to  = &raw_co_copy_range_to,
 diff --git a/qcow2/lib/blockdev.c b/qcow2/lib/blockdev.c
-index 835064ed..95cba97c 100644
+index 835064ed0..95cba97c9 100644
 --- a/qcow2/lib/blockdev.c
 +++ b/qcow2/lib/blockdev.c
 @@ -37,14 +37,14 @@
@@ -3052,7 +3052,7 @@ index 835064ed..95cba97c 100644
  };
 +#endif
 diff --git a/qcow2/lib/blockjob.c b/qcow2/lib/blockjob.c
-index d5f29e14..071b511c 100644
+index d5f29e14a..071b511c9 100644
 --- a/qcow2/lib/blockjob.c
 +++ b/qcow2/lib/blockjob.c
 @@ -213,6 +213,7 @@ void block_job_remove_all_bdrv(BlockJob *job)
@@ -3088,7 +3088,7 @@ index d5f29e14..071b511c 100644
  void block_job_ratelimit_processed_bytes(BlockJob *job, uint64_t n)
  {
 diff --git a/qcow2/lib/hw/block/block.c b/qcow2/lib/hw/block/block.c
-index 3ceca7dc..9a0da1e6 100644
+index 3ceca7dce..9a0da1e6d 100644
 --- a/qcow2/lib/hw/block/block.c
 +++ b/qcow2/lib/hw/block/block.c
 @@ -9,12 +9,13 @@
@@ -3126,7 +3126,7 @@ index 3ceca7dc..9a0da1e6 100644
      if (conf->cyls || conf->heads || conf->secs) {
          if (conf->cyls < 1 || conf->cyls > cyls_max) {
 diff --git a/qcow2/lib/qapi/qapi-events-block-core.c b/qcow2/lib/qapi/qapi-events-block-core.c
-index a08a710c..2c8a538c 100644
+index a08a710ce..2c8a538c3 100644
 --- a/qcow2/lib/qapi/qapi-events-block-core.c
 +++ b/qcow2/lib/qapi/qapi-events-block-core.c
 @@ -12,8 +12,8 @@
@@ -3231,7 +3231,7 @@ index a08a710c..2c8a538c 100644
      visit_free(v);
      qobject_unref(qmp);
 diff --git a/qcow2/lib/qapi/qapi-events-job.c b/qcow2/lib/qapi/qapi-events-job.c
-index cb5c3b45..f96b8a30 100644
+index cb5c3b455..f96b8a30d 100644
 --- a/qcow2/lib/qapi/qapi-events-job.c
 +++ b/qcow2/lib/qapi/qapi-events-job.c
 @@ -12,8 +12,8 @@
@@ -3255,7 +3255,7 @@ index cb5c3b45..f96b8a30 100644
      visit_free(v);
      qobject_unref(qmp);
 diff --git a/qcow2/lib/qapi/qapi-types-block-core.c b/qcow2/lib/qapi/qapi-types-block-core.c
-index f4ee0d21..7e9cf7c7 100644
+index f4ee0d21e..7e9cf7c75 100644
 --- a/qcow2/lib/qapi/qapi-types-block-core.c
 +++ b/qcow2/lib/qapi/qapi-types-block-core.c
 @@ -12,8 +12,8 @@
@@ -3536,7 +3536,7 @@ index f4ee0d21..7e9cf7c7 100644
  void qapi_free_BlockGraphInfoList(BlockGraphInfoList *obj)
  {
 diff --git a/qcow2/lib/qapi/qapi-types-common.c b/qcow2/lib/qapi/qapi-types-common.c
-index 16045e73..f00b36f1 100644
+index 16045e73a..f00b36f16 100644
 --- a/qcow2/lib/qapi/qapi-types-common.c
 +++ b/qcow2/lib/qapi/qapi-types-common.c
 @@ -12,8 +12,8 @@
@@ -3551,7 +3551,7 @@ index 16045e73..f00b36f1 100644
  const QEnumLookup IoOperationType_lookup = {
      .array = (const char *const[]) {
 diff --git a/qcow2/lib/qapi/qapi-types-crypto.c b/qcow2/lib/qapi/qapi-types-crypto.c
-index cb8f701a..509b0ac5 100644
+index cb8f701ae..509b0ac59 100644
 --- a/qcow2/lib/qapi/qapi-types-crypto.c
 +++ b/qcow2/lib/qapi/qapi-types-crypto.c
 @@ -12,8 +12,8 @@
@@ -3566,7 +3566,7 @@ index cb8f701a..509b0ac5 100644
  const QEnumLookup QCryptoTLSCredsEndpoint_lookup = {
      .array = (const char *const[]) {
 diff --git a/qcow2/lib/qapi/qapi-types-job.c b/qcow2/lib/qapi/qapi-types-job.c
-index eba27079..64010acb 100644
+index eba27079d..64010acb3 100644
 --- a/qcow2/lib/qapi/qapi-types-job.c
 +++ b/qcow2/lib/qapi/qapi-types-job.c
 @@ -12,8 +12,8 @@
@@ -3581,7 +3581,7 @@ index eba27079..64010acb 100644
  const QEnumLookup JobType_lookup = {
      .array = (const char *const[]) {
 diff --git a/qcow2/lib/qapi/qapi-types-sockets.c b/qcow2/lib/qapi/qapi-types-sockets.c
-index 568f49e6..1d5556ca 100644
+index 568f49e64..1d5556ca7 100644
 --- a/qcow2/lib/qapi/qapi-types-sockets.c
 +++ b/qcow2/lib/qapi/qapi-types-sockets.c
 @@ -12,8 +12,8 @@
@@ -3596,7 +3596,7 @@ index 568f49e6..1d5556ca 100644
  const QEnumLookup NetworkAddressFamily_lookup = {
      .array = (const char *const[]) {
 diff --git a/qcow2/lib/qapi/qapi-types-yank.c b/qcow2/lib/qapi/qapi-types-yank.c
-index e75e13a2..09c68f5a 100644
+index e75e13a2e..09c68f5af 100644
 --- a/qcow2/lib/qapi/qapi-types-yank.c
 +++ b/qcow2/lib/qapi/qapi-types-yank.c
 @@ -12,8 +12,8 @@
@@ -3611,7 +3611,7 @@ index e75e13a2..09c68f5a 100644
  const QEnumLookup YankInstanceType_lookup = {
      .array = (const char *const[]) {
 diff --git a/qcow2/lib/qapi/qapi-visit-block-core.c b/qcow2/lib/qapi/qapi-visit-block-core.c
-index b8d709cb..7e63d3f5 100644
+index b8d709cb6..7e63d3f55 100644
 --- a/qcow2/lib/qapi/qapi-visit-block-core.c
 +++ b/qcow2/lib/qapi/qapi-visit-block-core.c
 @@ -12,7 +12,7 @@
@@ -4183,7 +4183,7 @@ index b8d709cb..7e63d3f5 100644
  bool visit_type_BlockGraphInfoList(Visitor *v, const char *name,
                   BlockGraphInfoList **obj, Error **errp)
 diff --git a/qcow2/lib/qapi/qapi-visit-common.c b/qcow2/lib/qapi/qapi-visit-common.c
-index cacb730a..96e8d05f 100644
+index cacb730ae..96e8d05f2 100644
 --- a/qcow2/lib/qapi/qapi-visit-common.c
 +++ b/qcow2/lib/qapi/qapi-visit-common.c
 @@ -12,7 +12,7 @@
@@ -4196,7 +4196,7 @@ index cacb730a..96e8d05f 100644
  bool visit_type_IoOperationType(Visitor *v, const char *name,
                   IoOperationType *obj, Error **errp)
 diff --git a/qcow2/lib/qapi/qapi-visit-crypto.c b/qcow2/lib/qapi/qapi-visit-crypto.c
-index 09eab7e3..b616ccbc 100644
+index 09eab7e3e..b616ccbcb 100644
 --- a/qcow2/lib/qapi/qapi-visit-crypto.c
 +++ b/qcow2/lib/qapi/qapi-visit-crypto.c
 @@ -12,7 +12,7 @@
@@ -4209,7 +4209,7 @@ index 09eab7e3..b616ccbc 100644
  bool visit_type_QCryptoTLSCredsEndpoint(Visitor *v, const char *name,
                   QCryptoTLSCredsEndpoint *obj, Error **errp)
 diff --git a/qcow2/lib/qapi/qapi-visit-job.c b/qcow2/lib/qapi/qapi-visit-job.c
-index 092f9a03..77c6bcd0 100644
+index 092f9a03d..77c6bcd0a 100644
 --- a/qcow2/lib/qapi/qapi-visit-job.c
 +++ b/qcow2/lib/qapi/qapi-visit-job.c
 @@ -12,7 +12,7 @@
@@ -4222,7 +4222,7 @@ index 092f9a03..77c6bcd0 100644
  bool visit_type_JobType(Visitor *v, const char *name,
                   JobType *obj, Error **errp)
 diff --git a/qcow2/lib/qapi/qapi-visit-sockets.c b/qcow2/lib/qapi/qapi-visit-sockets.c
-index 34d0b894..a1dcc91f 100644
+index 34d0b894a..a1dcc91f1 100644
 --- a/qcow2/lib/qapi/qapi-visit-sockets.c
 +++ b/qcow2/lib/qapi/qapi-visit-sockets.c
 @@ -12,7 +12,7 @@
@@ -4235,7 +4235,7 @@ index 34d0b894..a1dcc91f 100644
  bool visit_type_NetworkAddressFamily(Visitor *v, const char *name,
                   NetworkAddressFamily *obj, Error **errp)
 diff --git a/qcow2/lib/qapi/qapi-visit-yank.c b/qcow2/lib/qapi/qapi-visit-yank.c
-index f5d5bf25..569a88db 100644
+index f5d5bf253..569a88dbf 100644
 --- a/qcow2/lib/qapi/qapi-visit-yank.c
 +++ b/qcow2/lib/qapi/qapi-visit-yank.c
 @@ -12,7 +12,7 @@
@@ -4248,7 +4248,7 @@ index f5d5bf25..569a88db 100644
  bool visit_type_YankInstanceType(Visitor *v, const char *name,
                   YankInstanceType *obj, Error **errp)
 diff --git a/qcow2/lib/qapi/qmp-dispatch.c b/qcow2/lib/qapi/qmp-dispatch.c
-index 176b5494..1bce84ea 100644
+index 176b54947..1bce84ea3 100644
 --- a/qcow2/lib/qapi/qmp-dispatch.c
 +++ b/qcow2/lib/qapi/qmp-dispatch.c
 @@ -41,6 +41,7 @@ Visitor *qobject_output_visitor_new_qmp(QObject **result)
@@ -4265,7 +4265,7 @@ index 176b5494..1bce84ea 100644
  }
 +#endif
 diff --git a/qcow2/lib/qapi/qobject-input-visitor.c b/qcow2/lib/qapi/qobject-input-visitor.c
-index f110a804..408ade81 100644
+index f110a804b..408ade813 100644
 --- a/qcow2/lib/qapi/qobject-input-visitor.c
 +++ b/qcow2/lib/qapi/qobject-input-visitor.c
 @@ -28,7 +28,7 @@
@@ -4291,7 +4291,7 @@ index f110a804..408ade81 100644
  }
 +#endif
 diff --git a/qcow2/lib/qcow2-cache.c b/qcow2/lib/qcow2-cache.c
-index 23d9588b..aa269daf 100644
+index 23d9588b0..aa269daf0 100644
 --- a/qcow2/lib/qcow2-cache.c
 +++ b/qcow2/lib/qcow2-cache.c
 @@ -239,7 +239,7 @@ qcow2_cache_entry_flush(BlockDriverState *bs, Qcow2Cache *c, int i)
@@ -4304,7 +4304,7 @@ index 23d9588b..aa269daf 100644
      int ret;
      int i;
 diff --git a/qcow2/lib/qcow2-cluster.c b/qcow2/lib/qcow2-cluster.c
-index ce8c0076..ad484e0c 100644
+index ce8c0076b..ad484e0c1 100644
 --- a/qcow2/lib/qcow2-cluster.c
 +++ b/qcow2/lib/qcow2-cluster.c
 @@ -959,6 +959,7 @@ perform_cow(BlockDriverState *bs, QCowL2Meta *m)
@@ -4324,7 +4324,7 @@ index ce8c0076..ad484e0c 100644
      /* And now we can write everything. If we have the guest data we
       * can write everything in one single operation */
 diff --git a/qcow2/lib/qcow2-refcount.c b/qcow2/lib/qcow2-refcount.c
-index 0266542c..f1895747 100644
+index 0266542ce..f1895747f 100644
 --- a/qcow2/lib/qcow2-refcount.c
 +++ b/qcow2/lib/qcow2-refcount.c
 @@ -745,8 +745,7 @@ void qcow2_process_discards(BlockDriverState *bs, int ret)
@@ -4354,7 +4354,7 @@ index 0266542c..f1895747 100644
      /* bitmaps */
      ret = qcow2_check_bitmaps_refcounts(bs, res, refcount_table, nb_clusters);
 diff --git a/qcow2/lib/qcow2-threads.c b/qcow2/lib/qcow2-threads.c
-index d6071a1e..f6de6e60 100644
+index d6071a1ea..f6de6e60a 100644
 --- a/qcow2/lib/qcow2-threads.c
 +++ b/qcow2/lib/qcow2-threads.c
 @@ -36,7 +36,7 @@
@@ -4380,7 +4380,7 @@ index d6071a1e..f6de6e60 100644
  }
 +#endif
 diff --git a/qcow2/lib/qcow2.c b/qcow2/lib/qcow2.c
-index 70b19730..47c6032b 100644
+index 70b19730a..47c6032bb 100644
 --- a/qcow2/lib/qcow2.c
 +++ b/qcow2/lib/qcow2.c
 @@ -31,7 +31,7 @@
@@ -4992,7 +4992,7 @@ index 70b19730..47c6032b 100644
      NULL
  };
 diff --git a/qcow2/lib/qobject/block-qdict.c b/qcow2/lib/qobject/block-qdict.c
-index 4a83bda2..0d2eba5b 100644
+index 4a83bda2c..0d2eba5b6 100644
 --- a/qcow2/lib/qobject/block-qdict.c
 +++ b/qcow2/lib/qobject/block-qdict.c
 @@ -586,6 +586,7 @@ static QObject *qdict_crumple_for_keyval_qiv(QDict *src, Error **errp)
@@ -5012,7 +5012,7 @@ index 4a83bda2..0d2eba5b 100644
  /**
   * qdict_join(): Absorb the src QDict into the dest QDict, that is, move all
 diff --git a/qcow2/lib/qom/object.c b/qcow2/lib/qom/object.c
-index 157a45c5..61b8556a 100644
+index 157a45c5f..61b8556a2 100644
 --- a/qcow2/lib/qom/object.c
 +++ b/qcow2/lib/qom/object.c
 @@ -14,14 +14,14 @@
@@ -5253,7 +5253,7 @@ index 157a45c5..61b8556a 100644
  void object_property_set_description(Object *obj, const char *name,
                                       const char *description)
 diff --git a/qcow2/lib/system/cpus.c b/qcow2/lib/system/cpus.c
-index 1c818ff6..ed2b9ff5 100644
+index 1c818ff68..ed2b9ff5f 100644
 --- a/qcow2/lib/system/cpus.c
 +++ b/qcow2/lib/system/cpus.c
 @@ -23,28 +23,28 @@
@@ -5355,7 +5355,7 @@ index 1c818ff6..ed2b9ff5 100644
 +#endif
  
 diff --git a/qcow2/lib/util/aio-posix.c b/qcow2/lib/util/aio-posix.c
-index 266c9dd3..fe40072f 100644
+index 266c9dd35..fe40072fe 100644
 --- a/qcow2/lib/util/aio-posix.c
 +++ b/qcow2/lib/util/aio-posix.c
 @@ -19,7 +19,7 @@
@@ -5386,7 +5386,7 @@ index 266c9dd3..fe40072f 100644
  
              if (grow == 0) {
 diff --git a/qcow2/lib/util/async.c b/qcow2/lib/util/async.c
-index 3e3e4fc7..ce52d0a8 100644
+index 3e3e4fc71..ce52d0a89 100644
 --- a/qcow2/lib/util/async.c
 +++ b/qcow2/lib/util/async.c
 @@ -162,9 +162,11 @@ void aio_bh_call(QEMUBH *bh)
@@ -5402,7 +5402,7 @@ index 3e3e4fc7..ce52d0a8 100644
      }
  
 diff --git a/qcow2/lib/util/bufferiszero.c b/qcow2/lib/util/bufferiszero.c
-index 522146da..b86b90a2 100644
+index 522146dab..b86b90a27 100644
 --- a/qcow2/lib/util/bufferiszero.c
 +++ b/qcow2/lib/util/bufferiszero.c
 @@ -24,7 +24,7 @@
@@ -5429,7 +5429,7 @@ index 522146da..b86b90a2 100644
  static biz_accel_fn buffer_is_zero_accel;
  static unsigned accel_index;
 diff --git a/qcow2/lib/util/cutils.c b/qcow2/lib/util/cutils.c
-index 42364039..a0f76614 100644
+index 42364039a..a0f76614d 100644
 --- a/qcow2/lib/util/cutils.c
 +++ b/qcow2/lib/util/cutils.c
 @@ -1009,6 +1009,7 @@ int qemu_pstrcmp0(const char **str1, const char **str2)
@@ -5468,7 +5468,7 @@ index 42364039..a0f76614 100644
  }
 +#endif
 diff --git a/qcow2/lib/util/error-report.c b/qcow2/lib/util/error-report.c
-index 1b17c11d..0554f186 100644
+index 1b17c11de..0554f186b 100644
 --- a/qcow2/lib/util/error-report.c
 +++ b/qcow2/lib/util/error-report.c
 @@ -10,8 +10,10 @@
@@ -5536,7 +5536,7 @@ index 1b17c11d..0554f186 100644
  
  /*
 diff --git a/qcow2/lib/util/error.c b/qcow2/lib/util/error.c
-index e5e24720..e84b4b16 100644
+index e5e247209..e84b4b169 100644
 --- a/qcow2/lib/util/error.c
 +++ b/qcow2/lib/util/error.c
 @@ -32,7 +32,7 @@ Error *error_warn;
@@ -5567,7 +5567,7 @@ index e5e24720..e84b4b16 100644
      if (err->hint) {
          error_printf("%s", err->hint->str);
 diff --git a/qcow2/lib/util/hbitmap.c b/qcow2/lib/util/hbitmap.c
-index 6d6e1b59..37cb7bc7 100644
+index 6d6e1b595..37cb7bc78 100644
 --- a/qcow2/lib/util/hbitmap.c
 +++ b/qcow2/lib/util/hbitmap.c
 @@ -944,6 +944,7 @@ void hbitmap_merge(const HBitmap *a, const HBitmap *b, HBitmap *result)
@@ -5584,7 +5584,7 @@ index 6d6e1b59..37cb7bc7 100644
  }
 +#endif
 diff --git a/qcow2/lib/util/host-utils.c b/qcow2/lib/util/host-utils.c
-index fb91bcba..6d0e2825 100644
+index fb91bcba8..6d0e28255 100644
 --- a/qcow2/lib/util/host-utils.c
 +++ b/qcow2/lib/util/host-utils.c
 @@ -267,6 +267,7 @@ void ulshift(uint64_t *plow, uint64_t *phigh, int32_t shift, bool *overflow)
@@ -5601,7 +5601,7 @@ index fb91bcba..6d0e2825 100644
  }
 +#endif
 diff --git a/qcow2/lib/util/iov.c b/qcow2/lib/util/iov.c
-index 7e73948f..14eb3cd1 100644
+index 7e73948f5..14eb3cd1b 100644
 --- a/qcow2/lib/util/iov.c
 +++ b/qcow2/lib/util/iov.c
 @@ -18,7 +18,7 @@
@@ -5639,7 +5639,7 @@ index 7e73948f..14eb3cd1 100644
          }
  
 diff --git a/qcow2/lib/util/main-loop.c b/qcow2/lib/util/main-loop.c
-index a0386cfe..817e65a6 100644
+index a0386cfeb..817e65a6c 100644
 --- a/qcow2/lib/util/main-loop.c
 +++ b/qcow2/lib/util/main-loop.c
 @@ -27,13 +27,13 @@
@@ -5704,7 +5704,7 @@ index a0386cfe..817e65a6 100644
  
      glib_pollfds_poll();
 diff --git a/qcow2/lib/util/memalign.c b/qcow2/lib/util/memalign.c
-index c199ae70..622e805c 100644
+index c199ae707..622e805cc 100644
 --- a/qcow2/lib/util/memalign.c
 +++ b/qcow2/lib/util/memalign.c
 @@ -62,7 +62,8 @@ void *qemu_try_memalign(size_t alignment, size_t size)
@@ -5718,7 +5718,7 @@ index c199ae70..622e805c 100644
      trace_qemu_memalign(alignment, size, ptr);
      return ptr;
 diff --git a/qcow2/lib/util/osdep.c b/qcow2/lib/util/osdep.c
-index 77036983..f78d6cd3 100644
+index 770369831..f78d6cd3d 100644
 --- a/qcow2/lib/util/osdep.c
 +++ b/qcow2/lib/util/osdep.c
 @@ -24,14 +24,14 @@
@@ -5803,7 +5803,7 @@ index 77036983..f78d6cd3 100644
  #ifdef _WIN32
  static void socket_cleanup(void)
 diff --git a/qcow2/lib/util/oslib-posix.c b/qcow2/lib/util/oslib-posix.c
-index 11b35e48..ee979a44 100644
+index 11b35e48f..ee979a440 100644
 --- a/qcow2/lib/util/oslib-posix.c
 +++ b/qcow2/lib/util/oslib-posix.c
 @@ -31,20 +31,20 @@
@@ -5914,7 +5914,7 @@ index 11b35e48..ee979a44 100644
  }
 +#endif
 diff --git a/qcow2/lib/util/qemu-print.c b/qcow2/lib/util/qemu-print.c
-index 69ba612f..98ca5474 100644
+index 69ba612f5..98ca54749 100644
 --- a/qcow2/lib/util/qemu-print.c
 +++ b/qcow2/lib/util/qemu-print.c
 @@ -11,7 +11,7 @@
@@ -5952,7 +5952,7 @@ index 69ba612f..98ca5474 100644
  }
  
 diff --git a/qcow2/lib/util/qemu-sockets.c b/qcow2/lib/util/qemu-sockets.c
-index 60c44b2b..cfc426c6 100644
+index 60c44b2b5..cfc426c61 100644
 --- a/qcow2/lib/util/qemu-sockets.c
 +++ b/qcow2/lib/util/qemu-sockets.c
 @@ -21,7 +21,7 @@
@@ -6050,7 +6050,7 @@ index 60c44b2b..cfc426c6 100644
  }
 +#endif
 diff --git a/qcow2/lib/util/qemu-thread-posix.c b/qcow2/lib/util/qemu-thread-posix.c
-index b2e26e21..f02bf387 100644
+index b2e26e212..f02bf387c 100644
 --- a/qcow2/lib/util/qemu-thread-posix.c
 +++ b/qcow2/lib/util/qemu-thread-posix.c
 @@ -15,7 +15,7 @@
@@ -6072,7 +6072,7 @@ index b2e26e21..f02bf387 100644
      g_free(qemu_thread_args);
  
 diff --git a/qcow2/lib/util/qemu-timer.c b/qcow2/lib/util/qemu-timer.c
-index 6b1533bc..bdef6238 100644
+index 6b1533bc2..bdef62386 100644
 --- a/qcow2/lib/util/qemu-timer.c
 +++ b/qcow2/lib/util/qemu-timer.c
 @@ -27,8 +27,8 @@
@@ -6173,7 +6173,7 @@ index 6b1533bc..bdef6238 100644
  }
 +#endif
 diff --git a/qcow2/lib/util/qsp.c b/qcow2/lib/util/qsp.c
-index 6b783e2e..5e54c4be 100644
+index 6b783e2e7..5e54c4bed 100644
 --- a/qcow2/lib/util/qsp.c
 +++ b/qcow2/lib/util/qsp.c
 @@ -61,10 +61,11 @@
@@ -6216,7 +6216,7 @@ index 6b783e2e..5e54c4be 100644
  }
 +#endif
 diff --git a/qcow2/lib/util/yank.c b/qcow2/lib/util/yank.c
-index eaac5053..be696c91 100644
+index eaac50539..be696c91d 100644
 --- a/qcow2/lib/util/yank.c
 +++ b/qcow2/lib/util/yank.c
 @@ -12,7 +12,7 @@
@@ -6229,7 +6229,7 @@ index eaac5053..be696c91 100644
  #include "qapi/clone-visitor.h"
  #include "qemu/yank.h"
 diff --git a/qcow2/qemu-img.c b/qcow2/qemu-img.c
-index 7668f867..60db40b2 100644
+index 7668f8676..60db40b28 100644
 --- a/qcow2/qemu-img.c
 +++ b/qcow2/qemu-img.c
 @@ -25,9 +25,9 @@

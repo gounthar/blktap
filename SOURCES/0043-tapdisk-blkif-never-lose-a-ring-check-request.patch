@@ -37,7 +37,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  3 files changed, 67 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/td-blkif.c b/drivers/td-blkif.c
-index 631f96d8..8cef4e8c 100644
+index 631f96d8f..8cef4e8cb 100644
 --- a/drivers/td-blkif.c
 +++ b/drivers/td-blkif.c
 @@ -265,6 +265,8 @@ tapdisk_xenblkif_destroy(struct td_xenblkif * blkif)
@@ -136,7 +136,7 @@ index 631f96d8..8cef4e8c 100644
      td_blkif->xenvbd_stats.root = NULL;
      shm_init(&td_blkif->xenvbd_stats.io_ring);
 diff --git a/drivers/td-blkif.h b/drivers/td-blkif.h
-index 2eaf080c..03e9cd92 100644
+index 2eaf080cd..03e9cd92b 100644
 --- a/drivers/td-blkif.h
 +++ b/drivers/td-blkif.h
 @@ -198,6 +198,27 @@ struct td_xenblkif {
@@ -192,7 +192,7 @@ index 2eaf080c..03e9cd92 100644
  /**
   * Tells whether a barrier request can be completed.
 diff --git a/mockatests/drivers/test-td-req.c b/mockatests/drivers/test-td-req.c
-index f8f1b92e..dd3147a6 100644
+index f8f1b92eb..dd3147a62 100644
 --- a/mockatests/drivers/test-td-req.c
 +++ b/mockatests/drivers/test-td-req.c
 @@ -82,7 +82,7 @@ tapdisk_xenblkif_reqs_pending(const struct td_xenblkif * const blkif)

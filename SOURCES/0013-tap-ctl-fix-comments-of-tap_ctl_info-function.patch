@@ -11,7 +11,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/include/tap-ctl.h b/include/tap-ctl.h
-index adf75695..f2db49fe 100644
+index adf756959..f2db49fed 100644
 --- a/include/tap-ctl.h
 +++ b/include/tap-ctl.h
 @@ -186,7 +186,8 @@ int tap_ctl_disconnect_xenblkif(const pid_t pid, const domid_t domid,

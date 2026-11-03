@@ -16,7 +16,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 54 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/tapdisk-server.c b/drivers/tapdisk-server.c
-index a165d2f2..bf426735 100644
+index a165d2f25..bf4267359 100644
 --- a/drivers/tapdisk-server.c
 +++ b/drivers/tapdisk-server.c
 @@ -39,7 +39,8 @@

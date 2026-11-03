@@ -15,7 +15,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 2 insertions(+)
 
 diff --git a/drivers/tapdisk-blktap.c b/drivers/tapdisk-blktap.c
-index d706724c..cf72b095 100644
+index d706724c0..cf72b0953 100644
 --- a/drivers/tapdisk-blktap.c
 +++ b/drivers/tapdisk-blktap.c
 @@ -61,11 +61,13 @@

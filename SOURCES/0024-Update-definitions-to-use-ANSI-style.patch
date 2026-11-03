@@ -12,7 +12,7 @@ Signed-off-by: Frediano Ziglio <frediano.ziglio@citrix.com>
  2 files changed, 2 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/atomicio.c b/drivers/atomicio.c
-index b390ee32..fef04201 100644
+index b390ee323..fef042013 100644
 --- a/drivers/atomicio.c
 +++ b/drivers/atomicio.c
 @@ -36,11 +36,7 @@
@@ -29,7 +29,7 @@ index b390ee32..fef04201 100644
  	char *s = _s;
  	size_t pos = 0;
 diff --git a/vhd/lib/atomicio.c b/vhd/lib/atomicio.c
-index b390ee32..fef04201 100644
+index b390ee323..fef042013 100644
 --- a/vhd/lib/atomicio.c
 +++ b/vhd/lib/atomicio.c
 @@ -36,11 +36,7 @@

@@ -50,7 +50,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  1 file changed, 13 insertions(+), 9 deletions(-)
 
 diff --git a/qcow2/lib/util/main-loop.c b/qcow2/lib/util/main-loop.c
-index 8bde8add..9c77c73b 100644
+index 8bde8addc..9c77c73bb 100644
 --- a/qcow2/lib/util/main-loop.c
 +++ b/qcow2/lib/util/main-loop.c
 @@ -198,6 +198,19 @@ int qemu_deinit_main_loop(void)

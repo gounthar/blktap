@@ -12,7 +12,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  2 files changed, 5 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
-index f5fedb8f..0a978dbf 100644
+index f5fedb8f1..0a978dbf8 100644
 --- a/drivers/tapdisk-nbdserver.c
 +++ b/drivers/tapdisk-nbdserver.c
 @@ -1046,13 +1046,12 @@ tapdisk_nbdserver_handshake_cb(event_id_t id, char mode, void *data)
@@ -74,7 +74,7 @@ index f5fedb8f..0a978dbf 100644
  	 * SXM contexts, so setup an event and return so that tapdisk is 
  	 * reponsive during the interim*/
 diff --git a/drivers/tapdisk-nbdserver.h b/drivers/tapdisk-nbdserver.h
-index e92039f6..024d9b5a 100644
+index e92039f6a..024d9b5ac 100644
 --- a/drivers/tapdisk-nbdserver.h
 +++ b/drivers/tapdisk-nbdserver.h
 @@ -104,11 +104,6 @@ struct td_nbdserver {

@@ -598,7 +598,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
 
 diff --git a/include/authz/base.h b/include/authz/base.h
 new file mode 100644
-index 00000000..b53e4e45
+index 000000000..b53e4e450
 --- /dev/null
 +++ b/include/authz/base.h
 @@ -0,0 +1,101 @@
@@ -705,7 +705,7 @@ index 00000000..b53e4e45
 +#endif /* QAUTHZ_BASE_H */
 diff --git a/include/block/accounting.h b/include/block/accounting.h
 new file mode 100644
-index 00000000..a59e39f4
+index 000000000..a59e39f49
 --- /dev/null
 +++ b/include/block/accounting.h
 @@ -0,0 +1,124 @@
@@ -835,7 +835,7 @@ index 00000000..a59e39f4
 +#endif
 diff --git a/include/block/aio-wait.h b/include/block/aio-wait.h
 new file mode 100644
-index 00000000..cf5e8bde
+index 000000000..cf5e8bde1
 --- /dev/null
 +++ b/include/block/aio-wait.h
 @@ -0,0 +1,152 @@
@@ -993,7 +993,7 @@ index 00000000..cf5e8bde
 +#endif /* QEMU_AIO_WAIT_H */
 diff --git a/include/block/aio.h b/include/block/aio.h
 new file mode 100644
-index 00000000..4ee81936
+index 000000000..4ee81936e
 --- /dev/null
 +++ b/include/block/aio.h
 @@ -0,0 +1,723 @@
@@ -1722,7 +1722,7 @@ index 00000000..4ee81936
 +#endif
 diff --git a/include/block/aio_task.h b/include/block/aio_task.h
 new file mode 100644
-index 00000000..18a9c41f
+index 000000000..18a9c41f4
 --- /dev/null
 +++ b/include/block/aio_task.h
 @@ -0,0 +1,52 @@
@@ -1780,7 +1780,7 @@ index 00000000..18a9c41f
 +#endif /* BLOCK_AIO_TASK_H */
 diff --git a/include/block/block-common.h b/include/block/block-common.h
 new file mode 100644
-index 00000000..338fe5ff
+index 000000000..338fe5ff7
 --- /dev/null
 +++ b/include/block/block-common.h
 @@ -0,0 +1,567 @@
@@ -2353,7 +2353,7 @@ index 00000000..338fe5ff
 +#endif /* BLOCK_COMMON_H */
 diff --git a/include/block/block-global-state.h b/include/block/block-global-state.h
 new file mode 100644
-index 00000000..bd7cecd1
+index 000000000..bd7cecd1c
 --- /dev/null
 +++ b/include/block/block-global-state.h
 @@ -0,0 +1,305 @@
@@ -2664,7 +2664,7 @@ index 00000000..bd7cecd1
 +#endif /* BLOCK_GLOBAL_STATE_H */
 diff --git a/include/block/block-io.h b/include/block/block-io.h
 new file mode 100644
-index 00000000..b49e0537
+index 000000000..b49e0537d
 --- /dev/null
 +++ b/include/block/block-io.h
 @@ -0,0 +1,455 @@
@@ -3125,7 +3125,7 @@ index 00000000..b49e0537
 +#endif /* BLOCK_IO_H */
 diff --git a/include/block/block.h b/include/block/block.h
 new file mode 100644
-index 00000000..e2c647de
+index 000000000..e2c647de2
 --- /dev/null
 +++ b/include/block/block.h
 @@ -0,0 +1,32 @@
@@ -3163,7 +3163,7 @@ index 00000000..e2c647de
 +#endif /* BLOCK_H */
 diff --git a/include/block/block_int-common.h b/include/block/block_int-common.h
 new file mode 100644
-index 00000000..ebb4e56a
+index 000000000..ebb4e56a5
 --- /dev/null
 +++ b/include/block/block_int-common.h
 @@ -0,0 +1,1318 @@
@@ -4487,7 +4487,7 @@ index 00000000..ebb4e56a
 +#endif /* BLOCK_INT_COMMON_H */
 diff --git a/include/block/block_int-global-state.h b/include/block/block_int-global-state.h
 new file mode 100644
-index 00000000..eb2d92a2
+index 000000000..eb2d92a22
 --- /dev/null
 +++ b/include/block/block_int-global-state.h
 @@ -0,0 +1,326 @@
@@ -4819,7 +4819,7 @@ index 00000000..eb2d92a2
 +#endif /* BLOCK_INT_GLOBAL_STATE_H */
 diff --git a/include/block/block_int-io.h b/include/block/block_int-io.h
 new file mode 100644
-index 00000000..4a7cf2b4
+index 000000000..4a7cf2b4f
 --- /dev/null
 +++ b/include/block/block_int-io.h
 @@ -0,0 +1,194 @@
@@ -5019,7 +5019,7 @@ index 00000000..4a7cf2b4
 +#endif /* BLOCK_INT_IO_H */
 diff --git a/include/block/block_int.h b/include/block/block_int.h
 new file mode 100644
-index 00000000..567a178e
+index 000000000..567a178e1
 --- /dev/null
 +++ b/include/block/block_int.h
 @@ -0,0 +1,33 @@
@@ -5058,7 +5058,7 @@ index 00000000..567a178e
 +#endif /* BLOCK_INT_H */
 diff --git a/include/block/blockjob.h b/include/block/blockjob.h
 new file mode 100644
-index 00000000..7061ab72
+index 000000000..7061ab720
 --- /dev/null
 +++ b/include/block/blockjob.h
 @@ -0,0 +1,238 @@
@@ -5302,7 +5302,7 @@ index 00000000..7061ab72
 +#endif
 diff --git a/include/block/blockjob_int.h b/include/block/blockjob_int.h
 new file mode 100644
-index 00000000..4c3d2e25
+index 000000000..4c3d2e25a
 --- /dev/null
 +++ b/include/block/blockjob_int.h
 @@ -0,0 +1,168 @@
@@ -5476,7 +5476,7 @@ index 00000000..4c3d2e25
 +#endif
 diff --git a/include/block/dirty-bitmap.h b/include/block/dirty-bitmap.h
 new file mode 100644
-index 00000000..fa956deb
+index 000000000..fa956debf
 --- /dev/null
 +++ b/include/block/dirty-bitmap.h
 @@ -0,0 +1,130 @@
@@ -5612,7 +5612,7 @@ index 00000000..fa956deb
 +#endif
 diff --git a/include/block/export.h b/include/block/export.h
 new file mode 100644
-index 00000000..f2fe0f80
+index 000000000..f2fe0f807
 --- /dev/null
 +++ b/include/block/export.h
 @@ -0,0 +1,91 @@
@@ -5709,7 +5709,7 @@ index 00000000..f2fe0f80
 +#endif
 diff --git a/include/block/graph-lock.h b/include/block/graph-lock.h
 new file mode 100644
-index 00000000..dc8d9491
+index 000000000..dc8d94918
 --- /dev/null
 +++ b/include/block/graph-lock.h
 @@ -0,0 +1,285 @@
@@ -6000,7 +6000,7 @@ index 00000000..dc8d9491
 +
 diff --git a/include/block/module_block.h b/include/block/module_block.h
 new file mode 100644
-index 00000000..6b09256b
+index 000000000..6b09256bd
 --- /dev/null
 +++ b/include/block/module_block.h
 @@ -0,0 +1,19 @@
@@ -6025,7 +6025,7 @@ index 00000000..6b09256b
 +#endif
 diff --git a/include/block/nbd.h b/include/block/nbd.h
 new file mode 100644
-index 00000000..d4f8b21a
+index 000000000..d4f8b21ae
 --- /dev/null
 +++ b/include/block/nbd.h
 @@ -0,0 +1,509 @@
@@ -6540,7 +6540,7 @@ index 00000000..d4f8b21a
 +#endif
 diff --git a/include/block/qapi.h b/include/block/qapi.h
 new file mode 100644
-index 00000000..54c48de2
+index 000000000..54c48de26
 --- /dev/null
 +++ b/include/block/qapi.h
 @@ -0,0 +1,52 @@
@@ -6598,7 +6598,7 @@ index 00000000..54c48de2
 +#endif
 diff --git a/include/block/qdict.h b/include/block/qdict.h
 new file mode 100644
-index 00000000..b4c28d96
+index 000000000..b4c28d96a
 --- /dev/null
 +++ b/include/block/qdict.h
 @@ -0,0 +1,35 @@
@@ -6639,7 +6639,7 @@ index 00000000..b4c28d96
 +#endif
 diff --git a/include/block/raw-aio.h b/include/block/raw-aio.h
 new file mode 100644
-index 00000000..62670682
+index 000000000..626706827
 --- /dev/null
 +++ b/include/block/raw-aio.h
 @@ -0,0 +1,94 @@
@@ -6739,7 +6739,7 @@ index 00000000..62670682
 +#endif /* QEMU_RAW_AIO_H */
 diff --git a/include/block/snapshot.h b/include/block/snapshot.h
 new file mode 100644
-index 00000000..304cc6ea
+index 000000000..304cc6ea6
 --- /dev/null
 +++ b/include/block/snapshot.h
 @@ -0,0 +1,113 @@
@@ -6858,7 +6858,7 @@ index 00000000..304cc6ea
 +#endif
 diff --git a/include/block/thread-pool.h b/include/block/thread-pool.h
 new file mode 100644
-index 00000000..948ff5f3
+index 000000000..948ff5f30
 --- /dev/null
 +++ b/include/block/thread-pool.h
 @@ -0,0 +1,43 @@
@@ -6907,7 +6907,7 @@ index 00000000..948ff5f3
 +#endif
 diff --git a/include/crypto/hash.h b/include/crypto/hash.h
 new file mode 100644
-index 00000000..54d87aa2
+index 000000000..54d87aa2a
 --- /dev/null
 +++ b/include/crypto/hash.h
 @@ -0,0 +1,192 @@
@@ -7105,7 +7105,7 @@ index 00000000..54d87aa2
 +#endif /* QCRYPTO_HASH_H */
 diff --git a/include/crypto/tlscreds.h b/include/crypto/tlscreds.h
 new file mode 100644
-index 00000000..2a8a8570
+index 000000000..2a8a85701
 --- /dev/null
 +++ b/include/crypto/tlscreds.h
 @@ -0,0 +1,67 @@
@@ -7178,7 +7178,7 @@ index 00000000..2a8a8570
 +#endif /* QCRYPTO_TLSCREDS_H */
 diff --git a/include/crypto/tlscredsanon.h b/include/crypto/tlscredsanon.h
 new file mode 100644
-index 00000000..bd3023f9
+index 000000000..bd3023f9e
 --- /dev/null
 +++ b/include/crypto/tlscredsanon.h
 @@ -0,0 +1,100 @@
@@ -7284,7 +7284,7 @@ index 00000000..bd3023f9
 +#endif /* QCRYPTO_TLSCREDSANON_H */
 diff --git a/include/crypto/tlscredspsk.h b/include/crypto/tlscredspsk.h
 new file mode 100644
-index 00000000..bcd07dc4
+index 000000000..bcd07dc4f
 --- /dev/null
 +++ b/include/crypto/tlscredspsk.h
 @@ -0,0 +1,95 @@
@@ -7385,7 +7385,7 @@ index 00000000..bcd07dc4
 +#endif /* QCRYPTO_TLSCREDSPSK_H */
 diff --git a/include/crypto/tlscredsx509.h b/include/crypto/tlscredsx509.h
 new file mode 100644
-index 00000000..c4daba21
+index 000000000..c4daba21a
 --- /dev/null
 +++ b/include/crypto/tlscredsx509.h
 @@ -0,0 +1,104 @@
@@ -7495,7 +7495,7 @@ index 00000000..c4daba21
 +#endif /* QCRYPTO_TLSCREDSX509_H */
 diff --git a/include/crypto/tlssession.h b/include/crypto/tlssession.h
 new file mode 100644
-index 00000000..f694a5c3
+index 000000000..f694a5c3c
 --- /dev/null
 +++ b/include/crypto/tlssession.h
 @@ -0,0 +1,356 @@
@@ -7857,7 +7857,7 @@ index 00000000..f694a5c3
 +#endif /* QCRYPTO_TLSSESSION_H */
 diff --git a/include/exec/hwaddr.h b/include/exec/hwaddr.h
 new file mode 100644
-index 00000000..50fbb2d9
+index 000000000..50fbb2d96
 --- /dev/null
 +++ b/include/exec/hwaddr.h
 @@ -0,0 +1,26 @@
@@ -7889,7 +7889,7 @@ index 00000000..50fbb2d9
 +#endif
 diff --git a/include/glib-compat.h b/include/glib-compat.h
 new file mode 100644
-index 00000000..86be439b
+index 000000000..86be439ba
 --- /dev/null
 +++ b/include/glib-compat.h
 @@ -0,0 +1,131 @@
@@ -8026,7 +8026,7 @@ index 00000000..86be439b
 +#endif
 diff --git a/include/hw/block/block.h b/include/hw/block/block.h
 new file mode 100644
-index 00000000..de3946a5
+index 000000000..de3946a5f
 --- /dev/null
 +++ b/include/hw/block/block.h
 @@ -0,0 +1,110 @@
@@ -8142,7 +8142,7 @@ index 00000000..de3946a5
 +#endif
 diff --git a/include/hw/qdev-core.h b/include/hw/qdev-core.h
 new file mode 100644
-index 00000000..77bfcbdf
+index 000000000..77bfcbdf7
 --- /dev/null
 +++ b/include/hw/qdev-core.h
 @@ -0,0 +1,1111 @@
@@ -9259,7 +9259,7 @@ index 00000000..77bfcbdf
 +#endif
 diff --git a/include/io/channel-file.h b/include/io/channel-file.h
 new file mode 100644
-index 00000000..d373a4e4
+index 000000000..d373a4e44
 --- /dev/null
 +++ b/include/io/channel-file.h
 @@ -0,0 +1,110 @@
@@ -9375,7 +9375,7 @@ index 00000000..d373a4e4
 +#endif /* QIO_CHANNEL_FILE_H */
 diff --git a/include/io/channel-socket.h b/include/io/channel-socket.h
 new file mode 100644
-index 00000000..ab15577d
+index 000000000..ab15577d3
 --- /dev/null
 +++ b/include/io/channel-socket.h
 @@ -0,0 +1,265 @@
@@ -9646,7 +9646,7 @@ index 00000000..ab15577d
 +#endif /* QIO_CHANNEL_SOCKET_H */
 diff --git a/include/io/channel-tls.h b/include/io/channel-tls.h
 new file mode 100644
-index 00000000..26c67f17
+index 000000000..26c67f17e
 --- /dev/null
 +++ b/include/io/channel-tls.h
 @@ -0,0 +1,146 @@
@@ -9798,7 +9798,7 @@ index 00000000..26c67f17
 +#endif /* QIO_CHANNEL_TLS_H */
 diff --git a/include/io/channel-util.h b/include/io/channel-util.h
 new file mode 100644
-index 00000000..fa18a375
+index 000000000..fa18a3756
 --- /dev/null
 +++ b/include/io/channel-util.h
 @@ -0,0 +1,75 @@
@@ -9879,7 +9879,7 @@ index 00000000..fa18a375
 +#endif /* QIO_CHANNEL_UTIL_H */
 diff --git a/include/io/channel-watch.h b/include/io/channel-watch.h
 new file mode 100644
-index 00000000..a36aab8f
+index 000000000..a36aab8f8
 --- /dev/null
 +++ b/include/io/channel-watch.h
 @@ -0,0 +1,90 @@
@@ -9975,7 +9975,7 @@ index 00000000..a36aab8f
 +#endif /* QIO_CHANNEL_WATCH_H */
 diff --git a/include/io/channel.h b/include/io/channel.h
 new file mode 100644
-index 00000000..bdf0bca9
+index 000000000..bdf0bca92
 --- /dev/null
 +++ b/include/io/channel.h
 @@ -0,0 +1,1005 @@
@@ -10986,7 +10986,7 @@ index 00000000..bdf0bca9
 +#endif /* QIO_CHANNEL_H */
 diff --git a/include/io/task.h b/include/io/task.h
 new file mode 100644
-index 00000000..0b5342ee
+index 000000000..0b5342ee8
 --- /dev/null
 +++ b/include/io/task.h
 @@ -0,0 +1,350 @@
@@ -11342,7 +11342,7 @@ index 00000000..0b5342ee
 +#endif /* QIO_TASK_H */
 diff --git a/include/qapi/clone-visitor.h b/include/qapi/clone-visitor.h
 new file mode 100644
-index 00000000..ebc182b0
+index 000000000..ebc182b03
 --- /dev/null
 +++ b/include/qapi/clone-visitor.h
 @@ -0,0 +1,62 @@
@@ -11410,7 +11410,7 @@ index 00000000..ebc182b0
 +#endif
 diff --git a/include/qapi/compat-policy.h b/include/qapi/compat-policy.h
 new file mode 100644
-index 00000000..8b7b25c0
+index 000000000..8b7b25c0b
 --- /dev/null
 +++ b/include/qapi/compat-policy.h
 @@ -0,0 +1,45 @@
@@ -11461,7 +11461,7 @@ index 00000000..8b7b25c0
 +#endif
 diff --git a/include/qapi/dealloc-visitor.h b/include/qapi/dealloc-visitor.h
 new file mode 100644
-index 00000000..c36715fd
+index 000000000..c36715fdf
 --- /dev/null
 +++ b/include/qapi/dealloc-visitor.h
 @@ -0,0 +1,28 @@
@@ -11495,7 +11495,7 @@ index 00000000..c36715fd
 +#endif
 diff --git a/include/qapi/error.h b/include/qapi/error.h
 new file mode 100644
-index 00000000..71f8fb2c
+index 000000000..71f8fb2c5
 --- /dev/null
 +++ b/include/qapi/error.h
 @@ -0,0 +1,540 @@
@@ -12041,7 +12041,7 @@ index 00000000..71f8fb2c
 +#endif
 diff --git a/include/qapi/qapi-builtin-types.h b/include/qapi/qapi-builtin-types.h
 new file mode 100644
-index 00000000..b217d4a3
+index 000000000..b217d4a35
 --- /dev/null
 +++ b/include/qapi/qapi-builtin-types.h
 @@ -0,0 +1,184 @@
@@ -12231,7 +12231,7 @@ index 00000000..b217d4a3
 +#endif /* QAPI_BUILTIN_TYPES_H */
 diff --git a/include/qapi/qapi-builtin-visit.h b/include/qapi/qapi-builtin-visit.h
 new file mode 100644
-index 00000000..14b44234
+index 000000000..14b442349
 --- /dev/null
 +++ b/include/qapi/qapi-builtin-visit.h
 @@ -0,0 +1,68 @@
@@ -12305,7 +12305,7 @@ index 00000000..14b44234
 +#endif /* QAPI_BUILTIN_VISIT_H */
 diff --git a/include/qapi/qapi-commands-block-core.h b/include/qapi/qapi-commands-block-core.h
 new file mode 100644
-index 00000000..e698e23c
+index 000000000..e698e23ce
 --- /dev/null
 +++ b/include/qapi/qapi-commands-block-core.h
 @@ -0,0 +1,103 @@
@@ -12414,7 +12414,7 @@ index 00000000..e698e23c
 +#endif /* QAPI_COMMANDS_BLOCK_CORE_H */
 diff --git a/include/qapi/qapi-commands-block.h b/include/qapi/qapi-commands-block.h
 new file mode 100644
-index 00000000..2c1adc60
+index 000000000..2c1adc601
 --- /dev/null
 +++ b/include/qapi/qapi-commands-block.h
 @@ -0,0 +1,38 @@
@@ -12458,7 +12458,7 @@ index 00000000..2c1adc60
 +#endif /* QAPI_COMMANDS_BLOCK_H */
 diff --git a/include/qapi/qapi-commands-common.h b/include/qapi/qapi-commands-common.h
 new file mode 100644
-index 00000000..23b5cb75
+index 000000000..23b5cb75b
 --- /dev/null
 +++ b/include/qapi/qapi-commands-common.h
 @@ -0,0 +1,19 @@
@@ -12483,7 +12483,7 @@ index 00000000..23b5cb75
 +#endif /* QAPI_COMMANDS_COMMON_H */
 diff --git a/include/qapi/qapi-commands-job.h b/include/qapi/qapi-commands-job.h
 new file mode 100644
-index 00000000..9783650f
+index 000000000..9783650ff
 --- /dev/null
 +++ b/include/qapi/qapi-commands-job.h
 @@ -0,0 +1,33 @@
@@ -12522,7 +12522,7 @@ index 00000000..9783650f
 +#endif /* QAPI_COMMANDS_JOB_H */
 diff --git a/include/qapi/qapi-events-block-core.h b/include/qapi/qapi-events-block-core.h
 new file mode 100644
-index 00000000..7f12beff
+index 000000000..7f12beff9
 --- /dev/null
 +++ b/include/qapi/qapi-events-block-core.h
 @@ -0,0 +1,43 @@
@@ -12571,7 +12571,7 @@ index 00000000..7f12beff
 +#endif /* QAPI_EVENTS_BLOCK_CORE_H */
 diff --git a/include/qapi/qapi-events-common.h b/include/qapi/qapi-events-common.h
 new file mode 100644
-index 00000000..4c3e4790
+index 000000000..4c3e4790d
 --- /dev/null
 +++ b/include/qapi/qapi-events-common.h
 @@ -0,0 +1,19 @@
@@ -12596,7 +12596,7 @@ index 00000000..4c3e4790
 +#endif /* QAPI_EVENTS_COMMON_H */
 diff --git a/include/qapi/qapi-events-job.h b/include/qapi/qapi-events-job.h
 new file mode 100644
-index 00000000..09a6dc06
+index 000000000..09a6dc06c
 --- /dev/null
 +++ b/include/qapi/qapi-events-job.h
 @@ -0,0 +1,21 @@
@@ -12623,7 +12623,7 @@ index 00000000..09a6dc06
 +#endif /* QAPI_EVENTS_JOB_H */
 diff --git a/include/qapi/qapi-types-block-core.h b/include/qapi/qapi-types-block-core.h
 new file mode 100644
-index 00000000..26585893
+index 000000000..265858931
 --- /dev/null
 +++ b/include/qapi/qapi-types-block-core.h
 @@ -0,0 +1,3626 @@
@@ -16255,7 +16255,7 @@ index 00000000..26585893
 +#endif /* QAPI_TYPES_BLOCK_CORE_H */
 diff --git a/include/qapi/qapi-types-block-export.h b/include/qapi/qapi-types-block-export.h
 new file mode 100644
-index 00000000..62e568e8
+index 000000000..62e568e8c
 --- /dev/null
 +++ b/include/qapi/qapi-types-block-export.h
 @@ -0,0 +1,274 @@
@@ -16535,7 +16535,7 @@ index 00000000..62e568e8
 +#endif /* QAPI_TYPES_BLOCK_EXPORT_H */
 diff --git a/include/qapi/qapi-types-block.h b/include/qapi/qapi-types-block.h
 new file mode 100644
-index 00000000..73e33b4b
+index 000000000..73e33b4b5
 --- /dev/null
 +++ b/include/qapi/qapi-types-block.h
 @@ -0,0 +1,161 @@
@@ -16702,7 +16702,7 @@ index 00000000..73e33b4b
 +#endif /* QAPI_TYPES_BLOCK_H */
 diff --git a/include/qapi/qapi-types-common.h b/include/qapi/qapi-types-common.h
 new file mode 100644
-index 00000000..1ce2d1c0
+index 000000000..1ce2d1c0e
 --- /dev/null
 +++ b/include/qapi/qapi-types-common.h
 @@ -0,0 +1,163 @@
@@ -16871,7 +16871,7 @@ index 00000000..1ce2d1c0
 +#endif /* QAPI_TYPES_COMMON_H */
 diff --git a/include/qapi/qapi-types-compat.h b/include/qapi/qapi-types-compat.h
 new file mode 100644
-index 00000000..0b4c36ee
+index 000000000..0b4c36eed
 --- /dev/null
 +++ b/include/qapi/qapi-types-compat.h
 @@ -0,0 +1,57 @@
@@ -16934,7 +16934,7 @@ index 00000000..0b4c36ee
 +#endif /* QAPI_TYPES_COMPAT_H */
 diff --git a/include/qapi/qapi-types-crypto.h b/include/qapi/qapi-types-crypto.h
 new file mode 100644
-index 00000000..14cf5d7c
+index 000000000..14cf5d7c2
 --- /dev/null
 +++ b/include/qapi/qapi-types-crypto.h
 @@ -0,0 +1,538 @@
@@ -17478,7 +17478,7 @@ index 00000000..14cf5d7c
 +#endif /* QAPI_TYPES_CRYPTO_H */
 diff --git a/include/qapi/qapi-types-error.h b/include/qapi/qapi-types-error.h
 new file mode 100644
-index 00000000..549dcfcc
+index 000000000..549dcfcc9
 --- /dev/null
 +++ b/include/qapi/qapi-types-error.h
 @@ -0,0 +1,32 @@
@@ -17516,7 +17516,7 @@ index 00000000..549dcfcc
 +#endif /* QAPI_TYPES_ERROR_H */
 diff --git a/include/qapi/qapi-types-job.h b/include/qapi/qapi-types-job.h
 new file mode 100644
-index 00000000..7c3d08e4
+index 000000000..7c3d08e43
 --- /dev/null
 +++ b/include/qapi/qapi-types-job.h
 @@ -0,0 +1,140 @@
@@ -17662,7 +17662,7 @@ index 00000000..7c3d08e4
 +#endif /* QAPI_TYPES_JOB_H */
 diff --git a/include/qapi/qapi-types-run-state.h b/include/qapi/qapi-types-run-state.h
 new file mode 100644
-index 00000000..caaac070
+index 000000000..caaac070e
 --- /dev/null
 +++ b/include/qapi/qapi-types-run-state.h
 @@ -0,0 +1,312 @@
@@ -17980,7 +17980,7 @@ index 00000000..caaac070
 +#endif /* QAPI_TYPES_RUN_STATE_H */
 diff --git a/include/qapi/qapi-types-sockets.h b/include/qapi/qapi-types-sockets.h
 new file mode 100644
-index 00000000..3efdfe75
+index 000000000..3efdfe752
 --- /dev/null
 +++ b/include/qapi/qapi-types-sockets.h
 @@ -0,0 +1,220 @@
@@ -18206,7 +18206,7 @@ index 00000000..3efdfe75
 +#endif /* QAPI_TYPES_SOCKETS_H */
 diff --git a/include/qapi/qapi-types-yank.h b/include/qapi/qapi-types-yank.h
 new file mode 100644
-index 00000000..da699a92
+index 000000000..da699a929
 --- /dev/null
 +++ b/include/qapi/qapi-types-yank.h
 @@ -0,0 +1,83 @@
@@ -18295,7 +18295,7 @@ index 00000000..da699a92
 +#endif /* QAPI_TYPES_YANK_H */
 diff --git a/include/qapi/qapi-visit-block-core.h b/include/qapi/qapi-visit-block-core.h
 new file mode 100644
-index 00000000..9462b281
+index 000000000..9462b281c
 --- /dev/null
 +++ b/include/qapi/qapi-visit-block-core.h
 @@ -0,0 +1,960 @@
@@ -19261,7 +19261,7 @@ index 00000000..9462b281
 +#endif /* QAPI_VISIT_BLOCK_CORE_H */
 diff --git a/include/qapi/qapi-visit-common.h b/include/qapi/qapi-visit-common.h
 new file mode 100644
-index 00000000..f0e770d0
+index 000000000..f0e770d03
 --- /dev/null
 +++ b/include/qapi/qapi-visit-common.h
 @@ -0,0 +1,55 @@
@@ -19322,7 +19322,7 @@ index 00000000..f0e770d0
 +#endif /* QAPI_VISIT_COMMON_H */
 diff --git a/include/qapi/qapi-visit-crypto.h b/include/qapi/qapi-visit-crypto.h
 new file mode 100644
-index 00000000..64b5404f
+index 000000000..64b5404f9
 --- /dev/null
 +++ b/include/qapi/qapi-visit-crypto.h
 @@ -0,0 +1,165 @@
@@ -19493,7 +19493,7 @@ index 00000000..64b5404f
 +#endif /* QAPI_VISIT_CRYPTO_H */
 diff --git a/include/qapi/qapi-visit-job.h b/include/qapi/qapi-visit-job.h
 new file mode 100644
-index 00000000..5b5df705
+index 000000000..5b5df7056
 --- /dev/null
 +++ b/include/qapi/qapi-visit-job.h
 @@ -0,0 +1,51 @@
@@ -19550,7 +19550,7 @@ index 00000000..5b5df705
 +#endif /* QAPI_VISIT_JOB_H */
 diff --git a/include/qapi/qapi-visit-sockets.h b/include/qapi/qapi-visit-sockets.h
 new file mode 100644
-index 00000000..5cec7a91
+index 000000000..5cec7a917
 --- /dev/null
 +++ b/include/qapi/qapi-visit-sockets.h
 @@ -0,0 +1,91 @@
@@ -19647,7 +19647,7 @@ index 00000000..5cec7a91
 +#endif /* QAPI_VISIT_SOCKETS_H */
 diff --git a/include/qapi/qapi-visit-yank.h b/include/qapi/qapi-visit-yank.h
 new file mode 100644
-index 00000000..3397ee66
+index 000000000..3397ee663
 --- /dev/null
 +++ b/include/qapi/qapi-visit-yank.h
 @@ -0,0 +1,45 @@
@@ -19698,7 +19698,7 @@ index 00000000..3397ee66
 +#endif /* QAPI_VISIT_YANK_H */
 diff --git a/include/qapi/qmp-event.h b/include/qapi/qmp-event.h
 new file mode 100644
-index 00000000..b60f1d3a
+index 000000000..b60f1d3a8
 --- /dev/null
 +++ b/include/qapi/qmp-event.h
 @@ -0,0 +1,18 @@
@@ -19722,7 +19722,7 @@ index 00000000..b60f1d3a
 +#endif
 diff --git a/include/qapi/qmp/dispatch.h b/include/qapi/qmp/dispatch.h
 new file mode 100644
-index 00000000..f2e95681
+index 000000000..f2e956813
 --- /dev/null
 +++ b/include/qapi/qmp/dispatch.h
 @@ -0,0 +1,67 @@
@@ -19795,7 +19795,7 @@ index 00000000..f2e95681
 +#endif
 diff --git a/include/qapi/qmp/json-parser.h b/include/qapi/qmp/json-parser.h
 new file mode 100644
-index 00000000..7345a9bd
+index 000000000..7345a9bd5
 --- /dev/null
 +++ b/include/qapi/qmp/json-parser.h
 @@ -0,0 +1,46 @@
@@ -19847,7 +19847,7 @@ index 00000000..7345a9bd
 +#endif
 diff --git a/include/qapi/qmp/json-writer.h b/include/qapi/qmp/json-writer.h
 new file mode 100644
-index 00000000..b70ba640
+index 000000000..b70ba6407
 --- /dev/null
 +++ b/include/qapi/qmp/json-writer.h
 @@ -0,0 +1,35 @@
@@ -19888,7 +19888,7 @@ index 00000000..b70ba640
 +#endif
 diff --git a/include/qapi/qmp/qbool.h b/include/qapi/qmp/qbool.h
 new file mode 100644
-index 00000000..0d097269
+index 000000000..0d0972693
 --- /dev/null
 +++ b/include/qapi/qmp/qbool.h
 @@ -0,0 +1,31 @@
@@ -19925,7 +19925,7 @@ index 00000000..0d097269
 +#endif /* QBOOL_H */
 diff --git a/include/qapi/qmp/qdict.h b/include/qapi/qmp/qdict.h
 new file mode 100644
-index 00000000..82e90fc0
+index 000000000..82e90fc07
 --- /dev/null
 +++ b/include/qapi/qmp/qdict.h
 @@ -0,0 +1,71 @@
@@ -20002,7 +20002,7 @@ index 00000000..82e90fc0
 +#endif /* QDICT_H */
 diff --git a/include/qapi/qmp/qerror.h b/include/qapi/qmp/qerror.h
 new file mode 100644
-index 00000000..38e89762
+index 000000000..38e89762b
 --- /dev/null
 +++ b/include/qapi/qmp/qerror.h
 @@ -0,0 +1,32 @@
@@ -20040,7 +20040,7 @@ index 00000000..38e89762
 +#endif /* QERROR_H */
 diff --git a/include/qapi/qmp/qjson.h b/include/qapi/qmp/qjson.h
 new file mode 100644
-index 00000000..7bd8d2de
+index 000000000..7bd8d2de1
 --- /dev/null
 +++ b/include/qapi/qmp/qjson.h
 @@ -0,0 +1,31 @@
@@ -20077,7 +20077,7 @@ index 00000000..7bd8d2de
 +#endif /* QJSON_H */
 diff --git a/include/qapi/qmp/qlist.h b/include/qapi/qmp/qlist.h
 new file mode 100644
-index 00000000..e4e985d4
+index 000000000..e4e985d43
 --- /dev/null
 +++ b/include/qapi/qmp/qlist.h
 @@ -0,0 +1,69 @@
@@ -20152,7 +20152,7 @@ index 00000000..e4e985d4
 +#endif /* QLIST_H */
 diff --git a/include/qapi/qmp/qnull.h b/include/qapi/qmp/qnull.h
 new file mode 100644
-index 00000000..7feb7c7d
+index 000000000..7feb7c7d8
 --- /dev/null
 +++ b/include/qapi/qmp/qnull.h
 @@ -0,0 +1,33 @@
@@ -20191,7 +20191,7 @@ index 00000000..7feb7c7d
 +#endif /* QNULL_H */
 diff --git a/include/qapi/qmp/qnum.h b/include/qapi/qmp/qnum.h
 new file mode 100644
-index 00000000..e86788dd
+index 000000000..e86788dd2
 --- /dev/null
 +++ b/include/qapi/qmp/qnum.h
 @@ -0,0 +1,75 @@
@@ -20272,7 +20272,7 @@ index 00000000..e86788dd
 +#endif /* QNUM_H */
 diff --git a/include/qapi/qmp/qobject.h b/include/qapi/qmp/qobject.h
 new file mode 100644
-index 00000000..256d7826
+index 000000000..256d78268
 --- /dev/null
 +++ b/include/qapi/qmp/qobject.h
 @@ -0,0 +1,144 @@
@@ -20422,7 +20422,7 @@ index 00000000..256d7826
 +#endif /* QOBJECT_H */
 diff --git a/include/qapi/qmp/qstring.h b/include/qapi/qmp/qstring.h
 new file mode 100644
-index 00000000..318d815d
+index 000000000..318d815d6
 --- /dev/null
 +++ b/include/qapi/qmp/qstring.h
 @@ -0,0 +1,33 @@
@@ -20461,7 +20461,7 @@ index 00000000..318d815d
 +#endif /* QSTRING_H */
 diff --git a/include/qapi/qobject-input-visitor.h b/include/qapi/qobject-input-visitor.h
 new file mode 100644
-index 00000000..95985e25
+index 000000000..95985e25e
 --- /dev/null
 +++ b/include/qapi/qobject-input-visitor.h
 @@ -0,0 +1,82 @@
@@ -20549,7 +20549,7 @@ index 00000000..95985e25
 +#endif
 diff --git a/include/qapi/qobject-output-visitor.h b/include/qapi/qobject-output-visitor.h
 new file mode 100644
-index 00000000..2b1726ba
+index 000000000..2b1726baf
 --- /dev/null
 +++ b/include/qapi/qobject-output-visitor.h
 @@ -0,0 +1,56 @@
@@ -20611,7 +20611,7 @@ index 00000000..2b1726ba
 +#endif
 diff --git a/include/qapi/string-input-visitor.h b/include/qapi/string-input-visitor.h
 new file mode 100644
-index 00000000..921f3875
+index 000000000..921f3875b
 --- /dev/null
 +++ b/include/qapi/string-input-visitor.h
 @@ -0,0 +1,27 @@
@@ -20644,7 +20644,7 @@ index 00000000..921f3875
 +#endif
 diff --git a/include/qapi/string-output-visitor.h b/include/qapi/string-output-visitor.h
 new file mode 100644
-index 00000000..b1ee473b
+index 000000000..b1ee473b3
 --- /dev/null
 +++ b/include/qapi/string-output-visitor.h
 @@ -0,0 +1,35 @@
@@ -20685,7 +20685,7 @@ index 00000000..b1ee473b
 +#endif
 diff --git a/include/qapi/util.h b/include/qapi/util.h
 new file mode 100644
-index 00000000..b8254247
+index 000000000..b8254247b
 --- /dev/null
 +++ b/include/qapi/util.h
 @@ -0,0 +1,72 @@
@@ -20763,7 +20763,7 @@ index 00000000..b8254247
 +#endif
 diff --git a/include/qapi/visitor-impl.h b/include/qapi/visitor-impl.h
 new file mode 100644
-index 00000000..2badec5b
+index 000000000..2badec5ba
 --- /dev/null
 +++ b/include/qapi/visitor-impl.h
 @@ -0,0 +1,137 @@
@@ -20906,7 +20906,7 @@ index 00000000..2badec5b
 +#endif
 diff --git a/include/qapi/visitor.h b/include/qapi/visitor.h
 new file mode 100644
-index 00000000..27b85d47
+index 000000000..27b85d470
 --- /dev/null
 +++ b/include/qapi/visitor.h
 @@ -0,0 +1,713 @@
@@ -21625,7 +21625,7 @@ index 00000000..27b85d47
 +#endif
 diff --git a/include/qcow2.h b/include/qcow2.h
 new file mode 100644
-index 00000000..a9e3481c
+index 000000000..a9e3481c6
 --- /dev/null
 +++ b/include/qcow2.h
 @@ -0,0 +1,1074 @@
@@ -22705,7 +22705,7 @@ index 00000000..a9e3481c
 +#endif
 diff --git a/include/qemu/atomic.h b/include/qemu/atomic.h
 new file mode 100644
-index 00000000..7a3f2e65
+index 000000000..7a3f2e657
 --- /dev/null
 +++ b/include/qemu/atomic.h
 @@ -0,0 +1,284 @@
@@ -22995,7 +22995,7 @@ index 00000000..7a3f2e65
 +#endif /* QEMU_ATOMIC_H */
 diff --git a/include/qemu/bitmap.h b/include/qemu/bitmap.h
 new file mode 100644
-index 00000000..1cf28844
+index 000000000..1cf288445
 --- /dev/null
 +++ b/include/qemu/bitmap.h
 @@ -0,0 +1,281 @@
@@ -23282,7 +23282,7 @@ index 00000000..1cf28844
 +#endif /* BITMAP_H */
 diff --git a/include/qemu/bitops.h b/include/qemu/bitops.h
 new file mode 100644
-index 00000000..2c0a2fe7
+index 000000000..2c0a2fe75
 --- /dev/null
 +++ b/include/qemu/bitops.h
 @@ -0,0 +1,634 @@
@@ -23922,7 +23922,7 @@ index 00000000..2c0a2fe7
 +#endif
 diff --git a/include/qemu/bswap.h b/include/qemu/bswap.h
 new file mode 100644
-index 00000000..ad22910a
+index 000000000..ad22910a5
 --- /dev/null
 +++ b/include/qemu/bswap.h
 @@ -0,0 +1,436 @@
@@ -24364,7 +24364,7 @@ index 00000000..ad22910a
 +#endif /* BSWAP_H */
 diff --git a/include/qemu/clang-tsa.h b/include/qemu/clang-tsa.h
 new file mode 100644
-index 00000000..ba06fb8c
+index 000000000..ba06fb8c9
 --- /dev/null
 +++ b/include/qemu/clang-tsa.h
 @@ -0,0 +1,114 @@
@@ -24484,7 +24484,7 @@ index 00000000..ba06fb8c
 +#endif /* #ifndef CLANG_TSA_H */
 diff --git a/include/qemu/compiler.h b/include/qemu/compiler.h
 new file mode 100644
-index 00000000..c06954cc
+index 000000000..c06954ccb
 --- /dev/null
 +++ b/include/qemu/compiler.h
 @@ -0,0 +1,276 @@
@@ -24766,7 +24766,7 @@ index 00000000..c06954cc
 +#endif /* COMPILER_H */
 diff --git a/include/qemu/config-file.h b/include/qemu/config-file.h
 new file mode 100644
-index 00000000..51b310fa
+index 000000000..51b310fa3
 --- /dev/null
 +++ b/include/qemu/config-file.h
 @@ -0,0 +1,31 @@
@@ -24803,7 +24803,7 @@ index 00000000..51b310fa
 +#endif /* QEMU_CONFIG_FILE_H */
 diff --git a/include/qemu/coroutine-core.h b/include/qemu/coroutine-core.h
 new file mode 100644
-index 00000000..503bad6e
+index 000000000..503bad6e0
 --- /dev/null
 +++ b/include/qemu/coroutine-core.h
 @@ -0,0 +1,154 @@
@@ -24963,7 +24963,7 @@ index 00000000..503bad6e
 +#endif
 diff --git a/include/qemu/coroutine-tls.h b/include/qemu/coroutine-tls.h
 new file mode 100644
-index 00000000..1558a826
+index 000000000..1558a826a
 --- /dev/null
 +++ b/include/qemu/coroutine-tls.h
 @@ -0,0 +1,165 @@
@@ -25134,7 +25134,7 @@ index 00000000..1558a826
 +#endif /* QEMU_COROUTINE_TLS_H */
 diff --git a/include/qemu/coroutine.h b/include/qemu/coroutine.h
 new file mode 100644
-index 00000000..ff308453
+index 000000000..ff3084538
 --- /dev/null
 +++ b/include/qemu/coroutine.h
 @@ -0,0 +1,311 @@
@@ -25451,7 +25451,7 @@ index 00000000..ff308453
 +#endif /* QEMU_COROUTINE_H */
 diff --git a/include/qemu/coroutine_int.h b/include/qemu/coroutine_int.h
 new file mode 100644
-index 00000000..1da14855
+index 000000000..1da148552
 --- /dev/null
 +++ b/include/qemu/coroutine_int.h
 @@ -0,0 +1,77 @@
@@ -25534,7 +25534,7 @@ index 00000000..1da14855
 +#endif
 diff --git a/include/qemu/ctype.h b/include/qemu/ctype.h
 new file mode 100644
-index 00000000..3691f098
+index 000000000..3691f0984
 --- /dev/null
 +++ b/include/qemu/ctype.h
 @@ -0,0 +1,27 @@
@@ -25567,7 +25567,7 @@ index 00000000..3691f098
 +#endif
 diff --git a/include/qemu/cutils.h b/include/qemu/cutils.h
 new file mode 100644
-index 00000000..da15547b
+index 000000000..da15547bf
 --- /dev/null
 +++ b/include/qemu/cutils.h
 @@ -0,0 +1,308 @@
@@ -25881,7 +25881,7 @@ index 00000000..da15547b
 +#endif
 diff --git a/include/qemu/defer-call.h b/include/qemu/defer-call.h
 new file mode 100644
-index 00000000..e2c1d245
+index 000000000..e2c1d2457
 --- /dev/null
 +++ b/include/qemu/defer-call.h
 @@ -0,0 +1,16 @@
@@ -25903,7 +25903,7 @@ index 00000000..e2c1d245
 +#endif /* QEMU_DEFER_CALL_H */
 diff --git a/include/qemu/error-report.h b/include/qemu/error-report.h
 new file mode 100644
-index 00000000..3ae2357f
+index 000000000..3ae2357fd
 --- /dev/null
 +++ b/include/qemu/error-report.h
 @@ -0,0 +1,77 @@
@@ -25986,7 +25986,7 @@ index 00000000..3ae2357f
 +#endif
 diff --git a/include/qemu/event_notifier.h b/include/qemu/event_notifier.h
 new file mode 100644
-index 00000000..8a4ff308
+index 000000000..8a4ff308e
 --- /dev/null
 +++ b/include/qemu/event_notifier.h
 @@ -0,0 +1,46 @@
@@ -26038,7 +26038,7 @@ index 00000000..8a4ff308
 +#endif
 diff --git a/include/qemu/futex.h b/include/qemu/futex.h
 new file mode 100644
-index 00000000..91ae8896
+index 000000000..91ae88966
 --- /dev/null
 +++ b/include/qemu/futex.h
 @@ -0,0 +1,41 @@
@@ -26085,7 +26085,7 @@ index 00000000..91ae8896
 +#endif /* QEMU_FUTEX_H */
 diff --git a/include/qemu/hbitmap.h b/include/qemu/hbitmap.h
 new file mode 100644
-index 00000000..8136e336
+index 000000000..8136e3367
 --- /dev/null
 +++ b/include/qemu/hbitmap.h
 @@ -0,0 +1,353 @@
@@ -26444,7 +26444,7 @@ index 00000000..8136e336
 +#endif
 diff --git a/include/qemu/help_option.h b/include/qemu/help_option.h
 new file mode 100644
-index 00000000..ca6389a1
+index 000000000..ca6389a15
 --- /dev/null
 +++ b/include/qemu/help_option.h
 @@ -0,0 +1,33 @@
@@ -26483,7 +26483,7 @@ index 00000000..ca6389a1
 +#endif
 diff --git a/include/qemu/host-utils.h b/include/qemu/host-utils.h
 new file mode 100644
-index 00000000..ead97d35
+index 000000000..ead97d354
 --- /dev/null
 +++ b/include/qemu/host-utils.h
 @@ -0,0 +1,861 @@
@@ -27350,7 +27350,7 @@ index 00000000..ead97d35
 +#endif
 diff --git a/include/qemu/id.h b/include/qemu/id.h
 new file mode 100644
-index 00000000..46b759b2
+index 000000000..46b759b28
 --- /dev/null
 +++ b/include/qemu/id.h
 @@ -0,0 +1,15 @@
@@ -27371,7 +27371,7 @@ index 00000000..46b759b2
 +#endif
 diff --git a/include/qemu/iov.h b/include/qemu/iov.h
 new file mode 100644
-index 00000000..63a1c019
+index 000000000..63a1c0196
 --- /dev/null
 +++ b/include/qemu/iov.h
 @@ -0,0 +1,250 @@
@@ -27627,7 +27627,7 @@ index 00000000..63a1c019
 +#endif
 diff --git a/include/qemu/job.h b/include/qemu/job.h
 new file mode 100644
-index 00000000..2b873f25
+index 000000000..2b873f257
 --- /dev/null
 +++ b/include/qemu/job.h
 @@ -0,0 +1,731 @@
@@ -28364,7 +28364,7 @@ index 00000000..2b873f25
 +#endif
 diff --git a/include/qemu/lockable.h b/include/qemu/lockable.h
 new file mode 100644
-index 00000000..66713bd4
+index 000000000..66713bd42
 --- /dev/null
 +++ b/include/qemu/lockable.h
 @@ -0,0 +1,184 @@
@@ -28554,7 +28554,7 @@ index 00000000..66713bd4
 +#endif
 diff --git a/include/qemu/main-loop.h b/include/qemu/main-loop.h
 new file mode 100644
-index 00000000..5764db15
+index 000000000..5764db157
 --- /dev/null
 +++ b/include/qemu/main-loop.h
 @@ -0,0 +1,411 @@
@@ -28971,7 +28971,7 @@ index 00000000..5764db15
 +#endif
 diff --git a/include/qemu/memalign.h b/include/qemu/memalign.h
 new file mode 100644
-index 00000000..fa299f3b
+index 000000000..fa299f3bf
 --- /dev/null
 +++ b/include/qemu/memalign.h
 @@ -0,0 +1,61 @@
@@ -29038,7 +29038,7 @@ index 00000000..fa299f3b
 +#endif
 diff --git a/include/qemu/module.h b/include/qemu/module.h
 new file mode 100644
-index 00000000..c37ce74b
+index 000000000..c37ce74b1
 --- /dev/null
 +++ b/include/qemu/module.h
 @@ -0,0 +1,192 @@
@@ -29236,7 +29236,7 @@ index 00000000..c37ce74b
 +#endif
 diff --git a/include/qemu/notify.h b/include/qemu/notify.h
 new file mode 100644
-index 00000000..abf18dbf
+index 000000000..abf18dbf5
 --- /dev/null
 +++ b/include/qemu/notify.h
 @@ -0,0 +1,78 @@
@@ -29320,7 +29320,7 @@ index 00000000..abf18dbf
 +#endif
 diff --git a/include/qemu/option.h b/include/qemu/option.h
 new file mode 100644
-index 00000000..01e673ae
+index 000000000..01e673ae0
 --- /dev/null
 +++ b/include/qemu/option.h
 @@ -0,0 +1,151 @@
@@ -29477,7 +29477,7 @@ index 00000000..01e673ae
 +#endif
 diff --git a/include/qemu/option_int.h b/include/qemu/option_int.h
 new file mode 100644
-index 00000000..5dd9a516
+index 000000000..5dd9a5162
 --- /dev/null
 +++ b/include/qemu/option_int.h
 @@ -0,0 +1,54 @@
@@ -29537,7 +29537,7 @@ index 00000000..5dd9a516
 +#endif
 diff --git a/include/qemu/osdep.h b/include/qemu/osdep.h
 new file mode 100644
-index 00000000..fe7c3c5f
+index 000000000..fe7c3c5f6
 --- /dev/null
 +++ b/include/qemu/osdep.h
 @@ -0,0 +1,831 @@
@@ -30374,7 +30374,7 @@ index 00000000..fe7c3c5f
 +#endif
 diff --git a/include/qemu/processor.h b/include/qemu/processor.h
 new file mode 100644
-index 00000000..9f0dcdf2
+index 000000000..9f0dcdf28
 --- /dev/null
 +++ b/include/qemu/processor.h
 @@ -0,0 +1,25 @@
@@ -30405,7 +30405,7 @@ index 00000000..9f0dcdf2
 +#endif /* QEMU_PROCESSOR_H */
 diff --git a/include/qemu/progress_meter.h b/include/qemu/progress_meter.h
 new file mode 100644
-index 00000000..0f2c0a32
+index 000000000..0f2c0a32d
 --- /dev/null
 +++ b/include/qemu/progress_meter.h
 @@ -0,0 +1,62 @@
@@ -30473,7 +30473,7 @@ index 00000000..0f2c0a32
 +#endif /* QEMU_PROGRESS_METER_H */
 diff --git a/include/qemu/qdist.h b/include/qemu/qdist.h
 new file mode 100644
-index 00000000..bfb32115
+index 000000000..bfb321153
 --- /dev/null
 +++ b/include/qemu/qdist.h
 @@ -0,0 +1,61 @@
@@ -30540,7 +30540,7 @@ index 00000000..bfb32115
 +#endif /* QEMU_QDIST_H */
 diff --git a/include/qemu/qemu-print.h b/include/qemu/qemu-print.h
 new file mode 100644
-index 00000000..1b709206
+index 000000000..1b7092064
 --- /dev/null
 +++ b/include/qemu/qemu-print.h
 @@ -0,0 +1,23 @@
@@ -30569,7 +30569,7 @@ index 00000000..1b709206
 +#endif
 diff --git a/include/qemu/qemu-progress.h b/include/qemu/qemu-progress.h
 new file mode 100644
-index 00000000..137e1c31
+index 000000000..137e1c316
 --- /dev/null
 +++ b/include/qemu/qemu-progress.h
 @@ -0,0 +1,8 @@
@@ -30583,7 +30583,7 @@ index 00000000..137e1c31
 +#endif /* QEMU_PROGRESS_H */
 diff --git a/include/qemu/qsp.h b/include/qemu/qsp.h
 new file mode 100644
-index 00000000..bf36aabf
+index 000000000..bf36aabfa
 --- /dev/null
 +++ b/include/qemu/qsp.h
 @@ -0,0 +1,27 @@
@@ -30616,7 +30616,7 @@ index 00000000..bf36aabf
 +#endif /* QEMU_QSP_H */
 diff --git a/include/qemu/queue.h b/include/qemu/queue.h
 new file mode 100644
-index 00000000..e029e7bf
+index 000000000..e029e7bf6
 --- /dev/null
 +++ b/include/qemu/queue.h
 @@ -0,0 +1,576 @@
@@ -31198,7 +31198,7 @@ index 00000000..e029e7bf
 +#endif /* QEMU_SYS_QUEUE_H */
 diff --git a/include/qemu/range.h b/include/qemu/range.h
 new file mode 100644
-index 00000000..d446ad88
+index 000000000..d446ad885
 --- /dev/null
 +++ b/include/qemu/range.h
 @@ -0,0 +1,247 @@
@@ -31451,7 +31451,7 @@ index 00000000..d446ad88
 +#endif
 diff --git a/include/qemu/ratelimit.h b/include/qemu/ratelimit.h
 new file mode 100644
-index 00000000..48bf59e8
+index 000000000..48bf59e85
 --- /dev/null
 +++ b/include/qemu/ratelimit.h
 @@ -0,0 +1,97 @@
@@ -31554,7 +31554,7 @@ index 00000000..48bf59e8
 +#endif
 diff --git a/include/qemu/rcu.h b/include/qemu/rcu.h
 new file mode 100644
-index 00000000..fea058aa
+index 000000000..fea058aa9
 --- /dev/null
 +++ b/include/qemu/rcu.h
 @@ -0,0 +1,198 @@
@@ -31758,7 +31758,7 @@ index 00000000..fea058aa
 +#endif /* QEMU_RCU_H */
 diff --git a/include/qemu/rcu_queue.h b/include/qemu/rcu_queue.h
 new file mode 100644
-index 00000000..4e6298d4
+index 000000000..4e6298d47
 --- /dev/null
 +++ b/include/qemu/rcu_queue.h
 @@ -0,0 +1,309 @@
@@ -32073,7 +32073,7 @@ index 00000000..4e6298d4
 +#endif /* QEMU_RCU_QUEUE_H */
 diff --git a/include/qemu/sockets.h b/include/qemu/sockets.h
 new file mode 100644
-index 00000000..d935fd80
+index 000000000..d935fd80d
 --- /dev/null
 +++ b/include/qemu/sockets.h
 @@ -0,0 +1,156 @@
@@ -32235,7 +32235,7 @@ index 00000000..d935fd80
 +#endif /* QEMU_SOCKETS_H */
 diff --git a/include/qemu/stats64.h b/include/qemu/stats64.h
 new file mode 100644
-index 00000000..99b5cb72
+index 000000000..99b5cb724
 --- /dev/null
 +++ b/include/qemu/stats64.h
 @@ -0,0 +1,199 @@
@@ -32440,7 +32440,7 @@ index 00000000..99b5cb72
 +#endif
 diff --git a/include/qemu/sys_membarrier.h b/include/qemu/sys_membarrier.h
 new file mode 100644
-index 00000000..e7774891
+index 000000000..e7774891f
 --- /dev/null
 +++ b/include/qemu/sys_membarrier.h
 @@ -0,0 +1,27 @@
@@ -32473,7 +32473,7 @@ index 00000000..e7774891
 +#endif
 diff --git a/include/qemu/thread-posix.h b/include/qemu/thread-posix.h
 new file mode 100644
-index 00000000..5f2f3d13
+index 000000000..5f2f3d138
 --- /dev/null
 +++ b/include/qemu/thread-posix.h
 @@ -0,0 +1,48 @@
@@ -32527,7 +32527,7 @@ index 00000000..5f2f3d13
 +#endif
 diff --git a/include/qemu/thread.h b/include/qemu/thread.h
 new file mode 100644
-index 00000000..fb74e21c
+index 000000000..fb74e21c0
 --- /dev/null
 +++ b/include/qemu/thread.h
 @@ -0,0 +1,407 @@
@@ -32940,7 +32940,7 @@ index 00000000..fb74e21c
 +#endif
 diff --git a/include/qemu/timed-average.h b/include/qemu/timed-average.h
 new file mode 100644
-index 00000000..08245e7a
+index 000000000..08245e7a1
 --- /dev/null
 +++ b/include/qemu/timed-average.h
 @@ -0,0 +1,63 @@
@@ -33009,7 +33009,7 @@ index 00000000..08245e7a
 +#endif
 diff --git a/include/qemu/timer.h b/include/qemu/timer.h
 new file mode 100644
-index 00000000..fa56ec94
+index 000000000..fa56ec948
 --- /dev/null
 +++ b/include/qemu/timer.h
 @@ -0,0 +1,1038 @@
@@ -34053,7 +34053,7 @@ index 00000000..fa56ec94
 +#endif
 diff --git a/include/qemu/transactions.h b/include/qemu/transactions.h
 new file mode 100644
-index 00000000..2f2060ac
+index 000000000..2f2060acd
 --- /dev/null
 +++ b/include/qemu/transactions.h
 @@ -0,0 +1,66 @@
@@ -34125,7 +34125,7 @@ index 00000000..2f2060ac
 +#endif /* QEMU_TRANSACTIONS_H */
 diff --git a/include/qemu/typedefs.h b/include/qemu/typedefs.h
 new file mode 100644
-index 00000000..9d222dc3
+index 000000000..9d222dc37
 --- /dev/null
 +++ b/include/qemu/typedefs.h
 @@ -0,0 +1,134 @@
@@ -34265,7 +34265,7 @@ index 00000000..9d222dc3
 +#endif /* QEMU_TYPEDEFS_H */
 diff --git a/include/qemu/unicode.h b/include/qemu/unicode.h
 new file mode 100644
-index 00000000..7fa10b8e
+index 000000000..7fa10b8e6
 --- /dev/null
 +++ b/include/qemu/unicode.h
 @@ -0,0 +1,7 @@
@@ -34278,7 +34278,7 @@ index 00000000..7fa10b8e
 +#endif
 diff --git a/include/qemu/units.h b/include/qemu/units.h
 new file mode 100644
-index 00000000..692db3fb
+index 000000000..692db3fbb
 --- /dev/null
 +++ b/include/qemu/units.h
 @@ -0,0 +1,20 @@
@@ -34304,7 +34304,7 @@ index 00000000..692db3fb
 +#endif
 diff --git a/include/qemu/uri.h b/include/qemu/uri.h
 new file mode 100644
-index 00000000..255e61f4
+index 000000000..255e61f45
 --- /dev/null
 +++ b/include/qemu/uri.h
 @@ -0,0 +1,99 @@
@@ -34409,7 +34409,7 @@ index 00000000..255e61f4
 +#endif /* QEMU_URI_H */
 diff --git a/include/qemu/yank.h b/include/qemu/yank.h
 new file mode 100644
-index 00000000..3d88af69
+index 000000000..3d88af699
 --- /dev/null
 +++ b/include/qemu/yank.h
 @@ -0,0 +1,87 @@
@@ -34502,7 +34502,7 @@ index 00000000..3d88af69
 +#endif
 diff --git a/include/qom/object.h b/include/qom/object.h
 new file mode 100644
-index 00000000..13d3a655
+index 000000000..13d3a655d
 --- /dev/null
 +++ b/include/qom/object.h
 @@ -0,0 +1,2058 @@
@@ -36566,7 +36566,7 @@ index 00000000..13d3a655
 +#endif
 diff --git a/include/qom/qom-qobject.h b/include/qom/qom-qobject.h
 new file mode 100644
-index 00000000..73e4e0e4
+index 000000000..73e4e0e47
 --- /dev/null
 +++ b/include/qom/qom-qobject.h
 @@ -0,0 +1,43 @@
@@ -36615,7 +36615,7 @@ index 00000000..73e4e0e4
 +#endif
 diff --git a/include/sysemu/block-backend-common.h b/include/sysemu/block-backend-common.h
 new file mode 100644
-index 00000000..780cea73
+index 000000000..780cea730
 --- /dev/null
 +++ b/include/sysemu/block-backend-common.h
 @@ -0,0 +1,103 @@
@@ -36724,7 +36724,7 @@ index 00000000..780cea73
 +#endif /* BLOCK_BACKEND_COMMON_H */
 diff --git a/include/sysemu/block-backend-global-state.h b/include/sysemu/block-backend-global-state.h
 new file mode 100644
-index 00000000..49c12b0f
+index 000000000..49c12b0fa
 --- /dev/null
 +++ b/include/sysemu/block-backend-global-state.h
 @@ -0,0 +1,133 @@
@@ -36863,7 +36863,7 @@ index 00000000..49c12b0f
 +#endif /* BLOCK_BACKEND_GLOBAL_STATE_H */
 diff --git a/include/sysemu/block-backend-io.h b/include/sysemu/block-backend-io.h
 new file mode 100644
-index 00000000..d174275a
+index 000000000..d174275a5
 --- /dev/null
 +++ b/include/sysemu/block-backend-io.h
 @@ -0,0 +1,230 @@
@@ -37099,7 +37099,7 @@ index 00000000..d174275a
 +#endif /* BLOCK_BACKEND_IO_H */
 diff --git a/include/sysemu/block-backend.h b/include/sysemu/block-backend.h
 new file mode 100644
-index 00000000..038be9fc
+index 000000000..038be9fc4
 --- /dev/null
 +++ b/include/sysemu/block-backend.h
 @@ -0,0 +1,21 @@
@@ -37126,7 +37126,7 @@ index 00000000..038be9fc
 +#endif
 diff --git a/include/sysemu/blockdev.h b/include/sysemu/blockdev.h
 new file mode 100644
-index 00000000..3211b165
+index 000000000..3211b1651
 --- /dev/null
 +++ b/include/sysemu/blockdev.h
 @@ -0,0 +1,64 @@
@@ -37196,7 +37196,7 @@ index 00000000..3211b165
 +#endif
 diff --git a/include/sysemu/cpu-timers.h b/include/sysemu/cpu-timers.h
 new file mode 100644
-index 00000000..7bfa960f
+index 000000000..7bfa960fb
 --- /dev/null
 +++ b/include/sysemu/cpu-timers.h
 @@ -0,0 +1,104 @@
@@ -37306,7 +37306,7 @@ index 00000000..7bfa960f
 +#endif /* SYSEMU_CPU_TIMERS_H */
 diff --git a/include/sysemu/os-posix.h b/include/sysemu/os-posix.h
 new file mode 100644
-index 00000000..b881ac6c
+index 000000000..b881ac6c6
 --- /dev/null
 +++ b/include/sysemu/os-posix.h
 @@ -0,0 +1,101 @@
@@ -37413,7 +37413,7 @@ index 00000000..b881ac6c
 +#endif
 diff --git a/qcow2/LICENSE-gpl-2.0.txt b/qcow2/LICENSE-gpl-2.0.txt
 new file mode 100644
-index 00000000..9efa6fbc
+index 000000000..9efa6fbc9
 --- /dev/null
 +++ b/qcow2/LICENSE-gpl-2.0.txt
 @@ -0,0 +1,338 @@
@@ -37757,7 +37757,7 @@ index 00000000..9efa6fbc
 +Public License instead of this License.
 diff --git a/qcow2/lib/authz/base.c b/qcow2/lib/authz/base.c
 new file mode 100644
-index 00000000..f2b7fbe9
+index 000000000..f2b7fbe9c
 --- /dev/null
 +++ b/qcow2/lib/authz/base.c
 @@ -0,0 +1,83 @@
@@ -37846,7 +37846,7 @@ index 00000000..f2b7fbe9
 +
 diff --git a/qcow2/lib/block.c b/qcow2/lib/block.c
 new file mode 100644
-index 00000000..c317de9e
+index 000000000..c317de9ea
 --- /dev/null
 +++ b/qcow2/lib/block.c
 @@ -0,0 +1,8432 @@
@@ -46284,7 +46284,7 @@ index 00000000..c317de9e
 +}
 diff --git a/qcow2/lib/block/accounting.c b/qcow2/lib/block/accounting.c
 new file mode 100644
-index 00000000..28297453
+index 000000000..282974537
 --- /dev/null
 +++ b/qcow2/lib/block/accounting.c
 @@ -0,0 +1,298 @@
@@ -46588,7 +46588,7 @@ index 00000000..28297453
 +}
 diff --git a/qcow2/lib/block/aio_task.c b/qcow2/lib/block/aio_task.c
 new file mode 100644
-index 00000000..9bd17ea2
+index 000000000..9bd17ea2c
 --- /dev/null
 +++ b/qcow2/lib/block/aio_task.c
 @@ -0,0 +1,126 @@
@@ -46720,7 +46720,7 @@ index 00000000..9bd17ea2
 +}
 diff --git a/qcow2/lib/block/block-backend.c b/qcow2/lib/block/block-backend.c
 new file mode 100644
-index 00000000..db6f9b92
+index 000000000..db6f9b92a
 --- /dev/null
 +++ b/qcow2/lib/block/block-backend.c
 @@ -0,0 +1,2899 @@
@@ -49625,7 +49625,7 @@ index 00000000..db6f9b92
 +}
 diff --git a/qcow2/lib/block/block-gen.c b/qcow2/lib/block/block-gen.c
 new file mode 100644
-index 00000000..ff2832fa
+index 000000000..ff2832faf
 --- /dev/null
 +++ b/qcow2/lib/block/block-gen.c
 @@ -0,0 +1,2636 @@
@@ -52267,7 +52267,7 @@ index 00000000..ff2832fa
 +}
 diff --git a/qcow2/lib/block/block-gen.h b/qcow2/lib/block/block-gen.h
 new file mode 100644
-index 00000000..89b7daaa
+index 000000000..89b7daaa1
 --- /dev/null
 +++ b/qcow2/lib/block/block-gen.h
 @@ -0,0 +1,46 @@
@@ -52319,7 +52319,7 @@ index 00000000..89b7daaa
 +#endif /* BLOCK_BLOCK_GEN_H */
 diff --git a/qcow2/lib/block/commit.c b/qcow2/lib/block/commit.c
 new file mode 100644
-index 00000000..7c3fdcb0
+index 000000000..7c3fdcb0c
 --- /dev/null
 +++ b/qcow2/lib/block/commit.c
 @@ -0,0 +1,600 @@
@@ -52925,7 +52925,7 @@ index 00000000..7c3fdcb0
 +}
 diff --git a/qcow2/lib/block/coroutines.h b/qcow2/lib/block/coroutines.h
 new file mode 100644
-index 00000000..f3226682
+index 000000000..f3226682d
 --- /dev/null
 +++ b/qcow2/lib/block/coroutines.h
 @@ -0,0 +1,92 @@
@@ -53023,7 +53023,7 @@ index 00000000..f3226682
 +#endif /* BLOCK_COROUTINES_H */
 diff --git a/qcow2/lib/block/dirty-bitmap.c b/qcow2/lib/block/dirty-bitmap.c
 new file mode 100644
-index 00000000..13a19797
+index 000000000..13a197975
 --- /dev/null
 +++ b/qcow2/lib/block/dirty-bitmap.c
 @@ -0,0 +1,890 @@
@@ -53919,7 +53919,7 @@ index 00000000..13a19797
 +}
 diff --git a/qcow2/lib/block/file-posix.c b/qcow2/lib/block/file-posix.c
 new file mode 100644
-index 00000000..ff928b5e
+index 000000000..ff928b5e8
 --- /dev/null
 +++ b/qcow2/lib/block/file-posix.c
 @@ -0,0 +1,4565 @@
@@ -58490,7 +58490,7 @@ index 00000000..ff928b5e
 +block_init(bdrv_file_init);
 diff --git a/qcow2/lib/block/graph-lock.c b/qcow2/lib/block/graph-lock.c
 new file mode 100644
-index 00000000..c81162b1
+index 000000000..c81162b14
 --- /dev/null
 +++ b/qcow2/lib/block/graph-lock.c
 @@ -0,0 +1,281 @@
@@ -58777,7 +58777,7 @@ index 00000000..c81162b1
 +}
 diff --git a/qcow2/lib/block/io.c b/qcow2/lib/block/io.c
 new file mode 100644
-index 00000000..301514c8
+index 000000000..301514c88
 --- /dev/null
 +++ b/qcow2/lib/block/io.c
 @@ -0,0 +1,3755 @@
@@ -62538,7 +62538,7 @@ index 00000000..301514c8
 +}
 diff --git a/qcow2/lib/block/linux-aio.c b/qcow2/lib/block/linux-aio.c
 new file mode 100644
-index 00000000..e3b5ec9a
+index 000000000..e3b5ec9ab
 --- /dev/null
 +++ b/qcow2/lib/block/linux-aio.c
 @@ -0,0 +1,507 @@
@@ -63051,7 +63051,7 @@ index 00000000..e3b5ec9a
 +}
 diff --git a/qcow2/lib/block/mirror.c b/qcow2/lib/block/mirror.c
 new file mode 100644
-index 00000000..61f0a717
+index 000000000..61f0a717b
 --- /dev/null
 +++ b/qcow2/lib/block/mirror.c
 @@ -0,0 +1,2082 @@
@@ -65139,7 +65139,7 @@ index 00000000..61f0a717
 +}
 diff --git a/qcow2/lib/block/monitor/bitmap-qmp-cmds.c b/qcow2/lib/block/monitor/bitmap-qmp-cmds.c
 new file mode 100644
-index 00000000..a738e7bb
+index 000000000..a738e7bbf
 --- /dev/null
 +++ b/qcow2/lib/block/monitor/bitmap-qmp-cmds.c
 @@ -0,0 +1,317 @@
@@ -65462,7 +65462,7 @@ index 00000000..a738e7bb
 +}
 diff --git a/qcow2/lib/block/progress_meter.c b/qcow2/lib/block/progress_meter.c
 new file mode 100644
-index 00000000..31a170a2
+index 000000000..31a170a2c
 --- /dev/null
 +++ b/qcow2/lib/block/progress_meter.c
 @@ -0,0 +1,66 @@
@@ -65534,7 +65534,7 @@ index 00000000..31a170a2
 +}
 diff --git a/qcow2/lib/block/qapi.c b/qcow2/lib/block/qapi.c
 new file mode 100644
-index 00000000..2b5793f1
+index 000000000..2b5793f1d
 --- /dev/null
 +++ b/qcow2/lib/block/qapi.c
 @@ -0,0 +1,1012 @@
@@ -66552,7 +66552,7 @@ index 00000000..2b5793f1
 +}
 diff --git a/qcow2/lib/block/raw-format.c b/qcow2/lib/block/raw-format.c
 new file mode 100644
-index 00000000..ac7e8495
+index 000000000..ac7e8495f
 --- /dev/null
 +++ b/qcow2/lib/block/raw-format.c
 @@ -0,0 +1,682 @@
@@ -67240,7 +67240,7 @@ index 00000000..ac7e8495
 +block_init(bdrv_raw_init);
 diff --git a/qcow2/lib/block/snapshot.c b/qcow2/lib/block/snapshot.c
 new file mode 100644
-index 00000000..8fd17567
+index 000000000..8fd175677
 --- /dev/null
 +++ b/qcow2/lib/block/snapshot.c
 @@ -0,0 +1,780 @@
@@ -68026,7 +68026,7 @@ index 00000000..8fd17567
 +}
 diff --git a/qcow2/lib/blockdev.c b/qcow2/lib/blockdev.c
 new file mode 100644
-index 00000000..835064ed
+index 000000000..835064ed0
 --- /dev/null
 +++ b/qcow2/lib/blockdev.c
 @@ -0,0 +1,3649 @@
@@ -71681,7 +71681,7 @@ index 00000000..835064ed
 +};
 diff --git a/qcow2/lib/blockjob.c b/qcow2/lib/blockjob.c
 new file mode 100644
-index 00000000..d5f29e14
+index 000000000..d5f29e14a
 --- /dev/null
 +++ b/qcow2/lib/blockjob.c
 @@ -0,0 +1,630 @@
@@ -72317,7 +72317,7 @@ index 00000000..d5f29e14
 +}
 diff --git a/qcow2/lib/hw/block/block.c b/qcow2/lib/hw/block/block.c
 new file mode 100644
-index 00000000..3ceca7dc
+index 000000000..3ceca7dce
 --- /dev/null
 +++ b/qcow2/lib/hw/block/block.c
 @@ -0,0 +1,278 @@
@@ -72601,7 +72601,7 @@ index 00000000..3ceca7dc
 +}
 diff --git a/qcow2/lib/hw/block/hd-geometry.c b/qcow2/lib/hw/block/hd-geometry.c
 new file mode 100644
-index 00000000..2b0af443
+index 000000000..2b0af4430
 --- /dev/null
 +++ b/qcow2/lib/hw/block/hd-geometry.c
 @@ -0,0 +1,168 @@
@@ -72775,7 +72775,7 @@ index 00000000..2b0af443
 +}
 diff --git a/qcow2/lib/io/channel-file.c b/qcow2/lib/io/channel-file.c
 new file mode 100644
-index 00000000..2ea8d083
+index 000000000..2ea8d0836
 --- /dev/null
 +++ b/qcow2/lib/io/channel-file.c
 @@ -0,0 +1,324 @@
@@ -73105,7 +73105,7 @@ index 00000000..2ea8d083
 +type_init(qio_channel_file_register_types);
 diff --git a/qcow2/lib/io/channel-socket.c b/qcow2/lib/io/channel-socket.c
 new file mode 100644
-index 00000000..608bcf06
+index 000000000..608bcf066
 --- /dev/null
 +++ b/qcow2/lib/io/channel-socket.c
 @@ -0,0 +1,985 @@
@@ -74096,7 +74096,7 @@ index 00000000..608bcf06
 +type_init(qio_channel_socket_register_types);
 diff --git a/qcow2/lib/io/channel-util.c b/qcow2/lib/io/channel-util.c
 new file mode 100644
-index 00000000..4b340d46
+index 000000000..4b340d46d
 --- /dev/null
 +++ b/qcow2/lib/io/channel-util.c
 @@ -0,0 +1,62 @@
@@ -74164,7 +74164,7 @@ index 00000000..4b340d46
 +}
 diff --git a/qcow2/lib/io/channel-watch.c b/qcow2/lib/io/channel-watch.c
 new file mode 100644
-index 00000000..64b486e3
+index 000000000..64b486e37
 --- /dev/null
 +++ b/qcow2/lib/io/channel-watch.c
 @@ -0,0 +1,347 @@
@@ -74517,7 +74517,7 @@ index 00000000..64b486e3
 +}
 diff --git a/qcow2/lib/io/channel.c b/qcow2/lib/io/channel.c
 new file mode 100644
-index 00000000..e3f17c24
+index 000000000..e3f17c24a
 --- /dev/null
 +++ b/qcow2/lib/io/channel.c
 @@ -0,0 +1,808 @@
@@ -75331,7 +75331,7 @@ index 00000000..e3f17c24
 +type_init(qio_channel_register_types);
 diff --git a/qcow2/lib/io/task.c b/qcow2/lib/io/task.c
 new file mode 100644
-index 00000000..451f26f8
+index 000000000..451f26f8b
 --- /dev/null
 +++ b/qcow2/lib/io/task.c
 @@ -0,0 +1,241 @@
@@ -75578,7 +75578,7 @@ index 00000000..451f26f8
 +}
 diff --git a/qcow2/lib/job-qmp.c b/qcow2/lib/job-qmp.c
 new file mode 100644
-index 00000000..9e26fa89
+index 000000000..9e26fa899
 --- /dev/null
 +++ b/qcow2/lib/job-qmp.c
 @@ -0,0 +1,188 @@
@@ -75772,7 +75772,7 @@ index 00000000..9e26fa89
 +}
 diff --git a/qcow2/lib/job.c b/qcow2/lib/job.c
 new file mode 100644
-index 00000000..660ce22c
+index 000000000..660ce22c5
 --- /dev/null
 +++ b/qcow2/lib/job.c
 @@ -0,0 +1,1264 @@
@@ -77042,7 +77042,7 @@ index 00000000..660ce22c
 +}
 diff --git a/qcow2/lib/qapi/qapi-clone-visitor.c b/qcow2/lib/qapi/qapi-clone-visitor.c
 new file mode 100644
-index 00000000..bbf95369
+index 000000000..bbf953698
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-clone-visitor.c
 @@ -0,0 +1,182 @@
@@ -77230,7 +77230,7 @@ index 00000000..bbf95369
 +}
 diff --git a/qcow2/lib/qapi/qapi-dealloc-visitor.c b/qcow2/lib/qapi/qapi-dealloc-visitor.c
 new file mode 100644
-index 00000000..ef283f29
+index 000000000..ef283f296
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-dealloc-visitor.c
 @@ -0,0 +1,143 @@
@@ -77379,7 +77379,7 @@ index 00000000..ef283f29
 +}
 diff --git a/qcow2/lib/qapi/qapi-emit-events.h b/qcow2/lib/qapi/qapi-emit-events.h
 new file mode 100644
-index 00000000..725da1d4
+index 000000000..725da1d4c
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-emit-events.h
 @@ -0,0 +1,83 @@
@@ -77468,7 +77468,7 @@ index 00000000..725da1d4
 +#endif /* QAPI_EMIT_EVENTS_H */
 diff --git a/qcow2/lib/qapi/qapi-events-block-core.c b/qcow2/lib/qapi/qapi-events-block-core.c
 new file mode 100644
-index 00000000..a08a710c
+index 000000000..a08a710ce
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-events-block-core.c
 @@ -0,0 +1,323 @@
@@ -77797,7 +77797,7 @@ index 00000000..a08a710c
 +char qapi_dummy_qapi_events_block_core_c;
 diff --git a/qcow2/lib/qapi/qapi-events-job.c b/qcow2/lib/qapi/qapi-events-job.c
 new file mode 100644
-index 00000000..cb5c3b45
+index 000000000..cb5c3b455
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-events-job.c
 @@ -0,0 +1,53 @@
@@ -77856,7 +77856,7 @@ index 00000000..cb5c3b45
 +char qapi_dummy_qapi_events_job_c;
 diff --git a/qcow2/lib/qapi/qapi-types-block-core.c b/qcow2/lib/qapi/qapi-types-block-core.c
 new file mode 100644
-index 00000000..f4ee0d21
+index 000000000..f4ee0d21e
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-types-block-core.c
 @@ -0,0 +1,2484 @@
@@ -80346,7 +80346,7 @@ index 00000000..f4ee0d21
 +char qapi_dummy_qapi_types_block_core_c;
 diff --git a/qcow2/lib/qapi/qapi-types-common.c b/qcow2/lib/qapi/qapi-types-common.c
 new file mode 100644
-index 00000000..16045e73
+index 000000000..16045e73a
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-types-common.c
 @@ -0,0 +1,141 @@
@@ -80493,7 +80493,7 @@ index 00000000..16045e73
 +char qapi_dummy_qapi_types_common_c;
 diff --git a/qcow2/lib/qapi/qapi-types-crypto.c b/qcow2/lib/qapi/qapi-types-crypto.c
 new file mode 100644
-index 00000000..cb8f701a
+index 000000000..cb8f701ae
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-types-crypto.c
 @@ -0,0 +1,413 @@
@@ -80912,7 +80912,7 @@ index 00000000..cb8f701a
 +char qapi_dummy_qapi_types_crypto_c;
 diff --git a/qcow2/lib/qapi/qapi-types-job.c b/qcow2/lib/qapi/qapi-types-job.c
 new file mode 100644
-index 00000000..eba27079
+index 000000000..eba27079d
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-types-job.c
 @@ -0,0 +1,91 @@
@@ -81009,7 +81009,7 @@ index 00000000..eba27079
 +char qapi_dummy_qapi_types_job_c;
 diff --git a/qcow2/lib/qapi/qapi-types-sockets.c b/qcow2/lib/qapi/qapi-types-sockets.c
 new file mode 100644
-index 00000000..568f49e6
+index 000000000..568f49e64
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-types-sockets.c
 @@ -0,0 +1,209 @@
@@ -81224,7 +81224,7 @@ index 00000000..568f49e6
 +char qapi_dummy_qapi_types_sockets_c;
 diff --git a/qcow2/lib/qapi/qapi-types-yank.c b/qcow2/lib/qapi/qapi-types-yank.c
 new file mode 100644
-index 00000000..e75e13a2
+index 000000000..e75e13a2e
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-types-yank.c
 @@ -0,0 +1,80 @@
@@ -81310,7 +81310,7 @@ index 00000000..e75e13a2
 +char qapi_dummy_qapi_types_yank_c;
 diff --git a/qcow2/lib/qapi/qapi-util.c b/qcow2/lib/qapi/qapi-util.c
 new file mode 100644
-index 00000000..65a7d184
+index 000000000..65a7d1843
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-util.c
 @@ -0,0 +1,154 @@
@@ -81470,7 +81470,7 @@ index 00000000..65a7d184
 +}
 diff --git a/qcow2/lib/qapi/qapi-visit-block-core.c b/qcow2/lib/qapi/qapi-visit-block-core.c
 new file mode 100644
-index 00000000..b8d709cb
+index 000000000..b8d709cb6
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-visit-block-core.c
 @@ -0,0 +1,9398 @@
@@ -90874,7 +90874,7 @@ index 00000000..b8d709cb
 +char qapi_dummy_qapi_visit_block_core_c;
 diff --git a/qcow2/lib/qapi/qapi-visit-common.c b/qcow2/lib/qapi/qapi-visit-common.c
 new file mode 100644
-index 00000000..cacb730a
+index 000000000..cacb730ae
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-visit-common.c
 @@ -0,0 +1,176 @@
@@ -91056,7 +91056,7 @@ index 00000000..cacb730a
 +char qapi_dummy_qapi_visit_common_c;
 diff --git a/qcow2/lib/qapi/qapi-visit-core.c b/qcow2/lib/qapi/qapi-visit-core.c
 new file mode 100644
-index 00000000..6c13510a
+index 000000000..6c13510a2
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-visit-core.c
 @@ -0,0 +1,444 @@
@@ -91506,7 +91506,7 @@ index 00000000..6c13510a
 +}
 diff --git a/qcow2/lib/qapi/qapi-visit-crypto.c b/qcow2/lib/qapi/qapi-visit-crypto.c
 new file mode 100644
-index 00000000..09eab7e3
+index 000000000..09eab7e3e
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-visit-crypto.c
 @@ -0,0 +1,1150 @@
@@ -92662,7 +92662,7 @@ index 00000000..09eab7e3
 +char qapi_dummy_qapi_visit_crypto_c;
 diff --git a/qcow2/lib/qapi/qapi-visit-job.c b/qcow2/lib/qapi/qapi-visit-job.c
 new file mode 100644
-index 00000000..092f9a03
+index 000000000..092f9a03d
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-visit-job.c
 @@ -0,0 +1,186 @@
@@ -92854,7 +92854,7 @@ index 00000000..092f9a03
 +char qapi_dummy_qapi_visit_job_c;
 diff --git a/qcow2/lib/qapi/qapi-visit-sockets.c b/qcow2/lib/qapi/qapi-visit-sockets.c
 new file mode 100644
-index 00000000..34d0b894
+index 000000000..34d0b894a
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-visit-sockets.c
 @@ -0,0 +1,569 @@
@@ -93429,7 +93429,7 @@ index 00000000..34d0b894
 +char qapi_dummy_qapi_visit_sockets_c;
 diff --git a/qcow2/lib/qapi/qapi-visit-yank.c b/qcow2/lib/qapi/qapi-visit-yank.c
 new file mode 100644
-index 00000000..f5d5bf25
+index 000000000..f5d5bf253
 --- /dev/null
 +++ b/qcow2/lib/qapi/qapi-visit-yank.c
 @@ -0,0 +1,186 @@
@@ -93621,7 +93621,7 @@ index 00000000..f5d5bf25
 +char qapi_dummy_qapi_visit_yank_c;
 diff --git a/qcow2/lib/qapi/qmp-dispatch.c b/qcow2/lib/qapi/qmp-dispatch.c
 new file mode 100644
-index 00000000..176b5494
+index 000000000..176b54947
 --- /dev/null
 +++ b/qcow2/lib/qapi/qmp-dispatch.c
 @@ -0,0 +1,296 @@
@@ -93923,7 +93923,7 @@ index 00000000..176b5494
 +}
 diff --git a/qcow2/lib/qapi/qmp-event.c b/qcow2/lib/qapi/qmp-event.c
 new file mode 100644
-index 00000000..0fe0d0a5
+index 000000000..0fe0d0a5a
 --- /dev/null
 +++ b/qcow2/lib/qapi/qmp-event.c
 @@ -0,0 +1,42 @@
@@ -93971,7 +93971,7 @@ index 00000000..0fe0d0a5
 +}
 diff --git a/qcow2/lib/qapi/qobject-input-visitor.c b/qcow2/lib/qapi/qobject-input-visitor.c
 new file mode 100644
-index 00000000..f110a804
+index 000000000..f110a804b
 --- /dev/null
 +++ b/qcow2/lib/qapi/qobject-input-visitor.c
 @@ -0,0 +1,776 @@
@@ -94753,7 +94753,7 @@ index 00000000..f110a804
 +}
 diff --git a/qcow2/lib/qapi/qobject-output-visitor.c b/qcow2/lib/qapi/qobject-output-visitor.c
 new file mode 100644
-index 00000000..74770edd
+index 000000000..74770edd7
 --- /dev/null
 +++ b/qcow2/lib/qapi/qobject-output-visitor.c
 @@ -0,0 +1,280 @@
@@ -95039,7 +95039,7 @@ index 00000000..74770edd
 +}
 diff --git a/qcow2/lib/qapi/string-input-visitor.c b/qcow2/lib/qapi/string-input-visitor.c
 new file mode 100644
-index 00000000..3f1b9e9b
+index 000000000..3f1b9e9b4
 --- /dev/null
 +++ b/qcow2/lib/qapi/string-input-visitor.c
 @@ -0,0 +1,414 @@
@@ -95459,7 +95459,7 @@ index 00000000..3f1b9e9b
 +}
 diff --git a/qcow2/lib/qapi/string-output-visitor.c b/qcow2/lib/qapi/string-output-visitor.c
 new file mode 100644
-index 00000000..5115536b
+index 000000000..5115536b1
 --- /dev/null
 +++ b/qcow2/lib/qapi/string-output-visitor.c
 @@ -0,0 +1,451 @@
@@ -95916,7 +95916,7 @@ index 00000000..5115536b
 +}
 diff --git a/qcow2/lib/qcow2-bitmap.c b/qcow2/lib/qcow2-bitmap.c
 new file mode 100644
-index 00000000..256ec998
+index 000000000..256ec9987
 --- /dev/null
 +++ b/qcow2/lib/qcow2-bitmap.c
 @@ -0,0 +1,1809 @@
@@ -97731,7 +97731,7 @@ index 00000000..256ec998
 +}
 diff --git a/qcow2/lib/qcow2-cache.c b/qcow2/lib/qcow2-cache.c
 new file mode 100644
-index 00000000..23d9588b
+index 000000000..23d9588b0
 --- /dev/null
 +++ b/qcow2/lib/qcow2-cache.c
 @@ -0,0 +1,462 @@
@@ -98199,7 +98199,7 @@ index 00000000..23d9588b
 +}
 diff --git a/qcow2/lib/qcow2-cluster.c b/qcow2/lib/qcow2-cluster.c
 new file mode 100644
-index 00000000..ce8c0076
+index 000000000..ce8c0076b
 --- /dev/null
 +++ b/qcow2/lib/qcow2-cluster.c
 @@ -0,0 +1,2562 @@
@@ -100767,7 +100767,7 @@ index 00000000..ce8c0076
 +}
 diff --git a/qcow2/lib/qcow2-refcount.c b/qcow2/lib/qcow2-refcount.c
 new file mode 100644
-index 00000000..0266542c
+index 000000000..0266542ce
 --- /dev/null
 +++ b/qcow2/lib/qcow2-refcount.c
 @@ -0,0 +1,3750 @@
@@ -104523,7 +104523,7 @@ index 00000000..0266542c
 +}
 diff --git a/qcow2/lib/qcow2-snapshot.c b/qcow2/lib/qcow2-snapshot.c
 new file mode 100644
-index 00000000..92e47978
+index 000000000..92e47978b
 --- /dev/null
 +++ b/qcow2/lib/qcow2-snapshot.c
 @@ -0,0 +1,1076 @@
@@ -105605,7 +105605,7 @@ index 00000000..92e47978
 +}
 diff --git a/qcow2/lib/qcow2-threads.c b/qcow2/lib/qcow2-threads.c
 new file mode 100644
-index 00000000..d6071a1e
+index 000000000..d6071a1ea
 --- /dev/null
 +++ b/qcow2/lib/qcow2-threads.c
 @@ -0,0 +1,527 @@
@@ -106138,7 +106138,7 @@ index 00000000..d6071a1e
 +}
 diff --git a/qcow2/lib/qcow2.c b/qcow2/lib/qcow2.c
 new file mode 100644
-index 00000000..70b19730
+index 000000000..70b19730a
 --- /dev/null
 +++ b/qcow2/lib/qcow2.c
 @@ -0,0 +1,6214 @@
@@ -112358,7 +112358,7 @@ index 00000000..70b19730
 +block_init(bdrv_qcow2_init);
 diff --git a/qcow2/lib/qobject/block-qdict.c b/qcow2/lib/qobject/block-qdict.c
 new file mode 100644
-index 00000000..4a83bda2
+index 000000000..4a83bda2c
 --- /dev/null
 +++ b/qcow2/lib/qobject/block-qdict.c
 @@ -0,0 +1,738 @@
@@ -113102,7 +113102,7 @@ index 00000000..4a83bda2
 +}
 diff --git a/qcow2/lib/qobject/json-lexer.c b/qcow2/lib/qobject/json-lexer.c
 new file mode 100644
-index 00000000..51341d96
+index 000000000..51341d96e
 --- /dev/null
 +++ b/qcow2/lib/qobject/json-lexer.c
 @@ -0,0 +1,365 @@
@@ -113473,7 +113473,7 @@ index 00000000..51341d96
 +}
 diff --git a/qcow2/lib/qobject/json-parser-int.h b/qcow2/lib/qobject/json-parser-int.h
 new file mode 100644
-index 00000000..16a25d00
+index 000000000..16a25d00b
 --- /dev/null
 +++ b/qcow2/lib/qobject/json-parser-int.h
 @@ -0,0 +1,54 @@
@@ -113533,7 +113533,7 @@ index 00000000..16a25d00
 +#endif
 diff --git a/qcow2/lib/qobject/json-parser.c b/qcow2/lib/qobject/json-parser.c
 new file mode 100644
-index 00000000..d498db6e
+index 000000000..d498db6e7
 --- /dev/null
 +++ b/qcow2/lib/qobject/json-parser.c
 @@ -0,0 +1,590 @@
@@ -114129,7 +114129,7 @@ index 00000000..d498db6e
 +}
 diff --git a/qcow2/lib/qobject/json-streamer.c b/qcow2/lib/qobject/json-streamer.c
 new file mode 100644
-index 00000000..b93d97b9
+index 000000000..b93d97b99
 --- /dev/null
 +++ b/qcow2/lib/qobject/json-streamer.c
 @@ -0,0 +1,134 @@
@@ -114269,7 +114269,7 @@ index 00000000..b93d97b9
 +}
 diff --git a/qcow2/lib/qobject/json-writer.c b/qcow2/lib/qobject/json-writer.c
 new file mode 100644
-index 00000000..309a31d5
+index 000000000..309a31d57
 --- /dev/null
 +++ b/qcow2/lib/qobject/json-writer.c
 @@ -0,0 +1,247 @@
@@ -114522,7 +114522,7 @@ index 00000000..309a31d5
 +}
 diff --git a/qcow2/lib/qobject/qbool.c b/qcow2/lib/qobject/qbool.c
 new file mode 100644
-index 00000000..c7049c0c
+index 000000000..c7049c0c5
 --- /dev/null
 +++ b/qcow2/lib/qobject/qbool.c
 @@ -0,0 +1,63 @@
@@ -114591,7 +114591,7 @@ index 00000000..c7049c0c
 +}
 diff --git a/qcow2/lib/qobject/qdict.c b/qcow2/lib/qobject/qdict.c
 new file mode 100644
-index 00000000..8faff230
+index 000000000..8faff230d
 --- /dev/null
 +++ b/qcow2/lib/qobject/qdict.c
 @@ -0,0 +1,449 @@
@@ -115046,7 +115046,7 @@ index 00000000..8faff230
 +}
 diff --git a/qcow2/lib/qobject/qjson.c b/qcow2/lib/qobject/qjson.c
 new file mode 100644
-index 00000000..167fcb42
+index 000000000..167fcb429
 --- /dev/null
 +++ b/qcow2/lib/qobject/qjson.c
 @@ -0,0 +1,232 @@
@@ -115284,7 +115284,7 @@ index 00000000..167fcb42
 +}
 diff --git a/qcow2/lib/qobject/qlist.c b/qcow2/lib/qobject/qlist.c
 new file mode 100644
-index 00000000..356ad946
+index 000000000..356ad946b
 --- /dev/null
 +++ b/qcow2/lib/qobject/qlist.c
 @@ -0,0 +1,189 @@
@@ -115479,7 +115479,7 @@ index 00000000..356ad946
 +}
 diff --git a/qcow2/lib/qobject/qnull.c b/qcow2/lib/qobject/qnull.c
 new file mode 100644
-index 00000000..445a5db7
+index 000000000..445a5db7f
 --- /dev/null
 +++ b/qcow2/lib/qobject/qnull.c
 @@ -0,0 +1,36 @@
@@ -115521,7 +115521,7 @@ index 00000000..445a5db7
 +}
 diff --git a/qcow2/lib/qobject/qnum.c b/qcow2/lib/qobject/qnum.c
 new file mode 100644
-index 00000000..2bbeaedc
+index 000000000..2bbeaedc7
 --- /dev/null
 +++ b/qcow2/lib/qobject/qnum.c
 @@ -0,0 +1,246 @@
@@ -115773,7 +115773,7 @@ index 00000000..2bbeaedc
 +}
 diff --git a/qcow2/lib/qobject/qobject-internal.h b/qcow2/lib/qobject/qobject-internal.h
 new file mode 100644
-index 00000000..b310c8e1
+index 000000000..b310c8e1b
 --- /dev/null
 +++ b/qcow2/lib/qobject/qobject-internal.h
 @@ -0,0 +1,39 @@
@@ -115818,7 +115818,7 @@ index 00000000..b310c8e1
 +#endif
 diff --git a/qcow2/lib/qobject/qobject.c b/qcow2/lib/qobject/qobject.c
 new file mode 100644
-index 00000000..d7077b8f
+index 000000000..d7077b8f2
 --- /dev/null
 +++ b/qcow2/lib/qobject/qobject.c
 @@ -0,0 +1,72 @@
@@ -115896,7 +115896,7 @@ index 00000000..d7077b8f
 +}
 diff --git a/qcow2/lib/qobject/qstring.c b/qcow2/lib/qobject/qstring.c
 new file mode 100644
-index 00000000..794f8c93
+index 000000000..794f8c935
 --- /dev/null
 +++ b/qcow2/lib/qobject/qstring.c
 @@ -0,0 +1,107 @@
@@ -116009,7 +116009,7 @@ index 00000000..794f8c93
 +}
 diff --git a/qcow2/lib/qom/container.c b/qcow2/lib/qom/container.c
 new file mode 100644
-index 00000000..455e8410
+index 000000000..455e8410c
 --- /dev/null
 +++ b/qcow2/lib/qom/container.c
 @@ -0,0 +1,52 @@
@@ -116067,7 +116067,7 @@ index 00000000..455e8410
 +type_init(container_register_types)
 diff --git a/qcow2/lib/qom/object.c b/qcow2/lib/qom/object.c
 new file mode 100644
-index 00000000..157a45c5
+index 000000000..157a45c5f
 --- /dev/null
 +++ b/qcow2/lib/qom/object.c
 @@ -0,0 +1,2899 @@
@@ -118972,7 +118972,7 @@ index 00000000..157a45c5
 +type_init(register_types)
 diff --git a/qcow2/lib/qom/qom-qobject.c b/qcow2/lib/qom/qom-qobject.c
 new file mode 100644
-index 00000000..21ce22de
+index 000000000..21ce22de9
 --- /dev/null
 +++ b/qcow2/lib/qom/qom-qobject.c
 @@ -0,0 +1,45 @@
@@ -119023,10 +119023,10 @@ index 00000000..21ce22de
 +}
 diff --git a/qcow2/lib/system/.dirstamp b/qcow2/lib/system/.dirstamp
 new file mode 100644
-index 00000000..e69de29b
+index 000000000..e69de29bb
 diff --git a/qcow2/lib/system/cpus.c b/qcow2/lib/system/cpus.c
 new file mode 100644
-index 00000000..1c818ff6
+index 000000000..1c818ff68
 --- /dev/null
 +++ b/qcow2/lib/system/cpus.c
 @@ -0,0 +1,878 @@
@@ -119910,7 +119910,7 @@ index 00000000..1c818ff6
 +
 diff --git a/qcow2/lib/util/aio-posix.c b/qcow2/lib/util/aio-posix.c
 new file mode 100644
-index 00000000..266c9dd3
+index 000000000..266c9dd35
 --- /dev/null
 +++ b/qcow2/lib/util/aio-posix.c
 @@ -0,0 +1,789 @@
@@ -120705,7 +120705,7 @@ index 00000000..266c9dd3
 +}
 diff --git a/qcow2/lib/util/aio-posix.h b/qcow2/lib/util/aio-posix.h
 new file mode 100644
-index 00000000..4264c518
+index 000000000..4264c518b
 --- /dev/null
 +++ b/qcow2/lib/util/aio-posix.h
 @@ -0,0 +1,82 @@
@@ -120793,7 +120793,7 @@ index 00000000..4264c518
 +#endif /* AIO_POSIX_H */
 diff --git a/qcow2/lib/util/aio-wait.c b/qcow2/lib/util/aio-wait.c
 new file mode 100644
-index 00000000..b5336cf5
+index 000000000..b5336cf5f
 --- /dev/null
 +++ b/qcow2/lib/util/aio-wait.c
 @@ -0,0 +1,86 @@
@@ -120885,7 +120885,7 @@ index 00000000..b5336cf5
 +}
 diff --git a/qcow2/lib/util/aiocb.c b/qcow2/lib/util/aiocb.c
 new file mode 100644
-index 00000000..5aef3a06
+index 000000000..5aef3a069
 --- /dev/null
 +++ b/qcow2/lib/util/aiocb.c
 @@ -0,0 +1,55 @@
@@ -120946,7 +120946,7 @@ index 00000000..5aef3a06
 +}
 diff --git a/qcow2/lib/util/async.c b/qcow2/lib/util/async.c
 new file mode 100644
-index 00000000..3e3e4fc7
+index 000000000..3e3e4fc71
 --- /dev/null
 +++ b/qcow2/lib/util/async.c
 @@ -0,0 +1,760 @@
@@ -121712,7 +121712,7 @@ index 00000000..3e3e4fc7
 +}
 diff --git a/qcow2/lib/util/bitmap.c b/qcow2/lib/util/bitmap.c
 new file mode 100644
-index 00000000..8d12e90a
+index 000000000..8d12e90a5
 --- /dev/null
 +++ b/qcow2/lib/util/bitmap.c
 @@ -0,0 +1,534 @@
@@ -122252,7 +122252,7 @@ index 00000000..8d12e90a
 +}
 diff --git a/qcow2/lib/util/bitops.c b/qcow2/lib/util/bitops.c
 new file mode 100644
-index 00000000..4b647b3e
+index 000000000..4b647b3ef
 --- /dev/null
 +++ b/qcow2/lib/util/bitops.c
 @@ -0,0 +1,157 @@
@@ -122415,7 +122415,7 @@ index 00000000..4b647b3e
 +}
 diff --git a/qcow2/lib/util/bufferiszero.c b/qcow2/lib/util/bufferiszero.c
 new file mode 100644
-index 00000000..522146da
+index 000000000..522146dab
 --- /dev/null
 +++ b/qcow2/lib/util/bufferiszero.c
 @@ -0,0 +1,126 @@
@@ -122547,7 +122547,7 @@ index 00000000..522146da
 +}
 diff --git a/qcow2/lib/util/compatfd.c b/qcow2/lib/util/compatfd.c
 new file mode 100644
-index 00000000..147e39e2
+index 000000000..147e39e2c
 --- /dev/null
 +++ b/qcow2/lib/util/compatfd.c
 @@ -0,0 +1,89 @@
@@ -122642,7 +122642,7 @@ index 00000000..147e39e2
 +}
 diff --git a/qcow2/lib/util/coroutine-ucontext.c b/qcow2/lib/util/coroutine-ucontext.c
 new file mode 100644
-index 00000000..8ef603d0
+index 000000000..8ef603d08
 --- /dev/null
 +++ b/qcow2/lib/util/coroutine-ucontext.c
 @@ -0,0 +1,359 @@
@@ -123007,7 +123007,7 @@ index 00000000..8ef603d0
 +}
 diff --git a/qcow2/lib/util/cutils.c b/qcow2/lib/util/cutils.c
 new file mode 100644
-index 00000000..42364039
+index 000000000..42364039a
 --- /dev/null
 +++ b/qcow2/lib/util/cutils.c
 @@ -0,0 +1,1218 @@
@@ -124231,7 +124231,7 @@ index 00000000..42364039
 +}
 diff --git a/qcow2/lib/util/defer-call.c b/qcow2/lib/util/defer-call.c
 new file mode 100644
-index 00000000..037dc0ab
+index 000000000..037dc0abf
 --- /dev/null
 +++ b/qcow2/lib/util/defer-call.c
 @@ -0,0 +1,156 @@
@@ -124393,7 +124393,7 @@ index 00000000..037dc0ab
 +}
 diff --git a/qcow2/lib/util/error-report.c b/qcow2/lib/util/error-report.c
 new file mode 100644
-index 00000000..1b17c11d
+index 000000000..1b17c11de
 --- /dev/null
 +++ b/qcow2/lib/util/error-report.c
 @@ -0,0 +1,394 @@
@@ -124793,7 +124793,7 @@ index 00000000..1b17c11d
 +}
 diff --git a/qcow2/lib/util/error.c b/qcow2/lib/util/error.c
 new file mode 100644
-index 00000000..e5e24720
+index 000000000..e5e247209
 --- /dev/null
 +++ b/qcow2/lib/util/error.c
 @@ -0,0 +1,308 @@
@@ -125107,7 +125107,7 @@ index 00000000..e5e24720
 +}
 diff --git a/qcow2/lib/util/event_notifier-posix.c b/qcow2/lib/util/event_notifier-posix.c
 new file mode 100644
-index 00000000..76420c5b
+index 000000000..76420c5b5
 --- /dev/null
 +++ b/qcow2/lib/util/event_notifier-posix.c
 @@ -0,0 +1,142 @@
@@ -125255,7 +125255,7 @@ index 00000000..76420c5b
 +}
 diff --git a/qcow2/lib/util/fdmon-epoll.c b/qcow2/lib/util/fdmon-epoll.c
 new file mode 100644
-index 00000000..c6413cb1
+index 000000000..c6413cb18
 --- /dev/null
 +++ b/qcow2/lib/util/fdmon-epoll.c
 @@ -0,0 +1,156 @@
@@ -125417,7 +125417,7 @@ index 00000000..c6413cb1
 +}
 diff --git a/qcow2/lib/util/fdmon-poll.c b/qcow2/lib/util/fdmon-poll.c
 new file mode 100644
-index 00000000..17df917c
+index 000000000..17df917cf
 --- /dev/null
 +++ b/qcow2/lib/util/fdmon-poll.c
 @@ -0,0 +1,107 @@
@@ -125530,7 +125530,7 @@ index 00000000..17df917c
 +};
 diff --git a/qcow2/lib/util/hbitmap.c b/qcow2/lib/util/hbitmap.c
 new file mode 100644
-index 00000000..6d6e1b59
+index 000000000..6d6e1b595
 --- /dev/null
 +++ b/qcow2/lib/util/hbitmap.c
 @@ -0,0 +1,955 @@
@@ -126491,7 +126491,7 @@ index 00000000..6d6e1b59
 +}
 diff --git a/qcow2/lib/util/host-utils.c b/qcow2/lib/util/host-utils.c
 new file mode 100644
-index 00000000..fb91bcba
+index 000000000..fb91bcba8
 --- /dev/null
 +++ b/qcow2/lib/util/host-utils.c
 @@ -0,0 +1,448 @@
@@ -126945,7 +126945,7 @@ index 00000000..fb91bcba
 +}
 diff --git a/qcow2/lib/util/id.c b/qcow2/lib/util/id.c
 new file mode 100644
-index 00000000..ded41c50
+index 000000000..ded41c502
 --- /dev/null
 +++ b/qcow2/lib/util/id.c
 @@ -0,0 +1,69 @@
@@ -127020,7 +127020,7 @@ index 00000000..ded41c50
 +}
 diff --git a/qcow2/lib/util/iov.c b/qcow2/lib/util/iov.c
 new file mode 100644
-index 00000000..7e73948f
+index 000000000..7e73948f5
 --- /dev/null
 +++ b/qcow2/lib/util/iov.c
 @@ -0,0 +1,712 @@
@@ -127738,7 +127738,7 @@ index 00000000..7e73948f
 +}
 diff --git a/qcow2/lib/util/lockcnt.c b/qcow2/lib/util/lockcnt.c
 new file mode 100644
-index 00000000..5da36946
+index 000000000..5da36946b
 --- /dev/null
 +++ b/qcow2/lib/util/lockcnt.c
 @@ -0,0 +1,399 @@
@@ -128143,7 +128143,7 @@ index 00000000..5da36946
 +#endif
 diff --git a/qcow2/lib/util/main-loop.c b/qcow2/lib/util/main-loop.c
 new file mode 100644
-index 00000000..a0386cfe
+index 000000000..a0386cfeb
 --- /dev/null
 +++ b/qcow2/lib/util/main-loop.c
 @@ -0,0 +1,653 @@
@@ -128802,7 +128802,7 @@ index 00000000..a0386cfe
 +}
 diff --git a/qcow2/lib/util/memalign.c b/qcow2/lib/util/memalign.c
 new file mode 100644
-index 00000000..c199ae70
+index 000000000..c199ae707
 --- /dev/null
 +++ b/qcow2/lib/util/memalign.c
 @@ -0,0 +1,92 @@
@@ -128900,7 +128900,7 @@ index 00000000..c199ae70
 +}
 diff --git a/qcow2/lib/util/module.c b/qcow2/lib/util/module.c
 new file mode 100644
-index 00000000..3eb0f06d
+index 000000000..3eb0f06df
 --- /dev/null
 +++ b/qcow2/lib/util/module.c
 @@ -0,0 +1,405 @@
@@ -129311,7 +129311,7 @@ index 00000000..3eb0f06d
 +#endif
 diff --git a/qcow2/lib/util/notify.c b/qcow2/lib/util/notify.c
 new file mode 100644
-index 00000000..c6e158ff
+index 000000000..c6e158ffb
 --- /dev/null
 +++ b/qcow2/lib/util/notify.c
 @@ -0,0 +1,77 @@
@@ -129394,7 +129394,7 @@ index 00000000..c6e158ff
 +}
 diff --git a/qcow2/lib/util/osdep.c b/qcow2/lib/util/osdep.c
 new file mode 100644
-index 00000000..77036983
+index 000000000..770369831
 --- /dev/null
 +++ b/qcow2/lib/util/osdep.c
 @@ -0,0 +1,615 @@
@@ -130015,7 +130015,7 @@ index 00000000..77036983
 +}
 diff --git a/qcow2/lib/util/oslib-posix.c b/qcow2/lib/util/oslib-posix.c
 new file mode 100644
-index 00000000..11b35e48
+index 000000000..11b35e48f
 --- /dev/null
 +++ b/qcow2/lib/util/oslib-posix.c
 @@ -0,0 +1,933 @@
@@ -130954,7 +130954,7 @@ index 00000000..11b35e48
 +}
 diff --git a/qcow2/lib/util/qemu-coroutine-lock.c b/qcow2/lib/util/qemu-coroutine-lock.c
 new file mode 100644
-index 00000000..25344353
+index 000000000..253443538
 --- /dev/null
 +++ b/qcow2/lib/util/qemu-coroutine-lock.c
 @@ -0,0 +1,469 @@
@@ -131429,7 +131429,7 @@ index 00000000..25344353
 +}
 diff --git a/qcow2/lib/util/qemu-coroutine.c b/qcow2/lib/util/qemu-coroutine.c
 new file mode 100644
-index 00000000..eb4eebef
+index 000000000..eb4eebefd
 --- /dev/null
 +++ b/qcow2/lib/util/qemu-coroutine.c
 @@ -0,0 +1,401 @@
@@ -131836,7 +131836,7 @@ index 00000000..eb4eebef
 +}
 diff --git a/qcow2/lib/util/qemu-option.c b/qcow2/lib/util/qemu-option.c
 new file mode 100644
-index 00000000..201f7a87
+index 000000000..201f7a87f
 --- /dev/null
 +++ b/qcow2/lib/util/qemu-option.c
 @@ -0,0 +1,1226 @@
@@ -133068,7 +133068,7 @@ index 00000000..201f7a87
 +}
 diff --git a/qcow2/lib/util/qemu-print.c b/qcow2/lib/util/qemu-print.c
 new file mode 100644
-index 00000000..69ba612f
+index 000000000..69ba612f5
 --- /dev/null
 +++ b/qcow2/lib/util/qemu-print.c
 @@ -0,0 +1,70 @@
@@ -133144,7 +133144,7 @@ index 00000000..69ba612f
 +}
 diff --git a/qcow2/lib/util/qemu-sockets.c b/qcow2/lib/util/qemu-sockets.c
 new file mode 100644
-index 00000000..60c44b2b
+index 000000000..60c44b2b5
 --- /dev/null
 +++ b/qcow2/lib/util/qemu-sockets.c
 @@ -0,0 +1,1475 @@
@@ -134625,7 +134625,7 @@ index 00000000..60c44b2b
 +}
 diff --git a/qcow2/lib/util/qemu-thread-common.h b/qcow2/lib/util/qemu-thread-common.h
 new file mode 100644
-index 00000000..2af6b120
+index 000000000..2af6b1208
 --- /dev/null
 +++ b/qcow2/lib/util/qemu-thread-common.h
 @@ -0,0 +1,54 @@
@@ -134685,7 +134685,7 @@ index 00000000..2af6b120
 +#endif
 diff --git a/qcow2/lib/util/qemu-thread-posix.c b/qcow2/lib/util/qemu-thread-posix.c
 new file mode 100644
-index 00000000..b2e26e21
+index 000000000..b2e26e212
 --- /dev/null
 +++ b/qcow2/lib/util/qemu-thread-posix.c
 @@ -0,0 +1,686 @@
@@ -135377,7 +135377,7 @@ index 00000000..b2e26e21
 +}
 diff --git a/qcow2/lib/util/qemu-timer-common.c b/qcow2/lib/util/qemu-timer-common.c
 new file mode 100644
-index 00000000..cc1326f7
+index 000000000..cc1326f72
 --- /dev/null
 +++ b/qcow2/lib/util/qemu-timer-common.c
 @@ -0,0 +1,63 @@
@@ -135446,7 +135446,7 @@ index 00000000..cc1326f7
 +#endif
 diff --git a/qcow2/lib/util/qemu-timer.c b/qcow2/lib/util/qemu-timer.c
 new file mode 100644
-index 00000000..6b1533bc
+index 000000000..6b1533bc2
 --- /dev/null
 +++ b/qcow2/lib/util/qemu-timer.c
 @@ -0,0 +1,713 @@
@@ -136165,7 +136165,7 @@ index 00000000..6b1533bc
 +}
 diff --git a/qcow2/lib/util/qsp.c b/qcow2/lib/util/qsp.c
 new file mode 100644
-index 00000000..6b783e2e
+index 000000000..6b783e2e7
 --- /dev/null
 +++ b/qcow2/lib/util/qsp.c
 @@ -0,0 +1,813 @@
@@ -136984,7 +136984,7 @@ index 00000000..6b783e2e
 +}
 diff --git a/qcow2/lib/util/range.c b/qcow2/lib/util/range.c
 new file mode 100644
-index 00000000..f3f40098
+index 000000000..f3f40098d
 --- /dev/null
 +++ b/qcow2/lib/util/range.c
 @@ -0,0 +1,123 @@
@@ -137113,7 +137113,7 @@ index 00000000..f3f40098
 +}
 diff --git a/qcow2/lib/util/rcu.c b/qcow2/lib/util/rcu.c
 new file mode 100644
-index 00000000..fa32c942
+index 000000000..fa32c942e
 --- /dev/null
 +++ b/qcow2/lib/util/rcu.c
 @@ -0,0 +1,472 @@
@@ -137591,7 +137591,7 @@ index 00000000..fa32c942
 +}
 diff --git a/qcow2/lib/util/stats64.c b/qcow2/lib/util/stats64.c
 new file mode 100644
-index 00000000..09736014
+index 000000000..09736014e
 --- /dev/null
 +++ b/qcow2/lib/util/stats64.c
 @@ -0,0 +1,148 @@
@@ -137745,7 +137745,7 @@ index 00000000..09736014
 +#endif
 diff --git a/qcow2/lib/util/thread-pool.c b/qcow2/lib/util/thread-pool.c
 new file mode 100644
-index 00000000..27eb777e
+index 000000000..27eb777e8
 --- /dev/null
 +++ b/qcow2/lib/util/thread-pool.c
 @@ -0,0 +1,381 @@
@@ -138132,7 +138132,7 @@ index 00000000..27eb777e
 +}
 diff --git a/qcow2/lib/util/timed-average.c b/qcow2/lib/util/timed-average.c
 new file mode 100644
-index 00000000..2b49d532
+index 000000000..2b49d532c
 --- /dev/null
 +++ b/qcow2/lib/util/timed-average.c
 @@ -0,0 +1,231 @@
@@ -138369,7 +138369,7 @@ index 00000000..2b49d532
 +}
 diff --git a/qcow2/lib/util/transactions.c b/qcow2/lib/util/transactions.c
 new file mode 100644
-index 00000000..2dbdedce
+index 000000000..2dbdedce9
 --- /dev/null
 +++ b/qcow2/lib/util/transactions.c
 @@ -0,0 +1,100 @@
@@ -138475,7 +138475,7 @@ index 00000000..2dbdedce
 +}
 diff --git a/qcow2/lib/util/unicode.c b/qcow2/lib/util/unicode.c
 new file mode 100644
-index 00000000..8580bc59
+index 000000000..8580bc598
 --- /dev/null
 +++ b/qcow2/lib/util/unicode.c
 @@ -0,0 +1,156 @@
@@ -138637,7 +138637,7 @@ index 00000000..8580bc59
 +}
 diff --git a/qcow2/lib/util/uri.c b/qcow2/lib/util/uri.c
 new file mode 100644
-index 00000000..573174bf
+index 000000000..573174bf4
 --- /dev/null
 +++ b/qcow2/lib/util/uri.c
 @@ -0,0 +1,1466 @@
@@ -140109,7 +140109,7 @@ index 00000000..573174bf
 +}
 diff --git a/qcow2/lib/util/yank.c b/qcow2/lib/util/yank.c
 new file mode 100644
-index 00000000..eaac5053
+index 000000000..eaac50539
 --- /dev/null
 +++ b/qcow2/lib/util/yank.c
 @@ -0,0 +1,199 @@
@@ -140314,7 +140314,7 @@ index 00000000..eaac5053
 +}
 diff --git a/qcow2/qemu-config.c b/qcow2/qemu-config.c
 new file mode 100644
-index 00000000..a90c18da
+index 000000000..a90c18dad
 --- /dev/null
 +++ b/qcow2/qemu-config.c
 @@ -0,0 +1,295 @@
@@ -140615,7 +140615,7 @@ index 00000000..a90c18da
 +}
 diff --git a/qcow2/qemu-img-cmds.h b/qcow2/qemu-img-cmds.h
 new file mode 100644
-index 00000000..a045b509
+index 000000000..a045b509e
 --- /dev/null
 +++ b/qcow2/qemu-img-cmds.h
 @@ -0,0 +1,46 @@
@@ -140667,7 +140667,7 @@ index 00000000..a045b509
 +"resize [--object objectdef] [--image-opts] [-f fmt] [--preallocation=prealloc] [-q] [--shrink] filename [+ | -]size")
 diff --git a/qcow2/qemu-img.c b/qcow2/qemu-img.c
 new file mode 100644
-index 00000000..7668f867
+index 000000000..7668f8676
 --- /dev/null
 +++ b/qcow2/qemu-img.c
 @@ -0,0 +1,5621 @@
@@ -146294,7 +146294,7 @@ index 00000000..7668f867
 +}
 diff --git a/qcow2/qemu-progress.c b/qcow2/qemu-progress.c
 new file mode 100644
-index 00000000..aa994668
+index 000000000..aa994668f
 --- /dev/null
 +++ b/qcow2/qemu-progress.c
 @@ -0,0 +1,162 @@

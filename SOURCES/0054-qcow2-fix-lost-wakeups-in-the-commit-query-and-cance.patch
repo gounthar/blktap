@@ -22,7 +22,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  1 file changed, 19 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/block-qcow2.c b/drivers/block-qcow2.c
-index 65ddbee8..4d088f0d 100644
+index 65ddbee84..4d088f0d4 100644
 --- a/drivers/block-qcow2.c
 +++ b/drivers/block-qcow2.c
 @@ -110,6 +110,7 @@ struct qcow2_request;

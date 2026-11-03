@@ -15,7 +15,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  2 files changed, 52 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
-index 23f6e241..66657c35 100644
+index 23f6e2415..66657c35c 100644
 --- a/drivers/tapdisk-nbdserver.c
 +++ b/drivers/tapdisk-nbdserver.c
 @@ -235,10 +235,13 @@ tapdisk_nbdserver_alloc_request(td_nbdserver_client_t *client)
@@ -256,7 +256,7 @@ index 23f6e241..66657c35 100644
  	return false;
  }
 diff --git a/drivers/tapdisk-nbdserver.h b/drivers/tapdisk-nbdserver.h
-index 098dcb32..e92039f6 100644
+index 098dcb324..e92039f6a 100644
 --- a/drivers/tapdisk-nbdserver.h
 +++ b/drivers/tapdisk-nbdserver.h
 @@ -125,6 +125,7 @@ struct td_nbdserver {
