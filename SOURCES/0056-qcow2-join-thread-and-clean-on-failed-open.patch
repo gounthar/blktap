@@ -15,7 +15,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 13 insertions(+)
 
 diff --git a/drivers/block-qcow2.c b/drivers/block-qcow2.c
-index 43fc3c7d..6b5a3da4 100644
+index 43fc3c7d9..6b5a3da4d 100644
 --- a/drivers/block-qcow2.c
 +++ b/drivers/block-qcow2.c
 @@ -570,6 +570,19 @@ _qcow2_open(td_driver_t *driver, const char *name,

@@ -18,7 +18,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  3 files changed, 44 insertions(+), 20 deletions(-)
 
 diff --git a/mockatests/control/Makefile.am b/mockatests/control/Makefile.am
-index 73094100..1195725a 100644
+index 730941001..1195725a2 100644
 --- a/mockatests/control/Makefile.am
 +++ b/mockatests/control/Makefile.am
 @@ -16,7 +16,7 @@ test_control_LDFLAGS += -static-libtool-libs
@@ -31,7 +31,7 @@ index 73094100..1195725a 100644
  test_control_LDFLAGS += -Wl,--wrap=glob,--wrap=globfree
  test_control_LDFLAGS += -Wl,--wrap=fopen,--wrap=fclose,--wrap=fseek,--wrap=fwrite
 diff --git a/mockatests/control/control-wrappers.c b/mockatests/control/control-wrappers.c
-index 13260c14..26965bbf 100644
+index 13260c14d..26965bbfa 100644
 --- a/mockatests/control/control-wrappers.c
 +++ b/mockatests/control/control-wrappers.c
 @@ -248,10 +248,24 @@ __wrap_flock(int fd, int operation)
@@ -78,7 +78,7 @@ index 13260c14..26965bbf 100644
  __wrap_unlink(const char *pathname)
  {
 diff --git a/mockatests/control/test-tap-ctl-allocate.c b/mockatests/control/test-tap-ctl-allocate.c
-index 797d8ab7..1589c4c2 100644
+index 797d8ab76..1589c4c2e 100644
 --- a/mockatests/control/test-tap-ctl-allocate.c
 +++ b/mockatests/control/test-tap-ctl-allocate.c
 @@ -174,8 +174,8 @@ void test_tap_ctl_allocate_make_device_fail(void **state)

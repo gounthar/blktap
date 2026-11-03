@@ -14,7 +14,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/td-blkif.h b/drivers/td-blkif.h
-index b50fa8a5..d96888bd 100644
+index b50fa8a5c..d96888bd7 100644
 --- a/drivers/td-blkif.h
 +++ b/drivers/td-blkif.h
 @@ -99,10 +99,10 @@ struct td_xenblkif {

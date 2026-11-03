@@ -19,7 +19,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/td-req.c b/drivers/td-req.c
-index 1b3a40b5..3d4177a3 100644
+index 1b3a40b58..3d4177a3c 100644
 --- a/drivers/td-req.c
 +++ b/drivers/td-req.c
 @@ -630,7 +630,7 @@ __tapdisk_xenblkif_request_cb(struct td_vbd_request * const vreq,

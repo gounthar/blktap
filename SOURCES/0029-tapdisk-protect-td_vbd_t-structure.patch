@@ -19,7 +19,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  3 files changed, 122 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/tapdisk-vbd.c b/drivers/tapdisk-vbd.c
-index 433375d6..6e1f95d3 100644
+index 433375d67..6e1f95d3c 100644
 --- a/drivers/tapdisk-vbd.c
 +++ b/drivers/tapdisk-vbd.c
 @@ -114,6 +114,8 @@ tapdisk_vbd_create(uint16_t uuid)
@@ -528,7 +528,7 @@ index 433375d6..6e1f95d3 100644
  
  int
 diff --git a/drivers/tapdisk-vbd.h b/drivers/tapdisk-vbd.h
-index 23ca7289..f3fa0398 100644
+index 23ca7289e..f3fa0398f 100644
 --- a/drivers/tapdisk-vbd.h
 +++ b/drivers/tapdisk-vbd.h
 @@ -32,6 +32,7 @@
@@ -548,7 +548,7 @@ index 23ca7289..f3fa0398 100644
  	struct list_head            next;
  
 diff --git a/drivers/tapdisk.h b/drivers/tapdisk.h
-index 3163e190..d907d149 100644
+index 3163e1909..d907d1493 100644
 --- a/drivers/tapdisk.h
 +++ b/drivers/tapdisk.h
 @@ -243,7 +243,7 @@ struct td_sector_count {

@@ -11,7 +11,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/tapback/tapback.c b/tapback/tapback.c
-index fe04d177..71dc72f4 100644
+index fe04d1771..71dc72f41 100644
 --- a/tapback/tapback.c
 +++ b/tapback/tapback.c
 @@ -510,10 +510,12 @@ usage(FILE * const stream, const char * const prog)

@@ -9,7 +9,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  1 file changed, 1 insertion(+)
 
 diff --git a/qcow2/Makefile.am b/qcow2/Makefile.am
-index 69460e08..25142147 100644
+index 69460e082..251421478 100644
 --- a/qcow2/Makefile.am
 +++ b/qcow2/Makefile.am
 @@ -12,6 +12,7 @@ AM_CPPFLAGS += $(GLIB_CFLAGS)

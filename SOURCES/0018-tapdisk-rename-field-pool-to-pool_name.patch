@@ -14,7 +14,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  6 files changed, 29 insertions(+), 29 deletions(-)
 
 diff --git a/control/tap-ctl-xen.c b/control/tap-ctl-xen.c
-index 37dff066..81f5dcbe 100644
+index 37dff0662..81f5dcbe4 100644
 --- a/control/tap-ctl-xen.c
 +++ b/control/tap-ctl-xen.c
 @@ -55,7 +55,7 @@ int
@@ -47,7 +47,7 @@ index 37dff066..81f5dcbe 100644
  
      err = tap_ctl_connect_send_and_receive(pid, &message, NULL);
 diff --git a/drivers/tapdisk-control.c b/drivers/tapdisk-control.c
-index 91ffe097..39e7ab0e 100644
+index 91ffe097d..39e7ab0ec 100644
 --- a/drivers/tapdisk-control.c
 +++ b/drivers/tapdisk-control.c
 @@ -1201,7 +1201,7 @@ tapdisk_control_xenblkif_connect(
@@ -87,7 +87,7 @@ index 91ffe097..39e7ab0e 100644
  out:
  	response->cookie = request->cookie;
 diff --git a/drivers/td-ctx.c b/drivers/td-ctx.c
-index 8b75dc48..e344a62f 100644
+index 8b75dc487..e344a62fc 100644
 --- a/drivers/td-ctx.c
 +++ b/drivers/td-ctx.c
 @@ -407,13 +407,13 @@ tapdisk_xenio_ctx_ring_event(event_id_t id __attribute__((unused)),
@@ -160,7 +160,7 @@ index 8b75dc48..e344a62f 100644
  
      return err;
 diff --git a/drivers/td-ctx.h b/drivers/td-ctx.h
-index c03912e9..b58edbbe 100644
+index c03912e95..b58edbbe3 100644
 --- a/drivers/td-ctx.h
 +++ b/drivers/td-ctx.h
 @@ -50,7 +50,7 @@
@@ -182,7 +182,7 @@ index c03912e9..b58edbbe 100644
  /**
   * Releases the pool, only if there is no block interface using it.
 diff --git a/drivers/td-stats.c b/drivers/td-stats.c
-index e75752d8..f8982624 100644
+index e75752d8a..f89826242 100644
 --- a/drivers/td-stats.c
 +++ b/drivers/td-stats.c
 @@ -42,7 +42,7 @@ tapdisk_xenblkif_stats(struct td_xenblkif * blkif, td_stats_t * st)
@@ -195,7 +195,7 @@ index e75752d8..f8982624 100644
      tapdisk_stats_field(st, "devid", "d", blkif->devid);
  
 diff --git a/include/tapdisk-message.h b/include/tapdisk-message.h
-index 016eea51..56dc0be8 100644
+index 016eea517..56dc0be8c 100644
 --- a/include/tapdisk-message.h
 +++ b/include/tapdisk-message.h
 @@ -145,9 +145,9 @@ typedef struct tapdisk_message_blkif {

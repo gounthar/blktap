@@ -22,7 +22,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  create mode 100644 mockatests/include/cmocka-compat.h
 
 diff --git a/mockatests/cbt/test-cbt-util-coalesce.c b/mockatests/cbt/test-cbt-util-coalesce.c
-index 6ac9e340..0f4f0bb8 100644
+index 6ac9e340c..0f4f0bb85 100644
 --- a/mockatests/cbt/test-cbt-util-coalesce.c
 +++ b/mockatests/cbt/test-cbt-util-coalesce.c
 @@ -34,6 +34,7 @@
@@ -182,7 +182,7 @@ index 6ac9e340..0f4f0bb8 100644
  	result = cbt_util_coalesce(6, args);
  	assert_int_equal(result, -EIO);
 diff --git a/mockatests/cbt/test-cbt-util-create.c b/mockatests/cbt/test-cbt-util-create.c
-index 3e4deae0..1d43c2c9 100644
+index 3e4deae07..1d43c2c99 100644
 --- a/mockatests/cbt/test-cbt-util-create.c
 +++ b/mockatests/cbt/test-cbt-util-create.c
 @@ -32,6 +32,7 @@
@@ -221,7 +221,7 @@ index 3e4deae0..1d43c2c9 100644
  	result = cbt_util_create(5, args);
  
 diff --git a/mockatests/cbt/test-cbt-util-get.c b/mockatests/cbt/test-cbt-util-get.c
-index b436df04..cec948d6 100644
+index b436df04b..cec948d62 100644
 --- a/mockatests/cbt/test-cbt-util-get.c
 +++ b/mockatests/cbt/test-cbt-util-get.c
 @@ -34,6 +34,7 @@
@@ -305,7 +305,7 @@ index b436df04..cec948d6 100644
  	result = cbt_util_get(4, args);
  
 diff --git a/mockatests/cbt/test-cbt-util-set.c b/mockatests/cbt/test-cbt-util-set.c
-index e454e2e6..69d4b30a 100644
+index e454e2e60..69d4b30aa 100644
 --- a/mockatests/cbt/test-cbt-util-set.c
 +++ b/mockatests/cbt/test-cbt-util-set.c
 @@ -35,6 +35,7 @@
@@ -407,7 +407,7 @@ index e454e2e6..69d4b30a 100644
  	result = cbt_util_set(5, args);
  	assert_int_equal(result, -EIO);
 diff --git a/mockatests/control/test-tap-ctl-allocate.c b/mockatests/control/test-tap-ctl-allocate.c
-index c8abe3a6..797d8ab7 100644
+index c8abe3a63..797d8ab76 100644
 --- a/mockatests/control/test-tap-ctl-allocate.c
 +++ b/mockatests/control/test-tap-ctl-allocate.c
 @@ -33,6 +33,7 @@
@@ -577,7 +577,7 @@ index c8abe3a6..797d8ab7 100644
  	will_return(__wrap_access, ENOENT);
  	expect_string(__wrap_access, pathname, "/dev/xen/blktap-2");
 diff --git a/mockatests/control/test-tap-ctl-close.c b/mockatests/control/test-tap-ctl-close.c
-index 0bfe7d68..6248fe0d 100644
+index 0bfe7d684..6248fe0d4 100644
 --- a/mockatests/control/test-tap-ctl-close.c
 +++ b/mockatests/control/test-tap-ctl-close.c
 @@ -33,6 +33,7 @@
@@ -894,7 +894,7 @@ index 0bfe7d68..6248fe0d 100644
  
  	/* Call test API */
 diff --git a/mockatests/control/test-tap-ctl-free.c b/mockatests/control/test-tap-ctl-free.c
-index 9b770098..427d0108 100644
+index 9b7700980..427d0108b 100644
 --- a/mockatests/control/test-tap-ctl-free.c
 +++ b/mockatests/control/test-tap-ctl-free.c
 @@ -32,6 +32,7 @@
@@ -936,7 +936,7 @@ index 9b770098..427d0108 100644
  	result = tap_ctl_free(0);
  
 diff --git a/mockatests/control/util.c b/mockatests/control/util.c
-index aad22b14..8629bbe7 100644
+index aad22b14c..8629bbe70 100644
 --- a/mockatests/control/util.c
 +++ b/mockatests/control/util.c
 @@ -33,6 +33,7 @@
@@ -987,7 +987,7 @@ index aad22b14..8629bbe7 100644
  
  	return ipc_params;
 diff --git a/mockatests/drivers/test-tapdisk-nbdserver.c b/mockatests/drivers/test-tapdisk-nbdserver.c
-index 95f8f99b..0326cdec 100644
+index 95f8f99bc..0326cdecb 100644
 --- a/mockatests/drivers/test-tapdisk-nbdserver.c
 +++ b/mockatests/drivers/test-tapdisk-nbdserver.c
 @@ -32,6 +32,7 @@
@@ -1021,7 +1021,7 @@ index 95f8f99b..0326cdec 100644
  }
 diff --git a/mockatests/include/cmocka-compat.h b/mockatests/include/cmocka-compat.h
 new file mode 100644
-index 00000000..7172b075
+index 000000000..7172b075f
 --- /dev/null
 +++ b/mockatests/include/cmocka-compat.h
 @@ -0,0 +1,61 @@

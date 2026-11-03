@@ -17,7 +17,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  4 files changed, 68 insertions(+), 34 deletions(-)
 
 diff --git a/drivers/td-blkif.h b/drivers/td-blkif.h
-index d96888bd..2eaf080c 100644
+index d96888bd7..2eaf080cd 100644
 --- a/drivers/td-blkif.h
 +++ b/drivers/td-blkif.h
 @@ -134,6 +134,11 @@ struct td_xenblkif {
@@ -33,7 +33,7 @@ index d96888bd..2eaf080c 100644
       * stats
       */
 diff --git a/drivers/td-ctx.c b/drivers/td-ctx.c
-index e344a62f..d54d8457 100644
+index e344a62fc..d54d84570 100644
 --- a/drivers/td-ctx.c
 +++ b/drivers/td-ctx.c
 @@ -295,10 +295,13 @@ tapdisk_xenio_ctx_process_ring(struct td_xenblkif *blkif,
@@ -80,7 +80,7 @@ index e344a62f..d54d8457 100644
  	tapdisk_xenblkif_queue_requests(blkif, reqs, n_reqs);
  
 diff --git a/drivers/td-req.c b/drivers/td-req.c
-index 045f9645..1b3a40b5 100644
+index 045f96450..1b3a40b58 100644
 --- a/drivers/td-req.c
 +++ b/drivers/td-req.c
 @@ -74,9 +74,11 @@ td_xenblkif_bufcache_event(event_id_t id, char mode, void *private)
@@ -289,7 +289,7 @@ index 045f9645..1b3a40b5 100644
      ASSERT(td_blkif->ring_size > 0);
  
 diff --git a/drivers/td-req.h b/drivers/td-req.h
-index bdf65180..f7f42c45 100644
+index bdf651807..f7f42c453 100644
 --- a/drivers/td-req.h
 +++ b/drivers/td-req.h
 @@ -125,21 +125,6 @@ tapdisk_xenblkif_reqs_init(struct td_xenblkif *td_blkif);

@@ -11,7 +11,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/td-blkif.c b/drivers/td-blkif.c
-index 8cef4e8c..b0d5af93 100644
+index 8cef4e8cb..b0d5af93d 100644
 --- a/drivers/td-blkif.c
 +++ b/drivers/td-blkif.c
 @@ -434,7 +434,7 @@ tapdisk_xenblkif_unsched_chkrng(struct td_xenblkif *blkif)
