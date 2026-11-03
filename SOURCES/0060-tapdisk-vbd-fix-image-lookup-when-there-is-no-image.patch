@@ -11,7 +11,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/tapdisk-vbd.c b/drivers/tapdisk-vbd.c
-index 7b5171cd..b66825ae 100644
+index 7b5171cdb..b66825ae6 100644
 --- a/drivers/tapdisk-vbd.c
 +++ b/drivers/tapdisk-vbd.c
 @@ -170,13 +170,13 @@ tapdisk_vbd_first_image(td_vbd_t *vbd)

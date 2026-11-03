@@ -13,7 +13,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 75 insertions(+), 75 deletions(-)
 
 diff --git a/drivers/td-req.c b/drivers/td-req.c
-index e84a88bc..225e37fd 100644
+index e84a88bc1..225e37fd7 100644
 --- a/drivers/td-req.c
 +++ b/drivers/td-req.c
 @@ -184,28 +184,28 @@ td_xenblkif_bufcache_put(struct td_xenblkif * const blkif, void *buf)

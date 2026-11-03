@@ -12,7 +12,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 11 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
-index 8703c3f4..f5fedb8f 100644
+index 8703c3f48..f5fedb8f1 100644
 --- a/drivers/tapdisk-nbdserver.c
 +++ b/drivers/tapdisk-nbdserver.c
 @@ -1044,8 +1044,6 @@ void

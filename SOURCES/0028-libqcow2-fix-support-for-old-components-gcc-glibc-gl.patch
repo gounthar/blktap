@@ -19,7 +19,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  7 files changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/include/glib-compat.h b/include/glib-compat.h
-index 86be439b..e4a23999 100644
+index 86be439ba..e4a239994 100644
 --- a/include/glib-compat.h
 +++ b/include/glib-compat.h
 @@ -19,12 +19,12 @@
@@ -38,7 +38,7 @@ index 86be439b..e4a23999 100644
  #pragma GCC diagnostic push
  #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 diff --git a/include/qemu/config-host.h b/include/qemu/config-host.h
-index c0b00bf6..838d4bcc 100644
+index c0b00bf69..838d4bcc1 100644
 --- a/include/qemu/config-host.h
 +++ b/include/qemu/config-host.h
 @@ -441,7 +441,7 @@
@@ -51,7 +51,7 @@ index c0b00bf6..838d4bcc 100644
  #define HAVE_DRM_H
  
 diff --git a/include/qemu/host-utils.h b/include/qemu/host-utils.h
-index 12ae37af..b78a2b21 100644
+index 12ae37af3..b78a2b21c 100644
 --- a/include/qemu/host-utils.h
 +++ b/include/qemu/host-utils.h
 @@ -438,6 +438,7 @@ static inline uint64_t uabs64(int64_t v)
@@ -71,7 +71,7 @@ index 12ae37af..b78a2b21 100644
  /* Host type specific sizes of these routines.  */
  
 diff --git a/qcow2/lib/block/file-posix.c b/qcow2/lib/block/file-posix.c
-index 3223c75e..0960f25f 100644
+index 3223c75ec..0960f25ff 100644
 --- a/qcow2/lib/block/file-posix.c
 +++ b/qcow2/lib/block/file-posix.c
 @@ -2008,6 +2008,7 @@ static int handle_aiocb_write_zeroes_unmap(void *opaque)
@@ -91,7 +91,7 @@ index 3223c75e..0960f25f 100644
  /*
   * parse_zone - Fill a zone descriptor
 diff --git a/qcow2/lib/util/error-report.c b/qcow2/lib/util/error-report.c
-index 0554f186..b3936a3c 100644
+index 0554f186b..b3936a3c3 100644
 --- a/qcow2/lib/util/error-report.c
 +++ b/qcow2/lib/util/error-report.c
 @@ -174,7 +174,7 @@ static char *
@@ -104,7 +104,7 @@ index 0554f186..b3936a3c 100644
  
  /*
 diff --git a/qcow2/lib/util/qemu-thread-posix.c b/qcow2/lib/util/qemu-thread-posix.c
-index f02bf387..078833c7 100644
+index f02bf387c..078833c74 100644
 --- a/qcow2/lib/util/qemu-thread-posix.c
 +++ b/qcow2/lib/util/qemu-thread-posix.c
 @@ -534,7 +534,9 @@ static void *qemu_thread_start(void *args)
@@ -118,7 +118,7 @@ index f02bf387..078833c7 100644
  
      pthread_cleanup_push(qemu_thread_atexit_notify, NULL);
 diff --git a/qcow2/lib/util/thread-pool.c b/qcow2/lib/util/thread-pool.c
-index 27eb777e..baa5adcc 100644
+index 27eb777e8..baa5adcce 100644
 --- a/qcow2/lib/util/thread-pool.c
 +++ b/qcow2/lib/util/thread-pool.c
 @@ -297,6 +297,7 @@ void thread_pool_submit(ThreadPoolFunc *func, void *arg)

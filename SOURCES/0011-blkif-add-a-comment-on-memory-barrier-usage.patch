@@ -14,7 +14,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/td-ctx.c b/drivers/td-ctx.c
-index a1da30f6..8b75dc48 100644
+index a1da30f62..8b75dc487 100644
 --- a/drivers/td-ctx.c
 +++ b/drivers/td-ctx.c
 @@ -220,7 +220,7 @@ __xenio_blkif_get_requests(struct td_xenblkif * const blkif,

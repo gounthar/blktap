@@ -18,7 +18,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
 
 diff --git a/manage-qemu-sources.sh b/manage-qemu-sources.sh
 new file mode 100755
-index 00000000..35c1bb32
+index 000000000..35c1bb32f
 --- /dev/null
 +++ b/manage-qemu-sources.sh
 @@ -0,0 +1,73 @@
@@ -97,7 +97,7 @@ index 00000000..35c1bb32
 +done < qemu-files.lst
 diff --git a/qemu-files.lst b/qemu-files.lst
 new file mode 100644
-index 00000000..1b3e4a2c
+index 000000000..1b3e4a2c1
 --- /dev/null
 +++ b/qemu-files.lst
 @@ -0,0 +1,300 @@

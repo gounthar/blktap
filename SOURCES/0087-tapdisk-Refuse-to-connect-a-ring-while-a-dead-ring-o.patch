@@ -36,7 +36,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 13 insertions(+)
 
 diff --git a/drivers/td-blkif.c b/drivers/td-blkif.c
-index 9884e32e..7c561c80 100644
+index 9884e32ed..7c561c80a 100644
 --- a/drivers/td-blkif.c
 +++ b/drivers/td-blkif.c
 @@ -522,6 +522,19 @@ tapdisk_xenblkif_connect(domid_t domid, int devid, const grant_ref_t * grefs,

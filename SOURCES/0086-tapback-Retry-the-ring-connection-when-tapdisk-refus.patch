@@ -34,7 +34,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  3 files changed, 119 insertions(+), 2 deletions(-)
 
 diff --git a/tapback/frontend.c b/tapback/frontend.c
-index 65b8ffca..19e6baab 100644
+index 65b8ffca7..19e6baab8 100644
 --- a/tapback/frontend.c
 +++ b/tapback/frontend.c
 @@ -236,6 +236,16 @@ connect_tap(vbd_t * const device)
@@ -136,7 +136,7 @@ index 65b8ffca..19e6baab 100644
  tapback_backend_handle_otherend_watch(backend_t *backend,
  		const char * const path)
 diff --git a/tapback/tapback.c b/tapback/tapback.c
-index 71dc72f4..e8bb018a 100644
+index 71dc72f41..e8bb018a9 100644
 --- a/tapback/tapback.c
 +++ b/tapback/tapback.c
 @@ -448,14 +448,26 @@ tapback_backend_run(backend_t *backend)
@@ -179,7 +179,7 @@ index 71dc72f4..e8bb018a 100644
          DBG(NULL, "--\n");
      } while (1);
 diff --git a/tapback/tapback.h b/tapback/tapback.h
-index 330d0e6a..56957967 100644
+index 330d0e6a4..569579678 100644
 --- a/tapback/tapback.h
 +++ b/tapback/tapback.h
 @@ -267,6 +267,13 @@ typedef struct vbd {

@@ -11,7 +11,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
-index d024cc51..86a271d2 100644
+index d024cc518..86a271d2d 100644
 --- a/drivers/tapdisk-nbdserver.c
 +++ b/drivers/tapdisk-nbdserver.c
 @@ -1225,7 +1225,7 @@ static td_vbd_request_t *create_request_vreq(

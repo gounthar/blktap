@@ -17,7 +17,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  create mode 100644 include/tapdisk-common.h
 
 diff --git a/control/tap-ctl-info.c b/control/tap-ctl-info.c
-index a6768d20..c6460c77 100644
+index a6768d203..c6460c778 100644
 --- a/control/tap-ctl-info.c
 +++ b/control/tap-ctl-info.c
 @@ -36,7 +36,8 @@
@@ -39,7 +39,7 @@ index a6768d20..c6460c77 100644
      } else if (TAPDISK_MESSAGE_ERROR == message.type) {
         return -message.u.response.error;
 diff --git a/control/tap-ctl-xen.c b/control/tap-ctl-xen.c
-index 81f5dcbe..832c6017 100644
+index 81f5dcbe4..832c6017f 100644
 --- a/control/tap-ctl-xen.c
 +++ b/control/tap-ctl-xen.c
 @@ -69,9 +69,10 @@ tap_ctl_connect_xenblkif(const pid_t pid, const domid_t domid, const int devid,
@@ -56,7 +56,7 @@ index 81f5dcbe..832c6017 100644
      message.u.blkif.poll_duration = poll_duration;
      message.u.blkif.poll_idle_threshold = poll_idle_threshold;
 diff --git a/drivers/tapdisk-control.c b/drivers/tapdisk-control.c
-index d6fdf434..c154b1ff 100644
+index d6fdf434d..c154b1ff9 100644
 --- a/drivers/tapdisk-control.c
 +++ b/drivers/tapdisk-control.c
 @@ -1249,11 +1249,11 @@ tapdisk_control_xenblkif_connect(
@@ -76,7 +76,7 @@ index d6fdf434..c154b1ff 100644
  out:
  	response->cookie = request->cookie;
 diff --git a/include/tap-ctl.h b/include/tap-ctl.h
-index 160ecfc4..5bd57bc6 100644
+index 160ecfc44..5bd57bc61 100644
 --- a/include/tap-ctl.h
 +++ b/include/tap-ctl.h
 @@ -199,8 +199,10 @@ int tap_ctl_disconnect_xenblkif(const pid_t pid, const domid_t domid,
@@ -94,7 +94,7 @@ index 160ecfc4..5bd57bc6 100644
   * Parses a type:/path/to/file string, storing the type and path to the output
 diff --git a/include/tapdisk-common.h b/include/tapdisk-common.h
 new file mode 100644
-index 00000000..06be8a27
+index 000000000..06be8a279
 --- /dev/null
 +++ b/include/tapdisk-common.h
 @@ -0,0 +1,38 @@
@@ -137,7 +137,7 @@ index 00000000..06be8a27
 +
 +#endif
 diff --git a/include/tapdisk-message.h b/include/tapdisk-message.h
-index 439afc69..42e99848 100644
+index 439afc69f..42e99848b 100644
 --- a/include/tapdisk-message.h
 +++ b/include/tapdisk-message.h
 @@ -35,6 +35,7 @@
@@ -195,7 +195,7 @@ index 439afc69..42e99848 100644
  	 * Polling duration in microseconds. 0 means no polling.
  	 */
 diff --git a/tapback/backend.c b/tapback/backend.c
-index facae9bf..59d76453 100644
+index facae9bfd..59d764535 100644
 --- a/tapback/backend.c
 +++ b/tapback/backend.c
 @@ -337,8 +337,9 @@ physical_device_path_changed(vbd_t *device) {
@@ -219,7 +219,7 @@ index facae9bf..59d76453 100644
          WARN(device, "error retrieving disk characteristics: %s\n",
                  strerror(-err));
 diff --git a/tapback/tapback.h b/tapback/tapback.h
-index 9bde55d9..c96fe1c5 100644
+index 9bde55d9b..c96fe1c52 100644
 --- a/tapback/tapback.h
 +++ b/tapback/tapback.h
 @@ -290,6 +290,11 @@ typedef struct vbd {

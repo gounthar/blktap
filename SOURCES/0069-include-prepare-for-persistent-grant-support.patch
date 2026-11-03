@@ -13,7 +13,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  5 files changed, 21 insertions(+), 7 deletions(-)
 
 diff --git a/control/tap-ctl-xen.c b/control/tap-ctl-xen.c
-index 832c6017..a1cd1d59 100644
+index 832c6017f..a1cd1d593 100644
 --- a/control/tap-ctl-xen.c
 +++ b/control/tap-ctl-xen.c
 @@ -74,6 +74,7 @@ tap_ctl_connect_xenblkif(const pid_t pid, const domid_t domid, const int devid,
@@ -25,7 +25,7 @@ index 832c6017..a1cd1d59 100644
      message.u.blkif.poll_idle_threshold = poll_idle_threshold;
      if (pool_name) {
 diff --git a/drivers/tapdisk-control.c b/drivers/tapdisk-control.c
-index ae5bddca..2fdc8274 100644
+index ae5bddcaf..2fdc82746 100644
 --- a/drivers/tapdisk-control.c
 +++ b/drivers/tapdisk-control.c
 @@ -1251,11 +1251,17 @@ tapdisk_control_xenblkif_connect(
@@ -50,7 +50,7 @@ index ae5bddca..2fdc8274 100644
  out:
  	response->cookie = request->cookie;
 diff --git a/drivers/td-blkif.c b/drivers/td-blkif.c
-index b0d5af93..d941fb90 100644
+index b0d5af93d..d941fb908 100644
 --- a/drivers/td-blkif.c
 +++ b/drivers/td-blkif.c
 @@ -468,8 +468,9 @@ tapdisk_xenblkif_cb_chkrng(event_id_t id __attribute__((unused)),
@@ -66,7 +66,7 @@ index b0d5af93..d941fb90 100644
      struct td_xenblkif *td_blkif = NULL; /* TODO rename to blkif */
      struct td_xenio_ctx *td_ctx;
 diff --git a/drivers/td-blkif.h b/drivers/td-blkif.h
-index 03e9cd92..8123be8b 100644
+index 03e9cd92b..8123be8bf 100644
 --- a/drivers/td-blkif.h
 +++ b/drivers/td-blkif.h
 @@ -254,8 +254,9 @@ struct td_xenblkif {
@@ -82,7 +82,7 @@ index 03e9cd92..8123be8b 100644
  /**
   * Disconnects the tapdisk from the shared ring.
 diff --git a/include/tapdisk-message.h b/include/tapdisk-message.h
-index 4fd0f5c0..46fc8270 100644
+index 4fd0f5c05..46fc8270e 100644
 --- a/include/tapdisk-message.h
 +++ b/include/tapdisk-message.h
 @@ -180,6 +180,11 @@ typedef struct tapdisk_message_blkif {

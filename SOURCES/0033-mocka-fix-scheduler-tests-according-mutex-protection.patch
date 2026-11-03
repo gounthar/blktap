@@ -11,7 +11,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  3 files changed, 151 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/scheduler.c b/drivers/scheduler.c
-index 4be30570..58b6cc7a 100644
+index 4be30570f..58b6cc7ad 100644
 --- a/drivers/scheduler.c
 +++ b/drivers/scheduler.c
 @@ -267,7 +267,7 @@ scheduler_run_events(scheduler_t *s)
@@ -24,7 +24,7 @@ index 4be30570..58b6cc7a 100644
  
  	bool uuid_found = false;
 diff --git a/drivers/scheduler.h b/drivers/scheduler.h
-index 507b901a..143065ba 100644
+index 507b901a4..143065ba1 100644
 --- a/drivers/scheduler.h
 +++ b/drivers/scheduler.h
 @@ -73,7 +73,6 @@ event_id_t scheduler_register_event(scheduler_t *, char mode,
@@ -36,7 +36,7 @@ index 507b901a..143065ba 100644
  void scheduler_mask_event(scheduler_t *, event_id_t, int masked);
  void scheduler_set_max_timeout(scheduler_t *, struct timeval);
 diff --git a/mockatests/drivers/test-scheduler.c b/mockatests/drivers/test-scheduler.c
-index 8ede9693..234affac 100644
+index 8ede96939..234affacd 100644
 --- a/mockatests/drivers/test-scheduler.c
 +++ b/mockatests/drivers/test-scheduler.c
 @@ -118,6 +118,7 @@ void

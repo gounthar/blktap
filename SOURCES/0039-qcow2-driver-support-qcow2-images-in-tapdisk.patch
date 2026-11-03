@@ -18,7 +18,7 @@ Signed-off-by: Emmanuel Varagnat <emmunel.varagnat@vates.tech>
  create mode 100644 drivers/block-qcow2.c
 
 diff --git a/drivers/Makefile.am b/drivers/Makefile.am
-index c03ef7ed..70bfd2d5 100644
+index c03ef7eda..70bfd2d58 100644
 --- a/drivers/Makefile.am
 +++ b/drivers/Makefile.am
 @@ -6,6 +6,7 @@ AM_CFLAGS += $(if $(GCOV),-fprofile-dir=/tmp/coverage/blktap/drivers -fprofile-a
@@ -54,7 +54,7 @@ index c03ef7ed..70bfd2d5 100644
  lib_LTLIBRARIES = libblockcrypto.la
 diff --git a/drivers/block-qcow2.c b/drivers/block-qcow2.c
 new file mode 100644
-index 00000000..99c0e7e2
+index 000000000..99c0e7e26
 --- /dev/null
 +++ b/drivers/block-qcow2.c
 @@ -0,0 +1,869 @@
@@ -928,7 +928,7 @@ index 00000000..99c0e7e2
 +	.td_debug           = qcow2_debug,
 +};
 diff --git a/drivers/tapdisk-disktype.c b/drivers/tapdisk-disktype.c
-index 5f5f8725..ffd9ea3b 100644
+index 5f5f8725a..ffd9ea3b3 100644
 --- a/drivers/tapdisk-disktype.c
 +++ b/drivers/tapdisk-disktype.c
 @@ -77,8 +77,8 @@ static const disk_info_t ram_disk = {

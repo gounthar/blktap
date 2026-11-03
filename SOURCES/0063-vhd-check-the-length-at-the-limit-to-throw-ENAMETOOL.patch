@@ -11,7 +11,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  3 files changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/lvm/lvm-util.c b/lvm/lvm-util.c
-index ab22c38c..e3719359 100644
+index ab22c38c4..e37193597 100644
 --- a/lvm/lvm-util.c
 +++ b/lvm/lvm-util.c
 @@ -102,7 +102,7 @@ lvm_parse_pv(struct vg *vg, const char *name, int pvs, uint64_t start)
@@ -33,7 +33,7 @@ index ab22c38c..e3719359 100644
  			goto out;
  		err = -EINVAL;
 diff --git a/vhd/lib/libvhd-index.c b/vhd/lib/libvhd-index.c
-index 6b6aa4e1..5b9d399a 100644
+index 6b6aa4e18..5b9d399aa 100644
 --- a/vhd/lib/libvhd-index.c
 +++ b/vhd/lib/libvhd-index.c
 @@ -267,8 +267,8 @@ vhdi_path_expand(const char *src, vhdi_path_t *dest, int *err)
@@ -70,7 +70,7 @@ index 6b6aa4e1..5b9d399a 100644
  
  	err = vhdi_file_table_next_fid(name, file, &fid);
 diff --git a/vhd/lib/libvhd.c b/vhd/lib/libvhd.c
-index 830e95ae..e02e88e5 100644
+index 830e95aea..e02e88e5b 100644
 --- a/vhd/lib/libvhd.c
 +++ b/vhd/lib/libvhd.c
 @@ -3320,7 +3320,7 @@ __vhd_create(const char *name, const char *parent, uint64_t bytes, int type,

@@ -15,7 +15,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  7 files changed, 44 insertions(+), 4 deletions(-)
 
 diff --git a/control/tap-ctl-info.c b/control/tap-ctl-info.c
-index c6460c77..5fc067a0 100644
+index c6460c778..5fc067a0b 100644
 --- a/control/tap-ctl-info.c
 +++ b/control/tap-ctl-info.c
 @@ -37,6 +37,7 @@
@@ -50,7 +50,7 @@ index c6460c77..5fc067a0 100644
      } else if (TAPDISK_MESSAGE_ERROR == message.type) {
         return -message.u.response.error;
 diff --git a/drivers/tapdisk-control.c b/drivers/tapdisk-control.c
-index c154b1ff..ae5bddca 100644
+index c154b1ff9..ae5bddcaf 100644
 --- a/drivers/tapdisk-control.c
 +++ b/drivers/tapdisk-control.c
 @@ -859,6 +859,8 @@ out:
@@ -88,7 +88,7 @@ index c154b1ff..ae5bddca 100644
      return td_err_set_errno(error, err);
  }
 diff --git a/drivers/tapdisk.h b/drivers/tapdisk.h
-index 2f74c957..cb08f9d9 100644
+index 2f74c957a..cb08f9d9b 100644
 --- a/drivers/tapdisk.h
 +++ b/drivers/tapdisk.h
 @@ -154,6 +154,8 @@ struct td_disk_info {
@@ -101,7 +101,7 @@ index 2f74c957..cb08f9d9 100644
  
  struct td_iovec {
 diff --git a/include/tap-ctl.h b/include/tap-ctl.h
-index 5bd57bc6..8739e4f4 100644
+index 5bd57bc61..8739e4f49 100644
 --- a/include/tap-ctl.h
 +++ b/include/tap-ctl.h
 @@ -196,12 +196,15 @@ int tap_ctl_disconnect_xenblkif(const pid_t pid, const domid_t domid,
@@ -121,7 +121,7 @@ index 5bd57bc6..8739e4f4 100644
  
  /**
 diff --git a/include/tapdisk-message.h b/include/tapdisk-message.h
-index 42e99848..4fd0f5c0 100644
+index 42e99848b..4fd0f5c05 100644
 --- a/include/tapdisk-message.h
 +++ b/include/tapdisk-message.h
 @@ -32,6 +32,7 @@
@@ -142,7 +142,7 @@ index 42e99848..4fd0f5c0 100644
  
  struct tapdisk_message_string {
 diff --git a/tapback/backend.c b/tapback/backend.c
-index 59d76453..fb963c2f 100644
+index 59d764535..fb963c2f6 100644
 --- a/tapback/backend.c
 +++ b/tapback/backend.c
 @@ -339,6 +339,7 @@ physical_device_path_changed(vbd_t *device) {
@@ -180,7 +180,7 @@ index 59d76453..fb963c2f 100644
      free(s);
      return err;
 diff --git a/tapback/tapback.h b/tapback/tapback.h
-index c96fe1c5..330d0e6a 100644
+index c96fe1c52..330d0e6a4 100644
 --- a/tapback/tapback.h
 +++ b/tapback/tapback.h
 @@ -209,6 +209,11 @@ typedef struct backend {

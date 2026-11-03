@@ -23,7 +23,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  create mode 100644 control/tap-ctl-commit.c
 
 diff --git a/control/Makefile.am b/control/Makefile.am
-index 6ca88ab7..5f954c92 100644
+index 6ca88ab73..5f954c925 100644
 --- a/control/Makefile.am
 +++ b/control/Makefile.am
 @@ -33,6 +33,7 @@ libblktapctl_la_SOURCES += tap-ctl-check.c
@@ -36,7 +36,7 @@ index 6ca88ab7..5f954c92 100644
  
 diff --git a/control/tap-ctl-commit.c b/control/tap-ctl-commit.c
 new file mode 100644
-index 00000000..e3b30853
+index 000000000..e3b30853e
 --- /dev/null
 +++ b/control/tap-ctl-commit.c
 @@ -0,0 +1,76 @@
@@ -117,7 +117,7 @@ index 00000000..e3b30853
 +	return err;
 +}
 diff --git a/control/tap-ctl.c b/control/tap-ctl.c
-index 64d96d0d..25d2248d 100644
+index 64d96d0df..25d2248d8 100644
 --- a/control/tap-ctl.c
 +++ b/control/tap-ctl.c
 @@ -943,6 +943,52 @@ usage:
@@ -182,7 +182,7 @@ index 64d96d0d..25d2248d 100644
  
  #define print_commands()					\
 diff --git a/drivers/tapdisk-control.c b/drivers/tapdisk-control.c
-index 39e7ab0e..7466f02c 100644
+index 39e7ab0ec..7466f02c7 100644
 --- a/drivers/tapdisk-control.c
 +++ b/drivers/tapdisk-control.c
 @@ -1307,6 +1307,38 @@ out:
@@ -236,7 +236,7 @@ index 39e7ab0e..7466f02c 100644
  };
  
 diff --git a/drivers/tapdisk-interface.c b/drivers/tapdisk-interface.c
-index 2cdd1286..5f562707 100644
+index 2cdd12862..5f562707b 100644
 --- a/drivers/tapdisk-interface.c
 +++ b/drivers/tapdisk-interface.c
 @@ -270,6 +270,31 @@ fail:
@@ -272,7 +272,7 @@ index 2cdd1286..5f562707 100644
  td_forward_request(td_request_t treq)
  {
 diff --git a/drivers/tapdisk-interface.h b/drivers/tapdisk-interface.h
-index 437feb58..076528ea 100644
+index 437feb589..076528eaa 100644
 --- a/drivers/tapdisk-interface.h
 +++ b/drivers/tapdisk-interface.h
 @@ -42,6 +42,7 @@ int td_load(td_image_t *);
@@ -284,7 +284,7 @@ index 437feb58..076528ea 100644
  void td_queue_write(td_image_t *, td_request_t);
  void td_queue_read(td_image_t *, td_request_t);
 diff --git a/drivers/tapdisk-vbd.c b/drivers/tapdisk-vbd.c
-index a71207a7..98a24db8 100644
+index a71207a74..98a24db81 100644
 --- a/drivers/tapdisk-vbd.c
 +++ b/drivers/tapdisk-vbd.c
 @@ -1133,6 +1133,22 @@ resume_failed:
@@ -311,7 +311,7 @@ index a71207a7..98a24db8 100644
  tapdisk_vbd_request_ttl(td_vbd_request_t *vreq,
  			const struct timeval *now)
 diff --git a/drivers/tapdisk-vbd.h b/drivers/tapdisk-vbd.h
-index eb2b1425..909c2549 100644
+index eb2b1425b..909c25498 100644
 --- a/drivers/tapdisk-vbd.h
 +++ b/drivers/tapdisk-vbd.h
 @@ -230,6 +230,7 @@ int tapdisk_vbd_resume(td_vbd_t *, const char *);
@@ -323,7 +323,7 @@ index eb2b1425..909c2549 100644
  void tapdisk_vbd_complete_td_request(td_request_t, int);
  int add_extent(tapdisk_extents_t *, td_request_t *);
 diff --git a/drivers/tapdisk.h b/drivers/tapdisk.h
-index 7e96b5d2..482c323e 100644
+index 7e96b5d25..482c323ec 100644
 --- a/drivers/tapdisk.h
 +++ b/drivers/tapdisk.h
 @@ -228,6 +228,7 @@ struct tap_disk {
@@ -335,7 +335,7 @@ index 7e96b5d2..482c323e 100644
      /**
       * Callback to produce RRD output.
 diff --git a/include/tap-ctl.h b/include/tap-ctl.h
-index f2db49fe..03bb0434 100644
+index f2db49fed..03bb0434e 100644
 --- a/include/tap-ctl.h
 +++ b/include/tap-ctl.h
 @@ -143,6 +143,11 @@ int tap_ctl_stats_fwrite(pid_t pid, int minor, FILE *out);
@@ -351,7 +351,7 @@ index f2db49fe..03bb0434 100644
   * Instructs a tapdisk to connect to the shared ring.
   *
 diff --git a/include/tapdisk-message.h b/include/tapdisk-message.h
-index 56dc0be8..14df309d 100644
+index 56dc0be8c..14df309d1 100644
 --- a/include/tapdisk-message.h
 +++ b/include/tapdisk-message.h
 @@ -234,6 +234,8 @@ enum tapdisk_message_id {

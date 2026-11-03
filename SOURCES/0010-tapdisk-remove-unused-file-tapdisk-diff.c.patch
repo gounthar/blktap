@@ -17,7 +17,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
 
 diff --git a/drivers/tapdisk-diff.c b/drivers/tapdisk-diff.c
 deleted file mode 100644
-index a616dd58..00000000
+index a616dd58c..000000000
 --- a/drivers/tapdisk-diff.c
 +++ /dev/null
 @@ -1,815 +0,0 @@
@@ -837,7 +837,7 @@ index a616dd58..00000000
 -	return 1;
 -}
 diff --git a/drivers/tapdisk-vbd.h b/drivers/tapdisk-vbd.h
-index f877b51a..23ca7289 100644
+index f877b51a7..23ca7289e 100644
 --- a/drivers/tapdisk-vbd.h
 +++ b/drivers/tapdisk-vbd.h
 @@ -135,8 +135,6 @@ struct td_vbd_handle {

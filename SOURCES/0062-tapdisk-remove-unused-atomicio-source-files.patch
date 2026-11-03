@@ -18,7 +18,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  delete mode 100644 drivers/atomicio.h
 
 diff --git a/LICENSE b/LICENSE
-index b2a170f2..17ada67b 100644
+index b2a170f21..17ada67bb 100644
 --- a/LICENSE
 +++ b/LICENSE
 @@ -37,8 +37,6 @@ The files licensed under other/different licenses are:
@@ -31,7 +31,7 @@ index b2a170f2..17ada67b 100644
     |
     |--include/
 diff --git a/drivers/Makefile.am b/drivers/Makefile.am
-index 70bfd2d5..cbba8230 100644
+index 70bfd2d58..cbba8230a 100644
 --- a/drivers/Makefile.am
 +++ b/drivers/Makefile.am
 @@ -71,8 +71,6 @@ libtapdisk_la_SOURCES += tapdisk-loglimit.c
@@ -45,7 +45,7 @@ index 70bfd2d5..cbba8230 100644
  libtapdisk_la_SOURCES += ../cpumond/cpumond.h
 diff --git a/drivers/atomicio.c b/drivers/atomicio.c
 deleted file mode 100644
-index fef04201..00000000
+index fef042013..000000000
 --- a/drivers/atomicio.c
 +++ /dev/null
 @@ -1,61 +0,0 @@
@@ -112,7 +112,7 @@ index fef04201..00000000
 -
 diff --git a/drivers/atomicio.h b/drivers/atomicio.h
 deleted file mode 100644
-index 7eccf206..00000000
+index 7eccf206b..000000000
 --- a/drivers/atomicio.h
 +++ /dev/null
 @@ -1,33 +0,0 @@
@@ -150,7 +150,7 @@ index 7eccf206..00000000
 -
 -#define vwrite (ssize_t (*)(int, void *, size_t))write
 diff --git a/drivers/libaio-backend.c b/drivers/libaio-backend.c
-index 8466d997..3358bf58 100644
+index 8466d9978..3358bf585 100644
 --- a/drivers/libaio-backend.c
 +++ b/drivers/libaio-backend.c
 @@ -48,7 +48,6 @@
@@ -162,7 +162,7 @@ index 8466d997..3358bf58 100644
  
  #define WARN(_f, _a...) tlog_write(TLOG_WARN, _f, ##_a)
 diff --git a/drivers/posixaio-backend.c b/drivers/posixaio-backend.c
-index 85e9ec00..796d71c4 100644
+index 85e9ec00c..796d71c48 100644
 --- a/drivers/posixaio-backend.c
 +++ b/drivers/posixaio-backend.c
 @@ -46,7 +46,6 @@

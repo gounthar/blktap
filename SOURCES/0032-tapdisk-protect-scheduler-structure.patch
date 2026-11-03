@@ -16,7 +16,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  3 files changed, 37 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/scheduler.c b/drivers/scheduler.c
-index c18980eb..4be30570 100644
+index c18980eb3..4be30570f 100644
 --- a/drivers/scheduler.c
 +++ b/drivers/scheduler.c
 @@ -227,7 +227,7 @@ scheduler_check_events(scheduler_t *s, int nfds)
@@ -201,7 +201,7 @@ index c18980eb..4be30570 100644
  	return -ENOENT;
  }
 diff --git a/drivers/scheduler.h b/drivers/scheduler.h
-index e2cae934..507b901a 100644
+index e2cae934e..507b901a4 100644
 --- a/drivers/scheduler.h
 +++ b/drivers/scheduler.h
 @@ -33,6 +33,7 @@
@@ -221,7 +221,7 @@ index e2cae934..507b901a 100644
  	event_id_t                   uuid;
  	int                          uuid_overflow;
 diff --git a/mockatests/drivers/test-scheduler.c b/mockatests/drivers/test-scheduler.c
-index 428dd732..8ede9693 100644
+index 428dd732a..8ede96939 100644
 --- a/mockatests/drivers/test-scheduler.c
 +++ b/mockatests/drivers/test-scheduler.c
 @@ -743,7 +743,7 @@ test_scheduler_callback(void **state)

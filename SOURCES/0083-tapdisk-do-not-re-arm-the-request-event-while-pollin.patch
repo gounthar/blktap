@@ -15,7 +15,7 @@ Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
  1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/td-ctx.c b/drivers/td-ctx.c
-index d54d8457..a67fec01 100644
+index d54d84570..a67fec014 100644
 --- a/drivers/td-ctx.c
 +++ b/drivers/td-ctx.c
 @@ -328,7 +328,15 @@ tapdisk_xenio_ctx_process_ring(struct td_xenblkif *blkif,

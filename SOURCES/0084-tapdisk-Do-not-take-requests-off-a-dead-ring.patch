@@ -19,7 +19,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  2 files changed, 16 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/td-blkif.c b/drivers/td-blkif.c
-index 0f3b16eb..e8767177 100644
+index 0f3b16eb2..e8767177c 100644
 --- a/drivers/td-blkif.c
 +++ b/drivers/td-blkif.c
 @@ -292,6 +292,7 @@ tapdisk_xenblkif_disconnect(const domid_t domid, const int devid)
@@ -46,7 +46,7 @@ index 0f3b16eb..e8767177 100644
  
  
 diff --git a/drivers/td-ctx.c b/drivers/td-ctx.c
-index a67fec01..a0fc40c5 100644
+index a67fec014..a0fc40c5e 100644
 --- a/drivers/td-ctx.c
 +++ b/drivers/td-ctx.c
 @@ -295,7 +295,17 @@ tapdisk_xenio_ctx_process_ring(struct td_xenblkif *blkif,

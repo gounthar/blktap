@@ -24,7 +24,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
  3 files changed, 51 insertions(+)
 
 diff --git a/drivers/tapdisk-control.c b/drivers/tapdisk-control.c
-index 7d19cc82..b594cb70 100644
+index 7d19cc82b..b594cb703 100644
 --- a/drivers/tapdisk-control.c
 +++ b/drivers/tapdisk-control.c
 @@ -877,6 +877,29 @@ fail_close:
@@ -73,7 +73,7 @@ index 7d19cc82..b594cb70 100644
      else {
          DPRINTF("Ignoring dead rings in forced shutdown mode\n");
 diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
-index 0a978dbf..d024cc51 100644
+index 0a978dbf8..d024cc518 100644
 --- a/drivers/tapdisk-nbdserver.c
 +++ b/drivers/tapdisk-nbdserver.c
 @@ -1835,6 +1835,25 @@ tapdisk_nbdserver_free(td_nbdserver_t *server)
@@ -103,7 +103,7 @@ index 0a978dbf..d024cc51 100644
  tapdisk_nbdserver_reqs_pending(td_nbdserver_client_t *client)
  {
 diff --git a/drivers/tapdisk-nbdserver.h b/drivers/tapdisk-nbdserver.h
-index 024d9b5a..f9071d17 100644
+index 024d9b5ac..f9071d17b 100644
 --- a/drivers/tapdisk-nbdserver.h
 +++ b/drivers/tapdisk-nbdserver.h
 @@ -199,6 +199,7 @@ void tapdisk_nbdserver_free_request(td_nbdserver_client_t *client,

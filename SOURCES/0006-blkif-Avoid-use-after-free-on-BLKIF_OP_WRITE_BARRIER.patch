@@ -20,7 +20,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/td-req.c b/drivers/td-req.c
-index 47e18435..1cf8d213 100644
+index 47e18435b..1cf8d2136 100644
 --- a/drivers/td-req.c
 +++ b/drivers/td-req.c
 @@ -190,17 +190,21 @@ static void
