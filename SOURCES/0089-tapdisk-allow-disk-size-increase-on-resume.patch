@@ -1,0 +1,575 @@
+From 15ec21600ddb2de99959e84e7a066879e72e152d Mon Sep 17 00:00:00 2001
+From: Erwan Croze <erwan.croze@vates.tech>
+Date: Mon, 23 Nov 2026 11:24:48 +0100
+Subject: [PATCH 89/90] tapdisk: allow disk size increase on resume
+
+Needed for live VDI resize. Accept a bigger disk on resume (shrink
+and sector size/info changes are still refused), and refuse a CBT
+log smaller than the disk instead of crashing with SIGBUS.
+
+Also keep the VBD flags when opening the VDI fails: resume retries
+used to reopen without the CBT log or read-only flag.
+
+Signed-off-by: Erwan Croze <erwan.croze@vates.tech>
+---
+ drivers/block-log.c                   |  65 +++++++--
+ drivers/tapdisk-vbd.c                 |  48 ++++++-
+ drivers/tapdisk-vbd.h                 |   2 +
+ mockatests/drivers/Makefile.am        |   3 +-
+ mockatests/drivers/test-block-log.c   | 188 ++++++++++++++++++++++++++
+ mockatests/drivers/test-drivers.c     |   1 +
+ mockatests/drivers/test-suites.h      |  15 +-
+ mockatests/drivers/test-tapdisk-vbd.c |  62 +++++++++
+ mockatests/drivers/vbd-wrappers.c     |   6 +
+ 9 files changed, 368 insertions(+), 22 deletions(-)
+ create mode 100644 mockatests/drivers/test-block-log.c
+
+diff --git a/drivers/block-log.c b/drivers/block-log.c
+index a85aa8b..2513a7c 100644
+--- a/drivers/block-log.c
++++ b/drivers/block-log.c
+@@ -41,7 +41,11 @@
+ #include <fcntl.h>
+ #include <unistd.h>
+ #include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
+ #include <sys/mman.h>
++#include <sys/stat.h>
++#include <linux/fs.h>
+ #include <sys/socket.h>
+ #include <sys/un.h>
+ 
+@@ -79,33 +83,64 @@ get_bit_for_sec(td_sector_t sector)
+ 
+ static int bitmap_init(struct tdlog_data *data, char *name)
+ {
+-	uint64_t bmsize;
++	uint64_t bmsize, logsize;
++	struct stat st;
++	void *bitmap;
+ 	int fd;
+ 	int result = 0;
+ 
+ 	/* Open on disk log file and map it into memory */
+ 	fd = open(name, O_RDWR);
+ 	if (fd == -1) {
+-		EPRINTF("failed to open bitmap log file");
+-		result = -1;
++		result = -errno;
++		EPRINTF("failed to open bitmap log file %s: %s\n",
++			name, strerror(-result));
++		return result;
++	}
++
++	//data->size is in number of sectors, convert it to bytes
++	bmsize = bitmap_size(data->size * SECTOR_SIZE) + sizeof(struct cbt_log_metadata);
++	DPRINTF("CBT: allocating %"PRIu64" bytes (bitmap %"PRIu64" + header %lu) for dirty bitmap",
++							bmsize, bitmap_size(data->size * SECTOR_SIZE),
++										sizeof(struct cbt_log_metadata));
++
++	if (fstat(fd, &st) == -1) {
++		result = -errno;
++		EPRINTF("failed to stat bitmap log file %s: %s\n",
++			name, strerror(-result));
++		goto out;
+ 	}
+ 
+-	if (result == 0) {
+-		//data->size is in number of sectors, convert it to bytes
+-		bmsize = bitmap_size(data->size * SECTOR_SIZE) + sizeof(struct cbt_log_metadata);
+-		DPRINTF("CBT: allocating %"PRIu64" bytes (bitmap %"PRIu64" + header %lu) for dirty bitmap",
+-								bmsize, bitmap_size(data->size * SECTOR_SIZE),
+-											sizeof(struct cbt_log_metadata));
+-
+-		data->bitmap = mmap(NULL, bmsize, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+-		if (!data->bitmap) {
+-			EPRINTF("could not allocate dirty bitmap of size %"PRIu64, bmsize);
+-			result = -1;
++	// The log is a regular file on file SRs and an LV on LVM SRs
++	if (S_ISBLK(st.st_mode)) {
++		if (ioctl(fd, BLKGETSIZE64, &logsize) == -1) {
++			result = -errno;
++			EPRINTF("failed to get size of bitmap log device %s: %s\n",
++				name, strerror(-result));
++			goto out;
+ 		}
++	} else {
++		logsize = st.st_size;
++	}
++
++	if (logsize < bmsize) {
++		EPRINTF("bitmap log file %s too small for disk: %"PRIu64
++			" < %"PRIu64" bytes\n", name, logsize, bmsize);
++		result = -EINVAL;
++		goto out;
++	}
+ 
+-		close (fd);
++	bitmap = mmap(NULL, bmsize, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++	if (bitmap == MAP_FAILED) {
++		result = -errno;
++		EPRINTF("could not map dirty bitmap of size %"PRIu64": %s\n",
++			bmsize, strerror(-result));
++		goto out;
+ 	}
++	data->bitmap = bitmap;
+ 
++out:
++	close(fd);
+ 	return result;
+ }
+ 
+diff --git a/drivers/tapdisk-vbd.c b/drivers/tapdisk-vbd.c
+index 13a544c..4da9223 100644
+--- a/drivers/tapdisk-vbd.c
++++ b/drivers/tapdisk-vbd.c
+@@ -620,6 +620,7 @@ int
+ tapdisk_vbd_open_vdi(td_vbd_t *vbd, const char *name, td_flag_t flags, int prt_devnum, td_err *error)
+ {
+ 	char *tmp = vbd->name;
++	td_flag_t prev_flags = vbd->flags;
+ 	int err;
+ 
+ 	td_err_init_errno(error);
+@@ -734,7 +735,12 @@ fail:
+ 	if (!list_empty(&vbd->images))
+ 		tapdisk_image_close_chain(&vbd->images);
+ 
+-	vbd->flags = 0;
++	/*
++	 * Restore the previous flags rather than clearing them: the resume
++	 * path retries with vbd->flags, and must not silently drop the CBT
++	 * log, read-only mode, etc. after a failed attempt.
++	 */
++	vbd->flags = prev_flags;
+ 
+ 	return td_err_set_errno(error, err);
+ }
+@@ -931,6 +937,35 @@ tapdisk_vbd_drop_log(td_vbd_t *vbd)
+ 	pthread_mutex_unlock(&vbd->mutex);
+ }
+ 
++int
++tapdisk_vbd_check_disk_info_change(const td_disk_info_t *cur,
++				   const td_disk_info_t *next,
++				   td_err *error)
++{
++	if (cur->sector_size != next->sector_size) {
++		EPRINTF("sector size cannot change: %ld -> %ld\n",
++			cur->sector_size, next->sector_size);
++		td_err_set_reason(error, "sector size cannot change");
++		return td_err_set_errno(error, -EMEDIUMTYPE);
++	}
++
++	if (cur->info != next->info) {
++		EPRINTF("disk info cannot change: %#x -> %#x\n",
++			cur->info, next->info);
++		td_err_set_reason(error, "disk info cannot change");
++		return td_err_set_errno(error, -EMEDIUMTYPE);
++	}
++
++	if (next->size < cur->size) {
++		EPRINTF("disk shrink not supported: %"PRIu64" -> %"PRIu64
++			" sectors\n", (uint64_t)cur->size, (uint64_t)next->size);
++		td_err_set_reason(error, "disk shrink not supported");
++		return td_err_set_errno(error, -EMEDIUMTYPE);
++	}
++
++	return 0;
++}
++
+ int
+ tapdisk_vbd_get_disk_info(td_vbd_t *vbd, td_disk_info_t *info)
+ {
+@@ -1109,13 +1144,16 @@ tapdisk_vbd_resume(td_vbd_t *vbd, const char *name, td_err *error)
+ 					strerror(-err));
+ 			goto resume_failed;
+ 		}
+-		if (vbd->disk_info.size != disk_info.size
+-				|| vbd->disk_info.sector_size != disk_info.sector_size
+-				|| vbd->disk_info.info != disk_info.info) {
++		err = tapdisk_vbd_check_disk_info_change(&vbd->disk_info,
++							 &disk_info, error);
++		if (err) {
+ 			EPRINTF("VBD %d cannot change disk info\n", vbd->uuid);
+-			err = -EMEDIUMTYPE;
+ 			goto resume_failed;
+ 		}
++		if (disk_info.size > vbd->disk_info.size)
++			DPRINTF("disk size increased: %"PRIu64" -> %"PRIu64" sectors\n",
++				(uint64_t)vbd->disk_info.size, (uint64_t)disk_info.size);
++		vbd->disk_info = disk_info;
+ 	}
+ resume_failed:
+ 	pthread_mutex_lock(&vbd->mutex);
+diff --git a/drivers/tapdisk-vbd.h b/drivers/tapdisk-vbd.h
+index 0993007..96a3f66 100644
+--- a/drivers/tapdisk-vbd.h
++++ b/drivers/tapdisk-vbd.h
+@@ -219,6 +219,8 @@ int tapdisk_vbd_queue_request(td_vbd_t *, td_vbd_request_t *);
+ void tapdisk_vbd_forward_request(td_request_t);
+ 
+ int tapdisk_vbd_get_disk_info(td_vbd_t *, td_disk_info_t *);
++int tapdisk_vbd_check_disk_info_change(const td_disk_info_t *,
++						const td_disk_info_t *, td_err *);
+ int tapdisk_vbd_retry_needed(td_vbd_t *);
+ int tapdisk_vbd_quiesce_queue(td_vbd_t *);
+ int tapdisk_vbd_start_queue(td_vbd_t *);
+diff --git a/mockatests/drivers/Makefile.am b/mockatests/drivers/Makefile.am
+index 2dab8c7..14755a8 100644
+--- a/mockatests/drivers/Makefile.am
++++ b/mockatests/drivers/Makefile.am
+@@ -10,13 +10,14 @@ TESTS = test-drivers test-td-req
+ 
+ test_drivers_LDADD = $(top_srcdir)/drivers/libtapdisk.la
+ 
+-test_drivers_SOURCES = test-drivers.c test-tapdisk-stats.c test-tapdisk-vbd.c vbd-wrappers.c test-tapdisk-nbdserver.c test-scheduler.c
++test_drivers_SOURCES = test-drivers.c test-tapdisk-stats.c test-tapdisk-vbd.c vbd-wrappers.c test-tapdisk-nbdserver.c test-scheduler.c test-block-log.c
+ test_drivers_LDFLAGS = -lcmocka
+ test_drivers_LDFLAGS += -Wl,--wrap=tapdisk_image_check_request
+ test_drivers_LDFLAGS += -Wl,--wrap=td_queue_block_status
+ test_drivers_LDFLAGS += -Wl,--wrap=send
+ test_drivers_LDFLAGS += -Wl,--wrap=tapdisk_server_register_event
+ test_drivers_LDFLAGS += -Wl,--wrap=gettimeofday
++test_drivers_LDFLAGS += -Wl,--wrap=td_forward_request
+ 
+ # test-td-req includes td-req.c directly to exercise its static request
+ # validators, so it must NOT link libtapdisk (which also defines those
+diff --git a/mockatests/drivers/test-block-log.c b/mockatests/drivers/test-block-log.c
+new file mode 100644
+index 0000000..7a79afc
+--- /dev/null
++++ b/mockatests/drivers/test-block-log.c
+@@ -0,0 +1,188 @@
++/*
++ * Copyright (c) 2026, Vates
++ *
++ * All rights reserved.
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions are met:
++ *
++ *  1. Redistributions of source code must retain the above copyright
++ *     notice, this list of conditions and the following disclaimer.
++ *  2. Redistributions in binary form must reproduce the above copyright
++ *     notice, this list of conditions and the following disclaimer in the
++ *     documentation and/or other materials provided with the distribution.
++ *  3. Neither the name of the copyright holder nor the names of its
++ *     contributors may be used to endorse or promote products derived from
++ *     this software without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
++ * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
++ * OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
++ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
++ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
++ * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
++ * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
++ * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
++ * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++/*
++ * Tests of the CBT dirty log driver (block-log.c), exercised through its
++ * tap_disk ops with real log files.
++ *
++ * The bitmap is mmap()ed from the log file with a size computed from the
++ * disk size. If the disk is grown (live VDI resize) without growing the
++ * log file first, the open must be refused instead of mapping past the
++ * end of the file (SIGBUS on the first write to the new area).
++ */
++
++#include <stddef.h>
++#include <stdarg.h>
++#include <setjmp.h>
++#include <cmocka.h>
++#include <stdlib.h>
++#include <string.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <unistd.h>
++
++#include "test-suites.h"
++#include "tapdisk.h"
++#include "tapdisk-driver.h"
++#include "block-log.h"
++
++extern struct tap_disk tapdisk_log;
++
++#define SECS_1G        ((td_sector_t)(1ULL << 21))  /* 1 GiB in 512B sectors */
++#define SECS_2G        ((td_sector_t)(1ULL << 22))
++#define SECS_PER_BLOCK (CBT_BLOCK_SIZE / SECTOR_SIZE)
++
++struct log_fixture {
++	char               path[64];
++	struct tdlog_data  data;
++	td_driver_t        driver;
++};
++
++static uint64_t
++log_file_size(td_sector_t disk_secs)
++{
++	return bitmap_size(disk_secs * SECTOR_SIZE) +
++		sizeof(struct cbt_log_metadata);
++}
++
++static void
++resize_log_file(const char *path, off_t size)
++{
++	int fd = open(path, O_RDWR);
++
++	assert_true(fd >= 0);
++	assert_int_equal(ftruncate(fd, size), 0);
++	close(fd);
++}
++
++static int
++log_open(struct log_fixture *f, td_sector_t disk_secs)
++{
++	f->driver.info.size = disk_secs;
++	return tapdisk_log.td_open(&f->driver, f->path, NULL, 0);
++}
++
++static void
++log_close(struct log_fixture *f)
++{
++	tapdisk_log.td_close(&f->driver);
++}
++
++/* Write one sector through the driver */
++static void
++log_write(struct log_fixture *f, td_sector_t sec)
++{
++	td_request_t treq;
++
++	memset(&treq, 0, sizeof(treq));
++	treq.op   = TD_OP_WRITE;
++	treq.sec  = sec;
++	treq.secs = 1;
++
++	expect_value(__wrap_td_forward_request, treq.sec, sec);
++	expect_value(__wrap_td_forward_request, treq.secs, 1);
++	tapdisk_log.td_queue_write(&f->driver, treq);
++}
++
++/* Same layout as the driver: unsigned longs after the metadata header */
++static int
++bit_is_set(const void *bitmap, uint64_t nr)
++{
++	const unsigned long *bits = (const unsigned long *)
++		((const char *)bitmap + sizeof(struct cbt_log_metadata));
++	const unsigned int bpl = sizeof(unsigned long) * 8;
++
++	return (bits[nr / bpl] >> (nr % bpl)) & 1;
++}
++
++int
++block_log_setup(void **state)
++{
++	struct log_fixture *f = calloc(1, sizeof(*f));
++	int fd;
++
++	if (!f)
++		return -1;
++
++	strcpy(f->path, "/tmp/test-block-log-XXXXXX");
++	fd = mkstemp(f->path);
++	if (fd < 0) {
++		free(f);
++		return -1;
++	}
++	close(fd);
++
++	f->driver.name = f->path;
++	f->driver.data = &f->data;
++
++	*state = f;
++	return 0;
++}
++
++int
++block_log_teardown(void **state)
++{
++	struct log_fixture *f = *state;
++
++	unlink(f->path);
++	free(f);
++	return 0;
++}
++
++/* Live resize sequence: pause, grow disk, grow log, resume */
++
++
++void
++test_block_log_live_resize(void **state)
++{
++	struct log_fixture *f = *state;
++	uint64_t old_block = (SECS_1G - 1) / SECS_PER_BLOCK;
++	uint64_t new_block = (SECS_2G - 1) / SECS_PER_BLOCK;
++
++	/* Running VM, 1 GiB disk, one dirty block */
++	resize_log_file(f->path, log_file_size(SECS_1G));
++	assert_int_equal(log_open(f, SECS_1G), 0);
++	log_write(f, SECS_1G - 1);
++	log_close(f);                                       /* pause */
++
++	/* Disk grown, log not yet: resume must fail cleanly */
++	assert_int_equal(log_open(f, SECS_2G), -EINVAL);
++	assert_null(f->data.bitmap);
++
++	/* Log grown (cbt-util set -s): resume succeeds, dirty bits kept */
++	resize_log_file(f->path, log_file_size(SECS_2G));
++	assert_int_equal(log_open(f, SECS_2G), 0);
++	assert_true(bit_is_set(f->data.bitmap, old_block));
++
++	/* The mapping covers the grown area */
++	log_write(f, SECS_2G - 1);
++	assert_true(bit_is_set(f->data.bitmap, new_block));
++	log_close(f);
++}
+diff --git a/mockatests/drivers/test-drivers.c b/mockatests/drivers/test-drivers.c
+index 9ee84bb..93e7267 100644
+--- a/mockatests/drivers/test-drivers.c
++++ b/mockatests/drivers/test-drivers.c
+@@ -42,6 +42,7 @@ int main(void)
+ 		cmocka_run_group_tests_name("Stats tests", tapdisk_stats_tests, NULL, NULL)+
+ 		cmocka_run_group_tests_name("nbd_server_tests", tapdisk_nbdserver_tests, NULL, NULL)+
+ 		cmocka_run_group_tests_name("VBD tests", tapdisk_vbd_tests, NULL, NULL)+
++		cmocka_run_group_tests_name("Block log (CBT) tests", tapdisk_block_log_tests, NULL, NULL)+
+ 		cmocka_run_group_tests_name("Scheduler tests", tapdisk_sched_tests, NULL, NULL);
+ 
+ 	return result;
+diff --git a/mockatests/drivers/test-suites.h b/mockatests/drivers/test-suites.h
+index aea8627..895321b 100644
+--- a/mockatests/drivers/test-suites.h
++++ b/mockatests/drivers/test-suites.h
+@@ -50,11 +50,24 @@ void test_vbd_linked_list(void **state);
+ void test_vbd_complete_td_request(void **state);
+ void test_vbd_issue_request(void **stat);
+ void test_vbd_complete_block_status_request(void **stat);
++void test_vbd_disk_info_change(void **state);
+ 
+ static const struct CMUnitTest tapdisk_vbd_tests[] = {
+ 	cmocka_unit_test(test_vbd_linked_list),
+ 	cmocka_unit_test(test_vbd_issue_request),
+-	cmocka_unit_test(test_vbd_complete_block_status_request)
++	cmocka_unit_test(test_vbd_complete_block_status_request),
++	cmocka_unit_test(test_vbd_disk_info_change)
++};
++
++int block_log_setup(void **state);
++int block_log_teardown(void **state);
++void test_block_log_live_resize(void **state);
++
++#define block_log_test(t) \
++	cmocka_unit_test_setup_teardown(t, block_log_setup, block_log_teardown)
++
++static const struct CMUnitTest tapdisk_block_log_tests[] = {
++	block_log_test(test_block_log_live_resize)
+ };
+ 
+ void test_nbdserver_new_protocol_handshake(void **state);
+diff --git a/mockatests/drivers/test-tapdisk-vbd.c b/mockatests/drivers/test-tapdisk-vbd.c
+index ef46992..434144f 100644
+--- a/mockatests/drivers/test-tapdisk-vbd.c
++++ b/mockatests/drivers/test-tapdisk-vbd.c
+@@ -33,6 +33,8 @@
+ #include <setjmp.h>
+ #include <cmocka.h>
+ #include <stdlib.h>
++#include <string.h>
++#include <errno.h>
+ 
+ #include "test-suites.h"
+ #include "tapdisk.h"
+@@ -41,6 +43,11 @@
+ #include "tapdisk-image.h"
+ #include "tapdisk-interface.h"
+ #include "tapdisk-nbdserver.h"
++#include "tapdisk-err.h"
++
++#define TEST_SECTOR_SIZE  512
++#define TEST_SIZE_1G      ((td_sector_t)(1ULL << 21))  /* 1 GiB in 512B sectors */
++#define TEST_SIZE_2T      ((td_sector_t)(1ULL << 32))  /* 2 TiB in 512B sectors */
+ 
+ void
+ test_vbd_linked_list(void **state)
+@@ -155,3 +162,58 @@ test_vbd_complete_block_status_request(void **stat)
+ 	tapdisk_image_close(image);
+ 	free_extents(extents);
+ }
++
++static td_disk_info_t
++make_disk_info(td_sector_t size, long sector_size, uint32_t info)
++{
++	td_disk_info_t di;
++
++	memset(&di, 0, sizeof(di));
++	di.size        = size;
++	di.sector_size = sector_size;
++	di.info        = info;
++
++	return di;
++}
++
++void
++test_vbd_disk_info_change(void **state)
++{
++	const struct {
++		const char     *name;
++		td_disk_info_t  next;
++		int             err;
++	} cases[] = {
++		{ "unchanged",
++		  make_disk_info(TEST_SIZE_1G, TEST_SECTOR_SIZE, 0), 0 },
++		{ "grow by one sector",
++		  make_disk_info(TEST_SIZE_1G + 1, TEST_SECTOR_SIZE, 0), 0 },
++		{ "shrink by one sector",
++		  make_disk_info(TEST_SIZE_1G - 1, TEST_SECTOR_SIZE, 0),
++		  -EMEDIUMTYPE },
++		/* A valid grow must not hide a sector size or info change */
++		{ "sector size change with grow",
++		  make_disk_info(TEST_SIZE_2T, 4096, 0), -EMEDIUMTYPE },
++		{ "info change with grow",
++		  make_disk_info(TEST_SIZE_2T, TEST_SECTOR_SIZE, VDISK_READONLY),
++		  -EMEDIUMTYPE },
++	};
++	td_disk_info_t cur = make_disk_info(TEST_SIZE_1G, TEST_SECTOR_SIZE, 0);
++	td_err error;
++	size_t i;
++	int err;
++
++	for (i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
++		td_err_reset(&error);
++
++		err = tapdisk_vbd_check_disk_info_change(&cur, &cases[i].next,
++							 &error);
++
++		if (err != cases[i].err)
++			fail_msg("%s: expected %d, got %d",
++				 cases[i].name, cases[i].err, err);
++		assert_int_equal(td_err_get_errno(&error), cases[i].err);
++		if (cases[i].err)
++			assert_true(strlen(td_err_get_reason(&error)) > 0);
++	}
++}
+diff --git a/mockatests/drivers/vbd-wrappers.c b/mockatests/drivers/vbd-wrappers.c
+index 5781385..a53e25d 100644
+--- a/mockatests/drivers/vbd-wrappers.c
++++ b/mockatests/drivers/vbd-wrappers.c
+@@ -69,3 +69,9 @@ __wrap_tapdisk_server_register_event(char mode, int fd,
+ 	return 0;
+ }
+ 
++void
++__wrap_td_forward_request(td_request_t treq)
++{
++	check_expected(treq.sec);
++	check_expected(treq.secs);
++}
+-- 
+2.56.1
+

@@ -7,7 +7,7 @@
 Summary: blktap user space utilities
 Name: blktap
 Version: 3.55.5
-Release: %{?xsrel}.4%{?dist}
+Release: %{?xsrel}.4.0.resizeonline.1%{?dist}
 License: BSD AND GPL-2.0-or-later
 Group: System/Hypervisor
 URL: https://github.com/xapi-project/blktap
@@ -136,6 +136,8 @@ Patch1085: 0085-tapdisk-Disable-events-check-of-a-dead-ring.patch
 Patch1086: 0086-tapback-Retry-the-ring-connection-when-tapdisk-refus.patch
 Patch1087: 0087-tapdisk-Refuse-to-connect-a-ring-while-a-dead-ring-o.patch
 Patch1088: 0088-tapdisk-keep-CBT-log-secondary-at-right-position.patch
+Patch1089: 0089-tapdisk-allow-disk-size-increase-on-resume.patch
+Patch1090: 0090-tapback-notify-the-front-end-of-a-live-disk-resize.patch
 
 %description
 Blktap creates kernel block devices which realize I/O requests to
@@ -265,6 +267,11 @@ without requiring other libraries
 %{_libdir}/libblockcrypto.so.*
 
 %changelog
+* Wed Nov 25 2026 Erwan Croze <erwan.croze@vates.tech> - 3.55.5-12.4.0.resizeonline.1
+- Add new patches:
+  - 0089-tapdisk-allow-disk-size-increase-on-resume.patch
+  - 0090-tapback-notify-the-front-end-of-a-live-disk-resize.patch
+
 * Thu Nov 13 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-12.4
 - Fix NBD server memory allocation check
 - Fix dead ring management (requests ordering, events, reconnect)
