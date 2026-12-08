@@ -9,7 +9,7 @@
 Summary: blktap user space utilities
 Name: blktap
 Version: 3.55.5
-Release: %{?xsrel}.4.%{?preview_subrel}%{?dist}
+Release: %{?xsrel}.4.%{?preview_subrel}~testbuild.2%{?dist}
 License: BSD AND GPL-2.0-or-later
 Group: System/Hypervisor
 URL: https://github.com/xapi-project/blktap
