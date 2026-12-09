@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+Date: Tue, 24 Nov 2026 14:39:31 +0100
+Subject: [PATCH] fdreceiver: take the socket path as a const string
+
+td_fdreceiver_start() does not modify the path it is given.
+
+Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+---
+ drivers/tapdisk-fdreceiver.c | 3 +--
+ drivers/tapdisk-fdreceiver.h | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/tapdisk-fdreceiver.c b/drivers/tapdisk-fdreceiver.c
+index 92cf6e45..8cfa933d 100644
+--- a/drivers/tapdisk-fdreceiver.c
++++ b/drivers/tapdisk-fdreceiver.c
+@@ -192,7 +192,7 @@ td_fdreceiver_stop(struct td_fdreceiver *fdreceiver)
+ }
+ 
+ struct td_fdreceiver *
+-td_fdreceiver_start(char *path, fd_cb_t callback, void *data)
++td_fdreceiver_start(const char *path, fd_cb_t callback, void *data)
+ {
+ 	int s = -1;
+ 	struct sockaddr_un local;
+@@ -239,7 +239,6 @@ td_fdreceiver_start(char *path, fd_cb_t callback, void *data)
+ 	len = strlen(local.sun_path) + sizeof(local.sun_family);
+ 
+ 	s = socket(AF_UNIX, SOCK_STREAM, 0);
+-
+ 	if (s < 0) {
+ 		ERROR("td_fdreceiver_start: error creating socket "
+ 				"(path=%s)", path);
+diff --git a/drivers/tapdisk-fdreceiver.h b/drivers/tapdisk-fdreceiver.h
+index 91334627..4e26a7b1 100644
+--- a/drivers/tapdisk-fdreceiver.h
++++ b/drivers/tapdisk-fdreceiver.h
+@@ -31,7 +31,7 @@
+ 
+ typedef void (*fd_cb_t) (int fd, char *msg, void *data);
+ 
+-struct td_fdreceiver *td_fdreceiver_start(char *path, fd_cb_t, void *data);
++struct td_fdreceiver *td_fdreceiver_start(const char *path, fd_cb_t, void *data);
+ void td_fdreceiver_stop(struct td_fdreceiver *);
+ 
+ struct td_fdreceiver {

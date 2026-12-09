@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+Date: Wed, 25 Nov 2026 16:42:56 +0100
+Subject: [PATCH] nbdserver: keep a client without free request masked at the
+ unpause
+
+A client that does not read its replies keeps its requests during a
+pause. After the unpause, the server read its next request without a
+free request for it, and closed the connection.
+
+Tested with a client that keeps 8 reads in flight during a tap-ctl
+pause: it now gets all its replies.
+
+Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+---
+ drivers/tapdisk-nbdserver.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
+index 3d033910..90536a3d 100644
+--- a/drivers/tapdisk-nbdserver.c
++++ b/drivers/tapdisk-nbdserver.c
+@@ -2184,6 +2184,15 @@ tapdisk_nbdserver_unpause(td_nbdserver_t *server)
+ 				return err;
+ 			}
+ 			pos->paused = 0;
++			/*
++			 * Its requests may all still wait for their replies to be
++			 * sent: keep it masked until one is free, as
++			 * tapdisk_nbdserver_alloc_request() did.
++			 */
++			pthread_mutex_lock(&pos->mutex);
++			if (pos->n_reqs_free == 0)
++				tapdisk_server_mask_event(pos->client_event_id, 1);
++			pthread_mutex_unlock(&pos->mutex);
+ 		}
+ 	}
+ 	pthread_mutex_unlock(&server->mutex);

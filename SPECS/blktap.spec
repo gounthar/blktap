@@ -7,7 +7,7 @@
 Summary: blktap user space utilities
 Name: blktap
 Version: 3.55.5
-Release: %{?xsrel}.4%{?dist}
+Release: %{?xsrel}.5%{?dist}
 License: BSD AND GPL-2.0-or-later
 Group: System/Hypervisor
 URL: https://github.com/xapi-project/blktap
@@ -136,6 +136,52 @@ Patch1085: 0085-tapdisk-Disable-events-check-of-a-dead-ring.patch
 Patch1086: 0086-tapback-Retry-the-ring-connection-when-tapdisk-refus.patch
 Patch1087: 0087-tapdisk-Refuse-to-connect-a-ring-while-a-dead-ring-o.patch
 Patch1088: 0088-tapdisk-keep-CBT-log-secondary-at-right-position.patch
+Patch1089: 0089-tapdisk-block-vhd-preallocate-new-blocks-with-FALLOC.patch
+Patch1090: 0090-nbd-split-the-request-type-field-into-flags-and-type.patch
+Patch1091: 0091-nbdserver-honour-NBD_CMD_FLAG_REQ_ONE-in-block-statu.patch
+Patch1092: 0092-nbdserver-send-a-valid-NBD-error-code-in-simple-repl.patch
+Patch1093: 0093-nbdserver-report-errors-on-structured-read-and-block.patch
+Patch1094: 0094-nbdserver-check-the-lengths-of-NBD_OPT_SET_META_CONT.patch
+Patch1095: 0095-block-nbd-switch-on-the-request-type-in-the-writer-c.patch
+Patch1096: 0096-fdreceiver-take-the-socket-path-as-a-const-string.patch
+Patch1097: 0097-nbdserver-send-the-meta-context-and-EXPORT_NAME-repl.patch
+Patch1098: 0098-nbdserver-fix-the-coding-style.patch
+Patch1099: 0099-nbdserver-name-the-block-sizes-the-default-flags-and.patch
+Patch1100: 0100-nbdserver-make-receive_info-static.patch
+Patch1101: 0101-nbdserver-close-the-connection-on-a-non-sector-align.patch
+Patch1102: 0102-nbdserver-receive-the-requests-without-blocking.patch
+Patch1103: 0103-nbdserver-forget-the-fd-of-a-closed-client.patch
+Patch1104: 0104-nbdserver-factor-the-header-of-the-final-structured-.patch
+Patch1105: 0105-nbdserver-send-the-block-status-reply-in-one-piece.patch
+Patch1106: 0106-nbdserver-answer-ENOMEM-when-the-block-status-reply-.patch
+Patch1107: 0107-nbdserver-no-data-in-the-simple-reply-to-a-failed-re.patch
+Patch1108: 0108-nbdserver-send-the-replies-without-blocking.patch
+Patch1109: 0109-nbdserver-close-the-connection-after-NBD_OPT_ABORT.patch
+Patch1110: 0110-nbdserver-announce-a-minimum-block-size-of-512.patch
+Patch1111: 0111-nbdserver-close-the-connection-on-a-request-beyond-t.patch
+Patch1112: 0112-nbdserver-keep-a-client-without-free-request-masked-.patch
+Patch1113: 0113-nbdserver-one-client-event-masked-instead-of-unregis.patch
+Patch1114: 0114-nbdserver-factor-the-new-client-functions.patch
+Patch1115: 0115-nbdserver-disable-unused-inet-support.patch
+Patch1116: 0116-fdreceiver-recover-when-receiving-an-fd-fails.patch
+Patch1117: 0117-tapdisk-free-all-the-NBD-servers-when-one-fails-to-s.patch
+Patch1118: 0118-nbdserver-receive-the-whole-payload-of-an-option-bef.patch
+Patch1119: 0119-nbdserver-handshake-without-blocking.patch
+Patch1120: 0120-nbdserver-add-a-newstyle-server-without-negotiation-.patch
+Patch1121: 0121-nbdserver-send-the-pending-replies-then-close-on-NBD.patch
+Patch1122: 0122-nbdserver-limit-the-payload-of-an-option-to-64-KiB.patch
+Patch1123: 0123-nbdserver-accept-4-clients-per-VBD-at-most.patch
+Patch1124: 0124-nbdserver-queue-the-reads-and-writes-in-parts-of-256.patch
+Patch1125: 0125-nbdserver-accept-requests-up-to-32-MiB-within-32-MiB.patch
+Patch1126: 0126-tapdisk-drop-the-mirror-secondary-reference-when-clo.patch
+Patch1127: 0127-libqcow2-delete-the-cache-clean-timer-when-marking-t.patch
+Patch1128: 0128-vhd-util-check-find-overlapping-blocks-in-O-n-log-n.patch
+Patch1129: 0129-qcow2-support-NBD-block-status.patch
+Patch1130: 0130-tapdisk-deliver-request-completions-on-the-main-thre.patch
+Patch1131: 0131-tapdisk-deliver-completed-requests-without-holding-v.patch
+Patch1132: 0132-tapdisk-deliver-completed-requests-before-closing-a-.patch
+Patch1133: 0133-qcow2-complete-requests-still-queued-when-the-I-O-th.patch
+Patch1134: 0134-tapdisk-make-guest-barriers-durable-by-flushing-the-.patch
 
 %description
 Blktap creates kernel block devices which realize I/O requests to
@@ -265,6 +311,18 @@ without requiring other libraries
 %{_libdir}/libblockcrypto.so.*
 
 %changelog
+* Wed Dec 09 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-12.5
+- perf VHD: preallocate new blocks with FALLOC_FL_ZERO_RANGE
+- perf vhd-util check: find overlapping blocks in O(n log n)
+- ndbserver: non-blocking connections, new xapi-nbd handshake and fixes
+- VBD: drop the mirror secondary reference when closing the VDI
+- qcow2: delete the cache clean timer when marking the image corrupt
+- qcow2: support NBD block status
+- perf qcow2: narrow mutex on completed callbacks
+- VBD: deliver completed requests before VBD closing
+- qcow2: complete requests still queued when the I/O thread exits
+- qcow2: make guest barriers durable by flushing qcow2 image
+
 * Thu Nov 13 2026 Anthoine Bourgeois <anthoine.bourgeois@vates.tech> - 3.55.5-12.4
 - Fix NBD server memory allocation check
 - Fix dead ring management (requests ordering, events, reconnect)

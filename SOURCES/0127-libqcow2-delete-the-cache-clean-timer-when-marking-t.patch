@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+Date: Tue, 1 Dec 2026 17:15:29 +0100
+Subject: [PATCH] libqcow2: delete the cache clean timer when marking the image
+ corrupt
+
+A fatal corruption makes the BDS unusable by clearing bs->drv. On
+close, bdrv_close() only calls the driver close callback when bs->drv
+is set, so qcow2_close() is skipped and the cache clean timer is never
+deleted. The BDS is then freed with the timer still armed on the
+AioContext, and tapdisk aborts when its main loop is torn down:
+
+  util/qemu-timer.c:115: timerlist_free:
+  Assertion `!timerlist_has_timers(timer_list)' failed.
+
+Seen after "Preventing invalid allocation of L2 table at offset 0":
+the guest gets ENOMEDIUM, then tapdisk crashes when the VDI is closed.
+
+Delete the timer in qcow2_signal_corruption() before clearing bs->drv.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+---
+ qcow2/lib/qcow2.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/qcow2/lib/qcow2.c b/qcow2/lib/qcow2.c
+index 47c6032b..58005811 100644
+--- a/qcow2/lib/qcow2.c
++++ b/qcow2/lib/qcow2.c
+@@ -6061,6 +6061,13 @@ void qcow2_signal_corruption(BlockDriverState *bs, bool fatal, int64_t offset,
+ 
+     if (fatal) {
+         qcow2_mark_corrupt(bs);
++        /*
++         * With bs->drv cleared, bdrv_close() no longer calls qcow2_close(),
++         * so the cache clean timer would never be deleted: it would outlive
++         * the BDS and trip the timerlist_has_timers() assertion when the
++         * AioContext is finalized. Delete it now.
++         */
++        cache_clean_timer_del(bs);
+         bs->drv = NULL; /* make BDS unusable */
+     }
+ 

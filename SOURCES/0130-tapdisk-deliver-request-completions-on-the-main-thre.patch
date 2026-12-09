@@ -1,0 +1,146 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+Date: Tue, 8 Dec 2026 11:59:58 +0100
+Subject: [PATCH] tapdisk: deliver request completions on the main thread only
+
+The qcow2 I/O thread delivered its completions itself: after
+td_complete_request() moved a request to completed_requests, it called
+tapdisk_vbd_kick(), which runs the request callbacks. The xenblkif
+completion path therefore ran on two threads:
+
+tapdisk_xenblkif_complete_request() keeps a process-wide static depth
+counter, updated from both threads without a common lock. A wrong depth
+keeps a dead ring from being destroyed, or trips its assertions.
+
+Deliver completions on the main thread only. A driver thread now only
+wakes the server loop up, with the new tapdisk_vbd_wake(), which writes to
+the VBD's event fd as tapdisk_vbd_kick() did with scheduler_kick set.
+tapdisk_server_kick_responses() delivers them in the same loop iteration.
+tapdisk_vbd_kick() loses its scheduler_kick parameter, and runs on the
+main thread only.
+
+The VBD stays valid when a driver thread wakes it: closing the image
+waits for the flush, and qcow2 joins its thread on close, before the
+VBD's event fd is closed and the VBD freed.
+
+Benchmark against dev: fio in a 4-vCPU guest on a 100 GiB qcow2 VDI on
+a thick LVM SR (XCP-ng 8.3), libaio, direct, 60 s runs, median of 3
+interleaved runs, ring polling at its 8000 us default. Measured on the
+tree of the whole flush-on-barrier series, whose other commits are
+neutral on these workloads (within 1% of dev). A VHD control disk on
+the same SR, untouched by the change, stayed within 1%.
+
+  workload                   IOPS     p50     p99   p99.9
+  4k randread  QD1          -4.7%   +4.8%   +9.2%   -1.2%
+  4k randread  QD32        +19.1%  -18.6%  -18.8%  -13.0%
+  4k randread  QD64 x4     +17.8%  -15.5%   -7.0%   -9.7%
+  1M read      QD8          +7.7%  -37.4%   -4.2%  +48.5%
+  4k randwrite QD32 x4     +20.2%  -21.2%  -14.8%   +1.2%
+  1M write     QD8          +1.9%    0.0%   -1.4%   -2.8%
+  4k randrw 70/30 QD32 x4  +17.7%
+    reads                          -17.2%  -10.3%  -13.1%
+    writes                         -16.2%  -16.2% +328.0%
+
+Throughput improves because the I/O thread, saturated before, no longer
+copies read data into the guest nor pushes the responses. The extra
+wake-up costs latency at queue depth 1. The 1M read and mixed write
+tails regress, with a 1M read taking up to 6-9 s against 3-5 s: the I/O
+thread waits on vbd->mutex while tapdisk_vbd_kick() delivers a whole
+batch. "tapdisk: deliver completed requests without holding vbd->mutex"
+fixes that later in the series.
+
+Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+---
+ drivers/block-qcow2.c    |  7 ++++++-
+ drivers/tapdisk-server.c |  2 +-
+ drivers/tapdisk-vbd.c    | 19 ++++++++++---------
+ drivers/tapdisk-vbd.h    |  3 ++-
+ 4 files changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/block-qcow2.c b/drivers/block-qcow2.c
+index cfc0c5ba..c19aa8fa 100644
+--- a/drivers/block-qcow2.c
++++ b/drivers/block-qcow2.c
+@@ -727,7 +727,12 @@ signal_completion(struct qcow2_request *r)
+ 	DBG(TLOG_DBG, "lsec: 0x%08"PRIx64", blk: 0x%04x, "
+ 		"err: %d\n", r->treq.sec, r->treq.secs, r->error);
+ 	if (r->error == 0) {
+-		tapdisk_vbd_kick(vbd, true);
++		/*
++		 * The main thread delivers the completion: see
++		 * tapdisk_vbd_kick(). Our vbd stays valid here, since closing
++		 * the image joins this thread before the VBD is freed.
++		 */
++		tapdisk_vbd_wake(vbd);
+ 		s->kick++;
+ 	}
+ 	free_qcow2_request(s, r);
+diff --git a/drivers/tapdisk-server.c b/drivers/tapdisk-server.c
+index 812ecd90..bf426735 100644
+--- a/drivers/tapdisk-server.c
++++ b/drivers/tapdisk-server.c
+@@ -283,7 +283,7 @@ tapdisk_server_kick_responses(void)
+ 	td_vbd_t *vbd, *tmp;
+ 
+ 	tapdisk_server_for_each_vbd(vbd, tmp)
+-		tapdisk_vbd_kick(vbd, false);
++		tapdisk_vbd_kick(vbd);
+ }
+ 
+ static void
+diff --git a/drivers/tapdisk-vbd.c b/drivers/tapdisk-vbd.c
+index 1514167b..cef3b8bb 100644
+--- a/drivers/tapdisk-vbd.c
++++ b/drivers/tapdisk-vbd.c
+@@ -2010,11 +2010,10 @@ tapdisk_vbd_queue_request(td_vbd_t *vbd, td_vbd_request_t *vreq)
+ }
+ 
+ void
+-tapdisk_vbd_kick(td_vbd_t *vbd, bool scheduler_kick)
++tapdisk_vbd_kick(td_vbd_t *vbd)
+ {
+ 	const struct list_head *list;
+ 	td_vbd_request_t *vreq, *prev, *next;
+-	ssize_t s;
+ 
+ 	pthread_mutex_lock(&vbd->mutex);
+ 	vbd->kicked++;
+@@ -2049,15 +2048,17 @@ tapdisk_vbd_kick(td_vbd_t *vbd, bool scheduler_kick)
+ 		prev->cb(prev, prev->error, prev->token, 1);
+ 		vbd->returned++;
+ 	}
++	pthread_mutex_unlock(&vbd->mutex);
++}
+ 
+-	if (scheduler_kick && td_flag_test(vbd->driver_flags, TD_DRIVER_THREADED)) {
+-		static uint64_t token = 1;
+-
+-		if (vbd->efd < 0) {
+-		    pthread_mutex_unlock(&vbd->mutex);
+-		    return;
+-		}
++void
++tapdisk_vbd_wake(td_vbd_t *vbd)
++{
++	static const uint64_t token = 1;
++	ssize_t s;
+ 
++	pthread_mutex_lock(&vbd->mutex);
++	if (vbd->efd >= 0) {
+ 		s = write(vbd->efd, &token, sizeof(uint64_t));
+ 		ASSERT(s == sizeof(uint64_t));
+ 	}
+diff --git a/drivers/tapdisk-vbd.h b/drivers/tapdisk-vbd.h
+index dd4975b4..e2936737 100644
+--- a/drivers/tapdisk-vbd.h
++++ b/drivers/tapdisk-vbd.h
+@@ -228,7 +228,8 @@ int tapdisk_vbd_kill_queue(td_vbd_t *);
+ int tapdisk_vbd_pause(td_vbd_t *);
+ void tapdisk_vbd_squash_pause_logging(bool squash);
+ int tapdisk_vbd_resume(td_vbd_t *, const char *, td_err *);
+-void tapdisk_vbd_kick(td_vbd_t *, bool);
++void tapdisk_vbd_kick(td_vbd_t *);
++void tapdisk_vbd_wake(td_vbd_t *);
+ void tapdisk_vbd_check_state(td_vbd_t *);
+ void tapdisk_vbd_free(td_vbd_t *);
+ int tapdisk_vbd_commit(td_vbd_t *, const char *);

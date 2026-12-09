@@ -1,0 +1,145 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+Date: Wed, 9 Dec 2026 09:57:29 +0100
+Subject: [PATCH] tapdisk: deliver completed requests without holding
+ vbd->mutex
+
+Since completions are delivered on the main thread only, the qcow2 I/O
+thread contends with tapdisk_vbd_kick() for vbd->mutex:
+tapdisk_vbd_kick() holds it across the whole delivery loop, and the I/O
+thread needs it in __tapdisk_vbd_complete_td_request() to complete each
+of its requests. Delivering is the bulk of a kick: for xenblkif it copies
+read data into the guest and notifies it.
+
+Stack sampling of a 1M sequential read at queue depth 8 on a qcow2 VDI
+found the I/O thread blocked on vbd->mutex in 25 of 50 samples, against
+10 before completions moved to the main thread, and the main thread
+inside tapdisk_vbd_kick() in 22 of those 25, mostly in guest_copy2().
+The I/O thread stalls for a whole batch instead of doing I/O, which
+showed up as multi-second latency tails on that workload.
+
+Take the completed requests off the VBD under vbd->mutex and deliver
+them unlocked, looping for the requests completed meanwhile. Only the
+main thread delivers, and the other readers of completed_requests
+outside a driver thread (close, stats) run on the main thread too, so
+none of them can see a batch being delivered.
+
+Benchmark against dev, same setup as in "tapdisk: deliver request
+completions on the main thread only": fio in a 4-vCPU guest on a qcow2
+VDI on a thick LVM SR, median of 3 interleaved 60 s runs. B is the
+series before this commit, C with it, each against its own dev run:
+
+  workload                 IOPS B   IOPS C   p99 C  p99.9 B  p99.9 C
+  4k randread  QD1          -4.7%    -0.4%   +3.9%    -1.2%    +2.9%
+  4k randread  QD32        +19.1%   +91.6%  -42.2%   -13.0%   -34.3%
+  4k randread  QD64 x4     +17.8%   +91.6%  -31.7%    -9.7%   -30.6%
+  1M read      QD8          +7.7%   +45.4%  +23.3%   +48.5%   -94.2%
+  4k randwrite QD32 x4     +20.2%   +52.5%  -26.2%    +1.2%   -17.5%
+  1M write     QD8          +1.9%   +16.1%   -3.7%    -2.8%    +0.9%
+  4k randrw 70/30 QD32 x4  +17.7%   +76.9%
+    reads                                   -31.5%   -13.1%   -33.0%
+    writes                                  -42.4%  +328.0%   -37.6%
+
+The slowest 1M read of a run drops from 3-5 s on dev and 6-9 s before
+this commit to 22-35 ms: dev had the same contention, with the I/O
+thread delivering under vbd->mutex itself. With the change, the I/O
+thread was blocked on a lock in none of 50 stack samples. The main
+thread is now the limit, at 95-98% CPU under load.
+
+Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+---
+ drivers/tapdisk-vbd.c | 69 ++++++++++++++++++++++++++++---------------
+ 1 file changed, 46 insertions(+), 23 deletions(-)
+
+diff --git a/drivers/tapdisk-vbd.c b/drivers/tapdisk-vbd.c
+index cef3b8bb..dd0c1797 100644
+--- a/drivers/tapdisk-vbd.c
++++ b/drivers/tapdisk-vbd.c
+@@ -2012,41 +2012,64 @@ tapdisk_vbd_queue_request(td_vbd_t *vbd, td_vbd_request_t *vreq)
+ void
+ tapdisk_vbd_kick(td_vbd_t *vbd)
+ {
+-	const struct list_head *list;
++	struct list_head batch;
+ 	td_vbd_request_t *vreq, *prev, *next;
++	uint64_t returned;
+ 
+ 	pthread_mutex_lock(&vbd->mutex);
+ 	vbd->kicked++;
+ 
+-	list = &vbd->completed_requests;
+-	while (!list_empty(list)) {
++	/*
++	 * Deliver the completed requests without holding vbd->mutex. Delivering
++	 * runs the request callbacks, which for xenblkif copy read data into the
++	 * guest and notify it: that is the bulk of a kick. A driver thread (see
++	 * TD_DRIVER_THREADED) needs vbd->mutex to complete each of its requests,
++	 * and would otherwise stall for the whole batch instead of doing I/O.
++	 *
++	 * Take the whole list off the VBD, deliver it unlocked, and loop for the
++	 * requests completed meanwhile. This is safe because only the main
++	 * thread delivers, and everything else that looks at completed_requests
++	 * outside of a driver thread (close, stats) runs on the main thread too.
++	 */
++	while (!list_empty(&vbd->completed_requests)) {
++		INIT_LIST_HEAD(&batch);
++		list_splice(&vbd->completed_requests, &batch);
++		INIT_LIST_HEAD(&vbd->completed_requests);
++		pthread_mutex_unlock(&vbd->mutex);
+ 
+-		/*
+-		 * Take one request off the completed requests list, and then look for
+-		 * other requests in the same list that have the same token and
+-		 * complete them. This way we complete requests against the same token
+-		 * in one go before we proceed to completing requests with other
+-		 * tokens. The token is usually used to point back to some other
+-		 * structure, e.g. a blktap or a tapdisk3 connexion. Once all requests
+-		 * with a specific token have been completed, proceed to the next one
+-		 * until the list is empty.
+-		 */
+-		prev = list_entry(list->next, td_vbd_request_t, next);
+-		list_del(&prev->next);
++		returned = 0;
++		while (!list_empty(&batch)) {
+ 
+-		tapdisk_vbd_for_each_request(vreq, next, list) {
+-			if (vreq->token == prev->token) {
++			/*
++			 * Take one request off the batch, and then look for other
++			 * requests in the batch that have the same token and complete
++			 * them. This way we complete requests against the same token in
++			 * one go before we proceed to completing requests with other
++			 * tokens. The token is usually used to point back to some other
++			 * structure, e.g. a blktap or a tapdisk3 connexion. Once all
++			 * requests with a specific token have been completed, proceed to
++			 * the next one until the batch is empty.
++			 */
++			prev = list_entry(batch.next, td_vbd_request_t, next);
++			list_del(&prev->next);
++
++			tapdisk_vbd_for_each_request(vreq, next, &batch) {
++				if (vreq->token == prev->token) {
+ 
+-				prev->cb(prev, prev->error, prev->token, 0);
+-				vbd->returned++;
++					prev->cb(prev, prev->error, prev->token, 0);
++					returned++;
+ 
+-				list_del(&vreq->next);
+-				prev = vreq;
++					list_del(&vreq->next);
++					prev = vreq;
++				}
+ 			}
++
++			prev->cb(prev, prev->error, prev->token, 1);
++			returned++;
+ 		}
+ 
+-		prev->cb(prev, prev->error, prev->token, 1);
+-		vbd->returned++;
++		pthread_mutex_lock(&vbd->mutex);
++		vbd->returned += returned;
+ 	}
+ 	pthread_mutex_unlock(&vbd->mutex);
+ }

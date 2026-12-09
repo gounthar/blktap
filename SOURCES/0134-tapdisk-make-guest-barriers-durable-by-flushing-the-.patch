@@ -1,0 +1,668 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+Date: Wed, 9 Dec 2026 15:16:22 +0100
+Subject: [PATCH] tapdisk: make guest barriers durable by flushing the leaf
+ image
+
+tapback advertises feature-barrier, so the Linux front-end treats
+BLKIF_OP_WRITE_BARRIER as FLUSH+FUA (xen-blkfront: "A barrier request a
+superset of FUA ... It's also a FLUSH+FUA"). A plain fsync() in the guest
+arrives as a barrier with no segments. tapdisk however only enforced
+ordering: the barrier was acknowledged as soon as the preceding writes
+and its own write had completed, without ever flushing. The tap_disk
+interface had no flush operation at all.
+
+For qcow2 this means the L2/refcount caches (256M/64M, so for small
+disks nothing ever evicts) are only written to the file on qcow2's own
+schedule, never on the guest's. An unclean host power-off then loses the
+cluster mappings of writes the guest was told were durable, even on
+storage with full power-loss protection. The container stays consistent
+while the guest filesystem is torn.
+
+Add a flush request:
+
+- TD_OP_FLUSH and an optional td_queue_flush driver method, implemented
+  for qcow2 with blk_aio_flush(): qcow2_co_flush_to_os() writes the
+  L2/refcount caches, then the file is flushed. A qcow2 flush takes the
+  read/write path: from the request pool, completed through
+  signal_completion(), retried by the VBD on -EBUSY.
+- The VBD issues a flush to the leaf image only: the images below are
+  read-only, and the CBT log above holds no guest data. It is not
+  mirrored to a secondary image. A flush has no sectors, so it counts
+  for one in vreq->secs_pending, which keeps the vreq pending until it
+  completes.
+
+Each ring embeds one flush vreq, as it has at most one barrier pending.
+When a barrier would otherwise be acknowledged, the ring queues that
+vreq to the VBD, and acknowledges the barrier only when the flush
+completes. Ordinary writes are unchanged. As the flush is an ordinary
+vreq:
+
+- tapdisk_vbd_kick() delivers its completion on the main thread, like
+  any request completion;
+- pending_requests covers it, so pause and close wait for it before
+  closing the image, on live and dead rings alike.
+
+Drivers without a flush method (VHD, for now) keep the old ordering-only
+behaviour rather than failing the barrier: xen-blkfront takes a failed
+empty barrier for "flush not supported", turns flushes and FUA off until
+the next reconnect, and completes the guest's flush as successful
+anyway. For the same reason, a flush failing with an error that may go
+away is only logged, and the barrier acknowledged, so that the next
+barriers are still flushed. An error that would recur every time (e.g.
+EOPNOTSUPP, EINVAL, EROFS), or the VBD shutting down (ESHUTDOWN), fails
+the barrier. Also report the barrier's own write error, which was
+recorded in barrier.io_err but never used.
+
+When the qcow2 I/O thread exits with a flush still queued, the flush
+completes with -EBUSY like reads and writes, and the VBD retries it once
+the image is reopened.
+
+Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+---
+ drivers/block-qcow2.c       |  46 +++++++++++
+ drivers/tapdisk-image.c     |   7 ++
+ drivers/tapdisk-interface.c |  43 ++++++++++
+ drivers/tapdisk-interface.h |   2 +
+ drivers/tapdisk-vbd.c       |  67 +++++++++++++++-
+ drivers/tapdisk-vbd.h       |   2 +
+ drivers/tapdisk.h           |   8 ++
+ drivers/td-blkif.c          |   3 +
+ drivers/td-blkif.h          |  20 +++++
+ drivers/td-ctx.c            |   3 +
+ drivers/td-req.c            | 154 ++++++++++++++++++++++++++++++++++++
+ 11 files changed, 352 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/block-qcow2.c b/drivers/block-qcow2.c
+index 1d845cf1..0cbbcb08 100644
+--- a/drivers/block-qcow2.c
++++ b/drivers/block-qcow2.c
+@@ -98,6 +98,7 @@
+ enum qcow2_ops {
+ 	QCOW2_OP_READ,
+ 	QCOW2_OP_WRITE,
++	QCOW2_OP_FLUSH,
+ 	QCOW2_OP_COMMIT,
+ 	QCOW2_OP_QUERY,
+ 	QCOW2_OP_CANCEL_COMMIT,
+@@ -206,6 +207,7 @@ static inline void signal_completion(struct qcow2_request *r);
+ static inline void free_qcow2_request(struct qcow2_state *s, struct qcow2_request *req);
+ static inline void do_aio_read(struct qcow2_state *s, struct qcow2_request *req);
+ static inline void do_aio_write(struct qcow2_state *s, struct qcow2_request *req);
++static inline void do_aio_flush(struct qcow2_state *s, struct qcow2_request *req);
+ static inline void do_commit(struct qcow2_state *s, struct qcow2_request *req);
+ static inline void do_query_commit_job(struct qcow2_state *s, struct qcow2_request *req);
+ static inline void do_cancel_commit_job(struct qcow2_state *s, struct qcow2_request *req);
+@@ -272,6 +274,9 @@ static void qcow2_handle_requests(struct qcow2_state *s)
+ 			case QCOW2_OP_WRITE:
+ 				do_aio_write(s, req);
+ 				break;
++			case QCOW2_OP_FLUSH:
++				do_aio_flush(s, req);
++				break;
+ 			case QCOW2_OP_COMMIT:
+ 				do_commit(s, req);
+ 				break;
+@@ -320,6 +325,7 @@ qcow2_fail_queued_requests(struct qcow2_state *s)
+ 		case QCOW2_OP_READ:
+ 		case QCOW2_OP_WRITE:
+ 		case QCOW2_OP_BLOCK_STATUS:
++		case QCOW2_OP_FLUSH:
+ 			/* Retried by the VBD once the image is reopened. */
+ 			req->error = -EBUSY;
+ 			signal_completion(req);
+@@ -928,6 +934,12 @@ static void qcow2_complete(void *opaque, int ret)
+ #endif
+ 			break;
+ 
++		case QCOW2_OP_FLUSH:
++			DBG(TLOG_DBG, "%s: flush complete, err: %d\n",
++				req->treq.image->name, req->error);
++			signal_completion(req);
++			break;
++
+ 		default:
+ 			ERR(s, req->error, "%s: unknown op: %u",
+ 				req->treq.image->name, req->op);
+@@ -936,6 +948,26 @@ static void qcow2_complete(void *opaque, int ret)
+ 	}
+ }
+ 
++/*
++ * blk_aio_flush() runs bdrv_co_flush() on the qcow2 BlockDriverState:
++ * qcow2_co_flush_to_os() writes the dirty L2/refcount caches, then the
++ * backing file is flushed to stable storage.
++ */
++static inline void
++do_aio_flush(struct qcow2_state *s, struct qcow2_request *req)
++{
++	BlockBackend *blk = s->conf.blk;
++
++	req->aio_inflight++;
++#if DEBUGGING != 0
++	gettimeofday(&req->submit_tv, NULL);
++#endif
++	req->aiocb = blk_aio_flush(blk, qcow2_complete, req);
++
++	s->queued++;
++	TRACE(s);
++}
++
+ static inline void
+ do_aio_read(struct qcow2_state *s, struct qcow2_request *req)
+ {
+@@ -1140,6 +1172,19 @@ do_block_status(struct qcow2_state *s, struct qcow2_request *req)
+ 	aio_co_enter(qemu_get_current_aio_context(), co);
+ }
+ 
++/*
++ * A flush comes from the VBD as a request of its own (TD_OP_FLUSH), so it
++ * takes the same path as a read or a write: from the request pool, and
++ * completed through signal_completion(). On -EBUSY, the VBD retries it.
++ */
++static void
++qcow2_queue_flush(td_driver_t *driver, td_request_t treq)
++{
++	DBG(TLOG_DBG, "%s: flush\n", treq.image->name);
++
++	qcow2_queue(driver, &treq, QCOW2_OP_FLUSH);
++}
++
+ int
+ qcow2_commit(td_driver_t *driver, const char *name)
+ {
+@@ -1466,6 +1511,7 @@ struct tap_disk tapdisk_qcow = {
+ 	.td_queue_read      = qcow2_queue_read,
+ 	.td_queue_block_status = qcow2_queue_block_status,
+ 	.td_queue_write     = qcow2_queue_write,
++	.td_queue_flush     = qcow2_queue_flush,
+ 	.td_get_parent_id   = qcow2_get_parent_id,
+ 	.td_validate_parent = qcow2_validate_parent,
+ 	.td_commit          = qcow2_commit,
+diff --git a/drivers/tapdisk-image.c b/drivers/tapdisk-image.c
+index 1368188e..b5820b6c 100644
+--- a/drivers/tapdisk-image.c
++++ b/drivers/tapdisk-image.c
+@@ -168,6 +168,13 @@ tapdisk_image_check_request(td_image_t *image, td_vbd_request_t *vreq)
+ 			goto fail;
+ 		}
+ 		break;
++	case TD_OP_FLUSH:
++		/* No sectors: see tapdisk_vbd_issue_flush(). */
++		if (vreq->iovcnt) {
++			err = -EINVAL;
++			goto fail;
++		}
++		break;
+ 	default:
+ 		err = -EOPNOTSUPP;
+ 		goto fail;
+diff --git a/drivers/tapdisk-interface.c b/drivers/tapdisk-interface.c
+index 4f3c79d3..968de2dc 100644
+--- a/drivers/tapdisk-interface.c
++++ b/drivers/tapdisk-interface.c
+@@ -200,6 +200,49 @@ fail:
+ 	td_complete_request(treq, err);
+ }
+ 
++bool
++td_image_supports_flush(td_image_t *image)
++{
++	td_driver_t *driver = image ? image->driver : NULL;
++
++	return driver && driver->ops && driver->ops->td_queue_flush;
++}
++
++/*
++ * Flush requests carry no sectors, so the sector-range validation done
++ * for reads/writes does not apply.
++ */
++void
++td_queue_flush(td_image_t *image, td_request_t treq)
++{
++	int err;
++	td_driver_t *driver;
++
++	driver = image->driver;
++	if (!driver) {
++		err = -ENODEV;
++		goto fail;
++	}
++
++	if (!td_flag_test(driver->state, TD_DRIVER_OPEN)) {
++		err = -EBADF;
++		goto fail;
++	}
++
++	if (!driver->ops->td_queue_flush) {
++		EPRINTF("Driver %s does not support flush", driver->name);
++		err = -EOPNOTSUPP;
++		goto fail;
++	}
++
++	driver->ops->td_queue_flush(driver, treq);
++
++	return;
++
++fail:
++	td_complete_request(treq, err);
++}
++
+ void
+ td_queue_read(td_image_t *image, td_request_t treq)
+ {
+diff --git a/drivers/tapdisk-interface.h b/drivers/tapdisk-interface.h
+index d4ddf4d6..6fc18573 100644
+--- a/drivers/tapdisk-interface.h
++++ b/drivers/tapdisk-interface.h
+@@ -49,6 +49,8 @@ int td_cancel_commit_job(td_image_t *, bool);
+ void td_queue_write(td_image_t *, td_request_t);
+ void td_queue_read(td_image_t *, td_request_t);
+ void td_queue_block_status(td_image_t*, td_request_t*);
++bool td_image_supports_flush(td_image_t *);
++void td_queue_flush(td_image_t *, td_request_t);
+ void td_forward_request(td_request_t);
+ void td_complete_request(td_request_t, int);
+ 
+diff --git a/drivers/tapdisk-vbd.c b/drivers/tapdisk-vbd.c
+index 16c8ddcb..932dea2a 100644
+--- a/drivers/tapdisk-vbd.c
++++ b/drivers/tapdisk-vbd.c
+@@ -73,7 +73,7 @@
+ #define TD_VBD_EIO_SLEEP            1
+ #define TD_VBD_WATCHDOG_TIMEOUT     10
+ 
+-char* op_strings[TD_OPS_END] ={"read", "write", "block_status"};
++char* op_strings[TD_OPS_END] ={"read", "write", "block_status", "flush"};
+ 
+ static void tapdisk_vbd_complete_vbd_request(td_vbd_t *, td_vbd_request_t *);
+ static int  tapdisk_vbd_queue_ready(td_vbd_t *);
+@@ -179,6 +179,17 @@ tapdisk_vbd_first_non_log_image(td_vbd_t *vbd)
+ 	return NULL;
+ }
+ 
++/*
++ * The CBT log image sitting on top of the chain (DISK_TYPE_LOG) holds no
++ * guest data: it marks writes in its bitmap and forwards everything to the
++ * image below. That image is the one whose data must be made durable.
++ */
++td_image_t *
++tapdisk_vbd_leaf_image(td_vbd_t *vbd)
++{
++	return tapdisk_vbd_first_non_log_image(vbd);
++}
++
+ static inline td_image_t *
+ tapdisk_vbd_last_image(td_vbd_t *vbd)
+ {
+@@ -1426,6 +1437,17 @@ FIXME_maybe_count_enospc_redirect(td_vbd_t *vbd, td_request_t treq)
+ 		vbd->FIXME_enospc_redirect_count += treq.secs;
+ }
+ 
++/*
++ * What a td_request accounts for in vreq->secs_pending, which keeps the
++ * vreq pending until all its td_requests complete: its sectors, or one for
++ * a flush, which has none (see tapdisk_vbd_issue_flush()).
++ */
++static inline int
++tapdisk_vbd_treq_pending(const td_request_t *treq)
++{
++	return unlikely(treq->op == TD_OP_FLUSH) ? 1 : treq->secs;
++}
++
+ static void
+ __tapdisk_vbd_complete_td_request(td_vbd_t *vbd, td_vbd_request_t *vreq,
+ 				  td_request_t treq, int res)
+@@ -1438,7 +1460,7 @@ __tapdisk_vbd_complete_td_request(td_vbd_t *vbd, td_vbd_request_t *vreq,
+ 	err = (res <= 0 ? res : -res);
+ 	pthread_mutex_lock(&vbd->mutex);
+ 	vbd->secs_pending  -= treq.secs;
+-	vreq->secs_pending -= treq.secs;
++	vreq->secs_pending -= tapdisk_vbd_treq_pending(&treq);
+ 
+ 	if (err != -EBUSY) {
+ 		int write = treq.op == TD_OP_WRITE;
+@@ -1711,6 +1733,33 @@ queue_mirror_req(td_vbd_t *vbd, td_request_t clone)
+ 	td_queue_write(vbd->secondary, clone);
+ }
+ 
++/*
++ * A flush makes durable every write completed before it was issued. It
++ * carries no sectors and goes to the leaf image only: the images below are
++ * read-only, and the CBT log above holds no guest data. Unlike a read or a
++ * write, it is not mirrored to a secondary image.
++ */
++static void
++tapdisk_vbd_issue_flush(td_vbd_t *vbd, td_vbd_request_t *vreq,
++			td_image_t *image)
++{
++	td_request_t treq;
++
++	memset(&treq, 0, sizeof(treq));
++	treq.op      = TD_OP_FLUSH;
++	treq.image   = image;
++	treq.cb      = tapdisk_vbd_complete_td_request;
++	treq.vreq    = vreq;
++
++	pthread_mutex_lock(&vbd->mutex);
++	vreq->secs_pending += tapdisk_vbd_treq_pending(&treq);
++	pthread_mutex_unlock(&vbd->mutex);
++
++	DBG(TLOG_DBG, "%s: req %s flush\n", image->name, vreq->name);
++
++	td_queue_flush(image, treq);
++}
++
+ int
+ tapdisk_vbd_issue_request(td_vbd_t *vbd, td_vbd_request_t *vreq)
+ {
+@@ -1737,11 +1786,22 @@ tapdisk_vbd_issue_request(td_vbd_t *vbd, td_vbd_request_t *vreq)
+ 		goto fail;
+ 	}
+ 
++	if (unlikely(vreq->op == TD_OP_FLUSH)) {
++		image = tapdisk_vbd_leaf_image(vbd);
++		if (!image) {
++			err = -ENODEV;
++			goto fail;
++		}
++	}
++
+ 	err = tapdisk_image_check_request(image, vreq);
+ 	if (err) {
+ 		goto fail;
+ 	}
+ 
++	if (unlikely(vreq->op == TD_OP_FLUSH))
++		tapdisk_vbd_issue_flush(vbd, vreq, image);
++
+ 	for (i = 0; i < vreq->iovcnt; i++) {
+ 		struct td_iovec *iov = &vreq->iov[i];
+ 
+@@ -1888,7 +1948,8 @@ tapdisk_vbd_count_new_request(td_vbd_request_t *vreq)
+ 	struct td_iovec *iov;
+ 	td_sector_t secs = 0;
+ 
+-	ASSERT(vreq->iov);
++	/* A flush has no iovec (see tapdisk_vbd_issue_flush()). */
++	ASSERT(vreq->iov || !vreq->iovcnt);
+ 	for (iov = &vreq->iov[0]; iov < &vreq->iov[vreq->iovcnt]; iov++) {
+ 		secs += iov->secs;
+ 	}
+diff --git a/drivers/tapdisk-vbd.h b/drivers/tapdisk-vbd.h
+index e2936737..7e60da7a 100644
+--- a/drivers/tapdisk-vbd.h
++++ b/drivers/tapdisk-vbd.h
+@@ -230,6 +230,8 @@ void tapdisk_vbd_squash_pause_logging(bool squash);
+ int tapdisk_vbd_resume(td_vbd_t *, const char *, td_err *);
+ void tapdisk_vbd_kick(td_vbd_t *);
+ void tapdisk_vbd_wake(td_vbd_t *);
++/* The writable leaf of the chain, skipping the CBT log image, or NULL. */
++td_image_t *tapdisk_vbd_leaf_image(td_vbd_t *);
+ void tapdisk_vbd_check_state(td_vbd_t *);
+ void tapdisk_vbd_free(td_vbd_t *);
+ int tapdisk_vbd_commit(td_vbd_t *, const char *);
+diff --git a/drivers/tapdisk.h b/drivers/tapdisk.h
+index cb08f9d9..e4fa9df5 100644
+--- a/drivers/tapdisk.h
++++ b/drivers/tapdisk.h
+@@ -94,6 +94,7 @@ enum TD_OPS{
+ 	TD_OP_READ = 0,
+ 	TD_OP_WRITE,
+ 	TD_OP_BLOCK_STATUS,
++	TD_OP_FLUSH,
+ 	TD_OPS_END
+ };
+ 
+@@ -235,6 +236,13 @@ struct tap_disk {
+ 	void (*td_queue_read)        (td_driver_t *, td_request_t);
+ 	void (*td_queue_block_status)(td_driver_t *, td_request_t);
+ 	void (*td_queue_write)       (td_driver_t *, td_request_t);
++	/*
++	 * Make every previously completed write durable, including any
++	 * driver-side metadata (e.g. qcow2 L2/refcount caches). Completes
++	 * through treq.cb once data and metadata are on stable storage.
++	 * Optional: a NULL method means the driver cannot guarantee this.
++	 */
++	void (*td_queue_flush)       (td_driver_t *, td_request_t);
+ 	void (*td_debug)             (td_driver_t *);
+ 	void (*td_stats)             (td_driver_t *, td_stats_t *);
+ 	int (*td_commit)             (td_driver_t *, const char *);
+diff --git a/drivers/td-blkif.c b/drivers/td-blkif.c
+index 7c561c80..35a0bc7e 100644
+--- a/drivers/td-blkif.c
++++ b/drivers/td-blkif.c
+@@ -562,6 +562,9 @@ tapdisk_xenblkif_connect(domid_t domid, int devid, const grant_ref_t * grefs,
+ 	td_blkif->barrier.msg = NULL;
+ 	td_blkif->barrier.io_done = false;
+ 	td_blkif->barrier.io_err = 0;
++	td_blkif->barrier.flush_issued = false;
++	td_blkif->barrier.flush_done = false;
++	td_blkif->barrier.flush_err = 0;
+     td_blkif->chkrng_pending = false;
+     pthread_mutex_init(&td_blkif->mutex_chkrng, NULL);
+ 
+diff --git a/drivers/td-blkif.h b/drivers/td-blkif.h
+index d69d0165..32fd185d 100644
+--- a/drivers/td-blkif.h
++++ b/drivers/td-blkif.h
+@@ -193,6 +193,26 @@ struct td_xenblkif {
+ 		 * I/O error code for the write I/O part of a barrier request (if any).
+ 		 */
+ 		int io_err;
++
++		/**
++		 * A barrier must not be acknowledged until every preceding write,
++		 * and the barrier's own write (if any), is on stable storage. Once
++		 * all of them have completed we issue one flush to the leaf image
++		 * and only acknowledge the barrier when that flush completes.
++		 * flush_err is the error reported for the flush: none if it
++		 * failed with an error that may be transient (see
++		 * tapdisk_xenblkif_barrier_flush_cb()).
++		 */
++		bool flush_issued;
++		bool flush_done;
++		int flush_err;
++
++		/**
++		 * The flush, queued to the VBD like any request (see
++		 * tapdisk_xenblkif_barrier_flush()). A ring has at most one
++		 * barrier pending, hence one flush.
++		 */
++		td_vbd_request_t flush_vreq;
+ 	} barrier;
+ 
+ 	event_id_t chkrng_event;
+diff --git a/drivers/td-ctx.c b/drivers/td-ctx.c
+index a0fc40c5..95330857 100644
+--- a/drivers/td-ctx.c
++++ b/drivers/td-ctx.c
+@@ -354,6 +354,9 @@ tapdisk_xenio_ctx_process_ring(struct td_xenblkif *blkif,
+ 			blkif->barrier.msg = reqs[(n_reqs - 1)];
+ 			blkif->barrier.io_done = false;
+ 			blkif->barrier.io_err = 0;
++			blkif->barrier.flush_issued = false;
++			blkif->barrier.flush_done = false;
++			blkif->barrier.flush_err = 0;
+ 			break;
+ 		}
+ 
+diff --git a/drivers/td-req.c b/drivers/td-req.c
+index 3d4177a3..e7fa6a36 100644
+--- a/drivers/td-req.c
++++ b/drivers/td-req.c
+@@ -49,6 +49,7 @@
+ #include "tapdisk-server.h"
+ #include "tapdisk-metrics.h"
+ #include "tapdisk-vbd.h"
++#include "tapdisk-interface.h"
+ #include "tapdisk-log.h"
+ #include "tapdisk.h"
+ #include "timeout-math.h"
+@@ -443,6 +444,142 @@ out:
+  * @final controls whether the other end should be notified
+  * @lock must always be true except in this function to control recursion
+  */
++static bool
++tapdisk_xenblkif_complete_request(struct td_xenblkif * const blkif,
++		struct td_xenblkif_req* req, int err, const int final,
++		bool lock);
++
++/**
++ * Tells whether a flush that failed with @err may succeed next time. A
++ * flush the driver or the storage doesn't support, or that it rejects as
++ * invalid, fails the same way every time.
++ */
++static bool
++tapdisk_xenblkif_barrier_flush_err_is_transient(int err)
++{
++	switch (err) {
++	case EOPNOTSUPP:
++#if ENOTSUP != EOPNOTSUPP
++	case ENOTSUP:
++#endif
++	case ENOSYS:
++	case EINVAL:
++	case EBADF:
++	case EROFS:
++	/* The VBD is shutting down (see tapdisk_vbd_kill_requests()). */
++	case ESHUTDOWN:
++		return false;
++	default:
++		return true;
++	}
++}
++
++/**
++ * Completion of the flush vreq issued for a barrier request (see
++ * tapdisk_xenblkif_barrier_flush()), delivered on the main thread by
++ * tapdisk_vbd_kick() like any other request. Records the result and
++ * completes the barrier.
++ */
++static void
++tapdisk_xenblkif_barrier_flush_cb(struct td_vbd_request * const vreq,
++		int err, void * const token, const int final)
++{
++	struct td_xenblkif * const blkif = token;
++
++	ASSERT(blkif);
++	ASSERT(vreq == &blkif->barrier.flush_vreq);
++
++	pthread_mutex_lock(&blkif->mutex);
++
++	ASSERT(blkif->barrier.msg);
++	ASSERT(blkif->barrier.flush_issued && !blkif->barrier.flush_done);
++
++	err = err < 0 ? -err : err;
++	if (unlikely(err)) {
++		if (likely(!blkif->dead)) {
++			blkif->stats.errors.img++;
++			blkif->vbd_stats.stats->io_errors++;
++		}
++		/*
++		 * xen-blkfront takes a failed empty barrier for "flush not
++		 * supported": it turns flushes and FUA off until the next
++		 * reconnect, and completes the guest's flush as successful
++		 * anyway. For an error that may go away, that is the worst
++		 * outcome: only log it, and acknowledge the barrier, so that
++		 * the next barriers are still flushed.
++		 */
++		if (tapdisk_xenblkif_barrier_flush_err_is_transient(err)) {
++			RING_ERR(blkif, "barrier flush failed: %s, acknowledging "
++					"the barrier anyway\n", strerror(err));
++			err = 0;
++		} else
++			RING_ERR(blkif, "barrier flush failed: %s\n", strerror(err));
++	}
++
++	blkif->barrier.flush_done = true;
++	blkif->barrier.flush_err = err;
++
++	/* A dead ring may be destroyed, its mutex released with it. */
++	if (tapdisk_xenblkif_complete_request(blkif,
++				msg_to_tapreq(blkif->barrier.msg), 0, final, false))
++		return;
++
++	pthread_mutex_unlock(&blkif->mutex);
++}
++
++/**
++ * Issues the flush that makes a barrier durable. Called with blkif->mutex
++ * held, once every preceding write and the barrier's own write (if any)
++ * have completed. The flush is a vreq of its own, queued to the VBD like
++ * any request: it counts as pending until it completes, which keeps the
++ * image open underneath it, and is retried on -EBUSY.
++ *
++ * If the leaf driver cannot flush, the barrier keeps its previous
++ * ordering-only semantics: failing it instead would make the guest disable
++ * flushes entirely (see xen-blkfront's run-time fallback).
++ */
++static void
++tapdisk_xenblkif_barrier_flush(struct td_xenblkif * const blkif)
++{
++	td_vbd_request_t *vreq = &blkif->barrier.flush_vreq;
++	td_image_t *leaf;
++	int err;
++
++	ASSERT(blkif);
++	ASSERT(blkif->barrier.msg);
++	ASSERT(!blkif->barrier.flush_issued);
++
++	blkif->barrier.flush_issued = true;
++	blkif->barrier.flush_done = false;
++	blkif->barrier.flush_err = 0;
++
++	leaf = tapdisk_vbd_leaf_image(blkif->vbd);
++	if (unlikely(!leaf || !td_image_supports_flush(leaf))) {
++		static bool warned;
++		if (!warned) {
++			RING_ERR(blkif, "leaf driver cannot flush: barriers "
++					"provide ordering only\n");
++			warned = true;
++		}
++		blkif->barrier.flush_done = true;
++		return;
++	}
++
++	memset(vreq, 0, sizeof(*vreq));
++	vreq->op    = TD_OP_FLUSH;
++	vreq->name  = msg_to_tapreq(blkif->barrier.msg)->name;
++	vreq->token = blkif;
++	vreq->cb    = tapdisk_xenblkif_barrier_flush_cb;
++
++	err = tapdisk_vbd_queue_request(blkif->vbd, vreq);
++	if (unlikely(err)) {
++		RING_ERR(blkif, "failed to queue barrier flush: %s\n",
++				strerror(-err));
++		blkif->barrier.flush_done = true;
++		blkif->barrier.flush_err = -err;
++	}
++}
++
+ static bool
+ tapdisk_xenblkif_complete_request(struct td_xenblkif * const blkif,
+ 		struct td_xenblkif_req* req, int err, const int final,
+@@ -483,6 +620,23 @@ tapdisk_xenblkif_complete_request(struct td_xenblkif * const blkif,
+ 		}
+ 		if (!tapdisk_xenblkif_barrier_should_complete(blkif))
+ 			goto out;
++
++		/*
++		 * Every write before the barrier, and the barrier's own write
++		 * (if any), has completed. The front-end treats a barrier as
++		 * FLUSH+FUA (see xen-blkfront), so before acknowledging it make
++		 * those writes durable, including driver metadata such as the
++		 * qcow2 L2/refcount caches. The flush completion re-enters here.
++		 */
++		if (!blkif->barrier.flush_done) {
++			if (!blkif->barrier.flush_issued)
++				tapdisk_xenblkif_barrier_flush(blkif);
++			if (!blkif->barrier.flush_done)
++				goto out;
++		}
++		if (!err)
++			err = blkif->barrier.io_err ?
++				blkif->barrier.io_err : blkif->barrier.flush_err;
+ 	}
+ 
+ 	if (likely(!blkif->dead)) {

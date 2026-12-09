@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+Date: Tue, 24 Nov 2026 17:15:20 +0100
+Subject: [PATCH] nbdserver: no data in the simple reply to a failed read
+
+After a failed read, a simple reply must not carry data. The server sent
+it anyway, and the client read it as the next replies.
+
+Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+---
+ drivers/tapdisk-nbdserver.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
+index c9c36c9e..9cc942b4 100644
+--- a/drivers/tapdisk-nbdserver.c
++++ b/drivers/tapdisk-nbdserver.c
+@@ -1251,6 +1251,9 @@ __tapdisk_nbdserver_request_cb(td_vbd_request_t *vreq, int error,
+ 		server->nbd_stats.stats->read_reqs_completed++;
+ 		server->nbd_stats.stats->read_sectors += vreq->iov->secs;
+ 		server->nbd_stats.stats->read_total_ticks += interval;
++		/* a simple reply carries the data only if the read succeeded */
++		if (error)
++			break;
+ 		rc = send_fully_or_fail(client->client_fd,
+ 					vreq->iov->base,
+ 					vreq->iov->secs << SECTOR_SHIFT);
