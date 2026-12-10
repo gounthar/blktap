@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+Date: Tue, 1 Dec 2026 09:09:50 +0100
+Subject: [PATCH] nbdserver: make receive_info() static
+
+It is used only in this file.
+
+No functional change.
+
+Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+---
+ drivers/tapdisk-nbdserver.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
+index 5dacc4c2..ab7d20d6 100644
+--- a/drivers/tapdisk-nbdserver.c
++++ b/drivers/tapdisk-nbdserver.c
+@@ -646,7 +646,7 @@ fail:
+ }
+ 
+ 
+-int
++static int
+ receive_info(int fd, char* buf, int size)
+ {
+ 	return recv_fully_or_fail(fd, buf, size);

@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+Date: Fri, 2 Oct 2026 13:03:46 +0200
+Subject: [PATCH] nbdserver: send a valid NBD error code in simple replies
+
+A failed request was reported to the NBD client with the internal error
+of tapdisk, a negative errno, instead of one of the error codes the NBD
+protocol allows: a failed I/O reached the client as 0xfffffffb instead
+of EIO.
+
+Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+---
+ drivers/tapdisk-nbdserver.c | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
+index 3d45c74a..f77114f4 100644
+--- a/drivers/tapdisk-nbdserver.c
++++ b/drivers/tapdisk-nbdserver.c
+@@ -228,6 +228,29 @@ convert_extents_to_block_descriptors (struct tapdisk_extents *extents)
+     return blocks;
+ }
+ 
++/*
++ * Map a tapdisk error (negative errno) to one of the error values the
++ * NBD protocol allows in a reply. They match the Linux errno values.
++ */
++static uint32_t
++tapdisk_nbdserver_errno(int error)
++{
++	switch (-error) {
++	case 0:
++	case EPERM:
++	case EIO:
++	case ENOMEM:
++	case EINVAL:
++	case ENOSPC:
++	case EOVERFLOW:
++	case ENOTSUP:
++	case ESHUTDOWN:
++		return -error;
++	default:
++		return EIO;
++	}
++}
++
+ static int
+ send_structured_reply_block_status (int fd, char* id, struct tapdisk_extents *extents)
+ {
+@@ -1050,7 +1073,7 @@ __tapdisk_nbdserver_request_cb(td_vbd_request_t *vreq, int error,
+ 	int rc = 0;
+ 
+ 	reply.magic = htonl(NBD_REPLY_MAGIC);
+-	reply.error = htonl(error);
++	reply.error = htonl(tapdisk_nbdserver_errno(error));
+ 	memcpy(reply.handle, req->id, sizeof(reply.handle));
+ 
+ 	gettimeofday(&now, NULL);

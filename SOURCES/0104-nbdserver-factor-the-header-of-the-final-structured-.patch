@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+Date: Wed, 25 Nov 2026 11:18:30 +0100
+Subject: [PATCH] nbdserver: factor the header of the final structured reply
+ chunk
+
+Fill the header of the last chunk of a structured reply in one place,
+for the error chunk now and the block status reply next.
+
+Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+---
+ drivers/tapdisk-nbdserver.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
+index d78592eb..2ee1b407 100644
+--- a/drivers/tapdisk-nbdserver.c
++++ b/drivers/tapdisk-nbdserver.c
+@@ -297,6 +297,18 @@ tapdisk_nbdserver_errno(int error)
+ 	}
+ }
+ 
++/* The header of the final chunk of a structured reply */
++static void
++nbd_structured_reply_hdr(struct nbd_structured_reply *reply, const char *id,
++			 uint16_t type, uint32_t length)
++{
++	reply->magic = htobe32(NBD_STRUCTURED_REPLY_MAGIC);
++	reply->flags = htobe16(NBD_REPLY_FLAG_DONE);
++	reply->type = htobe16(type);
++	memcpy(&reply->handle, id, sizeof(reply->handle));
++	reply->length = htobe32(length);
++}
++
+ /* Send a final NBD_REPLY_TYPE_ERROR chunk, without a message */
+ static int
+ send_structured_reply_error(int fd, char *id, int error)
+@@ -307,11 +319,8 @@ send_structured_reply_error(int fd, char *id, int error)
+ 		uint16_t msg_len;
+ 	} __attribute__((__packed__)) chunk;
+ 
+-	chunk.reply.magic = htobe32(NBD_STRUCTURED_REPLY_MAGIC);
+-	chunk.reply.flags = htobe16(NBD_REPLY_FLAG_DONE);
+-	chunk.reply.type = htobe16(NBD_REPLY_TYPE_ERROR);
+-	memcpy(&chunk.reply.handle, id, sizeof(chunk.reply.handle));
+-	chunk.reply.length = htobe32(sizeof(chunk.error) + sizeof(chunk.msg_len));
++	nbd_structured_reply_hdr(&chunk.reply, id, NBD_REPLY_TYPE_ERROR,
++				 sizeof(chunk.error) + sizeof(chunk.msg_len));
+ 	chunk.error = htobe32(tapdisk_nbdserver_errno(error));
+ 	chunk.msg_len = 0;
+ 

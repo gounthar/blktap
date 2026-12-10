@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+Date: Wed, 9 Dec 2026 15:16:18 +0100
+Subject: [PATCH] tapdisk: deliver completed requests before closing a VBD
+
+The server loop runs the VBD state checks, which may close a VBD, before
+tapdisk_server_kick_responses() delivers the completed requests. On a
+dead or quiesced VBD, tapdisk_vbd_close() doesn't look at
+completed_requests and shuts down right away: responses that are ready
+are dropped, and the guest never gets them.
+
+That has always been possible for a driver completing on the main
+thread, e.g. VHD with AIO completions sitting in completed_requests
+until the kick. Since "tapdisk: deliver request completions on the main
+thread only", it is more likely for qcow2 too: its I/O thread no longer
+delivers its completions itself.
+
+Deliver completed_requests from tapdisk_vbd_close() before deciding to
+close.
+
+Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
+---
+ drivers/tapdisk-vbd.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/tapdisk-vbd.c b/drivers/tapdisk-vbd.c
+index dd0c1797..16c8ddcb 100644
+--- a/drivers/tapdisk-vbd.c
++++ b/drivers/tapdisk-vbd.c
+@@ -880,6 +880,15 @@ tapdisk_vbd_free(td_vbd_t *vbd)
+ int
+ tapdisk_vbd_close(td_vbd_t *vbd)
+ {
++	/*
++	 * Even on a dead or quiesced VBD, whose new and failed requests won't
++	 * be issued any more, deliver completed_requests before closing, rather
++	 * than drop them: the guest gets its responses. Do it here:
++	 * tapdisk_server_kick_responses() only runs after the VBD state checks,
++	 * by which time the VBD is gone.
++	 */
++	tapdisk_vbd_kick(vbd);
++
+ 	pthread_mutex_lock(&vbd->mutex);
+ 	/*
+ 	 * don't close if any requests are pending in the aio layer

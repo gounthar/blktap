@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+Date: Wed, 25 Nov 2026 14:30:50 +0100
+Subject: [PATCH] nbdserver: close the connection after NBD_OPT_ABORT
+
+After NBD_OPT_ABORT, the server kept the connection open, but the client
+expects it to be closed.
+
+Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+---
+ drivers/tapdisk-nbdserver.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
+index 41d7f280..65622e97 100644
+--- a/drivers/tapdisk-nbdserver.c
++++ b/drivers/tapdisk-nbdserver.c
+@@ -815,9 +815,8 @@ receive_newstyle_options(td_nbdserver_client_t *client, int new_fd, bool no_zero
+ 				INFO("Processing NBD_OPT_ABORT");
+ 				/* Failure of this is irrelevant */
+ 				send_fixed_option_reply(new_fd, opt_code, NBD_REP_ACK);
+-				/* There will be nothing after this */
+-				goto done;
+-				break;
++				/* There will be nothing after this: close the connection */
++				goto fail;
+ 			case NBD_OPT_LIST:
+ 				INFO("Processing NBD_OPT_LIST('%s')",NBD_FIXED_SINGLE_EXPORT);
+ 				if (send_nbd_rep_server(new_fd, NBD_FIXED_SINGLE_EXPORT, strlen(NBD_FIXED_SINGLE_EXPORT)))

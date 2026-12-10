@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+Date: Tue, 24 Nov 2026 14:39:31 +0100
+Subject: [PATCH] nbdserver: close the connection on a non sector-aligned
+ request
+
+A request not aligned on 512 bytes was rounded down: the wrong data was
+read or written, and a short read reply broke the stream.
+
+Close the connection instead. Replying an error would be better, but the
+payload of a refused write would have to be read and dropped first.
+
+Signed-off-by: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
+---
+ drivers/tapdisk-nbdserver.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/tapdisk-nbdserver.c b/drivers/tapdisk-nbdserver.c
+index ab7d20d6..d547e2c4 100644
+--- a/drivers/tapdisk-nbdserver.c
++++ b/drivers/tapdisk-nbdserver.c
+@@ -1438,8 +1438,8 @@ tapdisk_nbdserver_clientcb(event_id_t id, char mode, void *data)
+ 	request.type  = ntohs(request.type);
+ 	len = ntohl(request.len);
+ 	if (((len & 0x1ff) != 0) || ((request.from & 0x1ff) != 0)) {
+-		ERR("Non sector-aligned request (%"PRIu64", %d)",
+-				request.from, len);
++		ERR("Non sector-aligned request (%"PRIu64", %d)", request.from, len);
++		goto fail;
+ 	}
+ 
+ 	switch(request.type) {
