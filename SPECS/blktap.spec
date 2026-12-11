@@ -13,7 +13,14 @@ Source0: blktap-4.0.8.tar.gz
 BuildRoot: %{_tmppath}/%{name}-%{release}-buildroot
 Obsoletes: xen-blktap < 4
 BuildRequires: e2fsprogs-devel, libaio-devel, systemd, autoconf, automake, libtool, libuuid-devel
-BuildRequires: xen-libs-devel, zlib-devel, libcmocka-devel, git
+BuildRequires: zlib-devel, libcmocka-devel, git
+# riscv64 builds Xen from xen-riscv64.spec, whose package is xen-dom0-libs-devel
+# (it Provides xen-libs-devel, but the BitBake bridge resolves package names only).
+%ifarch riscv64
+BuildRequires: xen-dom0-libs-devel
+%else
+BuildRequires: xen-libs-devel
+%endif
 # lcov only makes the coverage report in %%check. EPEL has no riscv64 build of it.
 %ifnarch riscv64
 BuildRequires: lcov
