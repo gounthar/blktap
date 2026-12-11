@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Bruno Verachten <gounthar@gmail.com>
+Date: Fri, 11 Dec 2026 13:51:48 +0100
+Subject: [PATCH] spdk/barrier.h: add RISC-V memory barriers
+
+blktap carries a copy of SPDK's include/spdk/barrier.h from before
+SPDK added RISC-V, so a riscv64 build stops at #error Unknown
+architecture (drivers/aio_getevents.c).
+
+Take the RISC-V branch from SPDK master (include/spdk/barrier.h),
+leaving out _spdk_ivdt_dcache, which this copy does not define for
+any arch.
+
+Signed-off-by: Bruno Verachten <gounthar@gmail.com>
+---
+ include/spdk/barrier.h | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/include/spdk/barrier.h b/include/spdk/barrier.h
+index acae360..c14b8ff 100644
+--- a/include/spdk/barrier.h
++++ b/include/spdk/barrier.h
+@@ -97,6 +97,15 @@ extern "C" {
+ #define _spdk_smp_mb()	__asm volatile("lock addl $0, -128(%%esp); " ::: "memory");
+ #endif
+ 
++#elif defined(__riscv)
++
++#define _spdk_rmb()	__asm__ __volatile__("fence ir, ir" ::: "memory")
++#define _spdk_wmb()	__asm__ __volatile__("fence ow, ow" ::: "memory")
++#define _spdk_mb()	__asm__ __volatile__("fence iorw, iorw" ::: "memory")
++#define _spdk_smp_rmb()	__asm__ __volatile__("fence r, r" ::: "memory")
++#define _spdk_smp_wmb()	__asm__ __volatile__("fence w, w" ::: "memory")
++#define _spdk_smp_mb()	__asm__ __volatile__("fence rw, rw" ::: "memory")
++
+ #else
+ 
+ #define _spdk_rmb()
+-- 
+2.47.3
+
