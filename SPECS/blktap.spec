@@ -13,7 +13,11 @@ Source0: blktap-4.0.8.tar.gz
 BuildRoot: %{_tmppath}/%{name}-%{release}-buildroot
 Obsoletes: xen-blktap < 4
 BuildRequires: e2fsprogs-devel, libaio-devel, systemd, autoconf, automake, libtool, libuuid-devel
-BuildRequires: xen-libs-devel, zlib-devel, libcmocka-devel, git, lcov
+BuildRequires: xen-libs-devel, zlib-devel, libcmocka-devel, git
+# lcov only makes the coverage report in %%check. EPEL has no riscv64 build of it.
+%ifnarch riscv64
+BuildRequires: lcov
+%endif
 BuildRequires: openssl-devel >= 3.0.0
 BuildRequires: gcc
 BuildRequires: binutils
@@ -78,7 +82,12 @@ sh autogen.sh
 make clean
 make check GCOV=true || (find mockatests -name \*.log -print -exec cat {} \; && false)
 mkdir -p %{buildroot}/testresults
+%ifarch riscv64
+# No lcov on riscv64: keep the test logs, skip the coverage report.
+tar cf %{buildroot}/testresults/test-results.tar `find mockatests -name \*.log`
+%else
 ./collect-test-results.sh %{buildroot}/testresults
+%endif
 
 %install
 rm -rf %{buildroot}
