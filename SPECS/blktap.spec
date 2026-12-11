@@ -9,6 +9,7 @@ License: BSD
 Group: System/Hypervisor
 URL: https://github.com/xapi-project/blktap
 Source0: blktap-4.0.8.tar.gz
+Patch0: 0001-blktap-xenif.h-add-RISC-V-memory-barriers.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{release}-buildroot
 Obsoletes: xen-blktap < 4

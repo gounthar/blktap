@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Bruno Verachten <gounthar@gmail.com>
+Date: Fri, 11 Dec 2026 13:40:26 +0100
+Subject: [PATCH] blktap-xenif.h: add RISC-V memory barriers
+
+blktap copies the xen_mb()/xen_rmb()/xen_wmb() definitions from Xen's
+tools/include/xen-barrier.h, but from a version without RISC-V, so a
+riscv64 build stops at #error "Define barriers".
+
+Take the RISC-V branch as it is in xen-barrier.h of the RISC-V Xen
+tree we build against (080cf848a3).
+
+Signed-off-by: Bruno Verachten <gounthar@gmail.com>
+---
+ include/blktap-xenif.h | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/include/blktap-xenif.h b/include/blktap-xenif.h
+index 15a882c..a1c977d 100644
+--- a/include/blktap-xenif.h
++++ b/include/blktap-xenif.h
+@@ -34,6 +34,10 @@
+ #define xen_mb()   asm volatile ("dmb sy" : : : "memory")
+ #define xen_rmb()  asm volatile ("dmb sy" : : : "memory")
+ #define xen_wmb()  asm volatile ("dmb sy" : : : "memory")
++#elif defined(__riscv)
++#define xen_mb()   asm volatile ("fence iorw, iorw" : : : "memory")
++#define xen_rmb()  asm volatile ("fence ir, ir" : : : "memory")
++#define xen_wmb()  asm volatile ("fence ow, ow" : : : "memory")
+ #else
+ #error "Define barriers"
+ #endif
+-- 
+2.47.3
+
